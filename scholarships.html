@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scholarship Finder — Techie Shiv</title>
-<meta name="description" content="Free Scholarship Finder: apna state, course aur category chunein aur dekhein kaun si scholarships aap ke liye ho sakti hain. Official links ke saath.">
+<meta name="description" content="Free Scholarship Finder: choose your state, course and category to see which scholarships you may qualify for, with official links.">
 <meta name="theme-color" content="#5b2bd9">
 <meta property="og:title" content="Free Scholarship Finder — Techie Shiv">
-<meta property="og:description" content="30 second mein dekho kaun si scholarship tumhare liye ho sakti hai. Free, no signup.">
+<meta property="og:description" content="See which scholarships you may qualify for in 30 seconds. Free, no signup.">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <style>
 :root{--bg:#f3effe;--card:rgba(255,255,255,.72);--text:#1c1233;--muted:#5d5478;--line:rgba(91,43,217,.16);--p:#5b2bd9;--p2:#8b5cf6;--gold:#ffc83d;--warn:#fff4d6;--warnl:#e6b800}
@@ -64,14 +64,14 @@ footer a{color:inherit}
   <div class="top"><a href="index.html">TECHIE <span>SHIV</span></a><a href="https://www.instagram.com/techie.shiv/" rel="noopener">@techie.shiv</a></div>
 
   <h1>Free <em>Scholarship</em> Finder</h1>
-  <p class="lead">Apni details chunein, aur dekhein kaun si scholarships aapke liye ho sakti hain. Koi signup nahi, koi data save nahi hota.</p>
+  <p class="lead">Choose your details to see which scholarships you may qualify for. No signup, and nothing you enter is saved.</p>
 
   <form class="glass" id="f" autocomplete="off" novalidate>
     <div class="row">
-      <div><label for="state">Aapka state</label><select id="state" required></select></div>
-      <div><label for="level">Kya padh rahe hain?</label>
+      <div><label for="state">Your state</label><select id="state" required></select></div>
+      <div><label for="level">What are you studying?</label>
         <select id="level" required>
-          <option value="" disabled selected>Chuniye…</option>
+          <option value="" disabled selected>Select…</option>
           <option value="school">School (Class 9–12)</option>
           <option value="diploma">Diploma / ITI</option>
           <option value="ug">Graduation (UG)</option>
@@ -80,29 +80,29 @@ footer a{color:inherit}
         </select></div>
       <div><label for="cat">Category</label>
         <select id="cat" required>
-          <option value="" disabled selected>Chuniye…</option>
-          <option value="all">General / Batana nahi chahta</option>
+          <option value="" disabled selected>Select…</option>
+          <option value="all">General / Prefer not to say</option>
           <option value="sc">SC</option><option value="st">ST</option><option value="obc">OBC</option>
-          <option value="minority">Minority</option><option value="disability">Divyang (Disability)</option>
+          <option value="minority">Minority</option><option value="disability">Disability (Divyang)</option>
         </select></div>
     </div>
     <div class="msg" id="msg" role="alert" hidden></div>
-    <button class="btn btn-p" type="submit" id="go">Scholarships dikhao</button>
+    <button class="btn btn-p" type="submit" id="go">Show scholarships</button>
   </form>
 
-  <div class="note"><strong>Zaroori:</strong> Ye list sirf guide ke liye hai. Eligibility, income limit aur last date har saal badalti hain. Apply karne se pehle <strong>official site par khud verify karein</strong>. Kisi bhi agent ko paise na dein, sarkari scholarship apply karna free hai.</div>
+  <div class="note"><strong>Important:</strong> This list is only a guide. Eligibility, income limits and last dates change every year. <strong>Verify everything on the official site</strong> before you apply. Never pay an agent: applying on official government portals is free.</div>
 
   <div id="count" aria-live="polite"></div>
   <div id="results"></div>
 
   <div class="glass share">
-    <p style="margin-bottom:10px"><strong>Kisi dost ko bhi kaam aa sakta hai?</strong></p>
-    <a class="btn btn-p btn-sm" id="wa" target="_blank" rel="noopener">WhatsApp par share karein</a>
+    <p style="margin-bottom:10px"><strong>Know someone who could use this?</strong></p>
+    <a class="btn btn-p btn-sm" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>
   </div>
 
   <footer>
-    <p>Galat ya purani jaankari mili? <a href="mailto:contact.shivrajpoot@gmail.com?subject=Scholarship%20Finder%20correction">Mujhe batayein</a>.</p>
-    <p style="margin-top:6px">Ye ek independent guide hai, kisi sarkari sanstha se judi nahi hai.</p>
+    <p>Found wrong or outdated info? <a href="mailto:contact.shivrajpoot@gmail.com?subject=Scholarship%20Finder%20correction">Let me know</a>.</p>
+    <p style="margin-top:6px">This is an independent guide and is not affiliated with any government body.</p>
   </footer>
 </div>
 
@@ -129,7 +129,7 @@ footer a{color:inherit}
 
   var sel = $('state');
   var ph = document.createElement('option');
-  ph.value = ''; ph.textContent = 'Chuniye…'; ph.disabled = true; ph.selected = true;
+  ph.value = ''; ph.textContent = 'Select…'; ph.disabled = true; ph.selected = true;
   sel.appendChild(ph);
   STATES.forEach(function (s) {
     var o = document.createElement('option');
@@ -154,19 +154,19 @@ footer a{color:inherit}
     if (s.states.indexOf('all') === -1) s.states.forEach(function (k) { pills.appendChild(el('span', 'pill', k)); });
     c.appendChild(pills);
     c.appendChild(el('p', null, s.about));
-    if (s.when) c.appendChild(el('p', null, 'Kab: ' + s.when));
+    if (s.when) c.appendChild(el('p', null, 'When: ' + s.when));
     var acts = el('div', 'acts');
-    var a = el('a', 'btn btn-p btn-sm', 'Official site par dekhein');
+    var a = el('a', 'btn btn-p btn-sm', 'View on official site');
     a.href = safeUrl(s.link); a.target = '_blank'; a.rel = 'noopener noreferrer';
     acts.appendChild(a);
     c.appendChild(acts);
-    if (s.verified) c.appendChild(el('div', 'ver', 'Last checked: ' + s.verified + ' · Apply se pehle official site par dobara verify karein'));
+    if (s.verified) c.appendChild(el('div', 'ver', 'Last checked: ' + s.verified + ' · Please re-verify on the official site before applying'));
     return c;
   }
 
   function showHint() {
     $('count').textContent = '';
-    $('results').replaceChildren(el('div', 'glass hint', 'Upar apna state, course aur category chuniye, phir scholarships dikhengi.'));
+    $('results').replaceChildren(el('div', 'glass hint', 'Select your state, course and category above to see scholarships.'));
   }
 
   function render() {
@@ -174,9 +174,9 @@ footer a{color:inherit}
     var list = data.filter(function (s) { return matches(s, st, lv, ct); });
     var out = $('results');
     out.replaceChildren();
-    $('count').textContent = list.length ? list.length + ' scheme(s) aapke liye mil rahi hain' : '';
+    $('count').textContent = list.length ? list.length + (list.length === 1 ? ' scheme' : ' schemes') + ' found for you' : '';
     if (!list.length) {
-      out.appendChild(el('div', 'glass empty', 'Is selection ke liye abhi koi scheme list mein nahi hai. National Scholarship Portal (scholarships.gov.in) par khud check karein.'));
+      out.appendChild(el('div', 'glass empty', 'No scheme in our list matches this selection yet. Please check the National Scholarship Portal (scholarships.gov.in) yourself.'));
       return;
     }
     list.forEach(function (s) { out.appendChild(card(s)); });
@@ -187,8 +187,8 @@ footer a{color:inherit}
     var btn = $('go'), out = $('results');
     clearTimeout(timer);
     btn.disabled = true;
-    btn.replaceChildren(el('span', 'spin'), document.createTextNode(' Dhundh rahe hain…'));
-    $('count').textContent = 'Aapke liye scholarships dhundh rahe hain…';
+    btn.replaceChildren(el('span', 'spin'), document.createTextNode(' Searching…'));
+    $('count').textContent = 'Finding scholarships for you…';
     out.replaceChildren();
     for (var i = 0; i < 3; i++) {
       var k = el('div', 'glass sk');
@@ -199,7 +199,7 @@ footer a{color:inherit}
     timer = setTimeout(function () {
       render();
       btn.disabled = false;
-      btn.textContent = 'Scholarships dikhao';
+      btn.textContent = 'Show scholarships';
     }, 800);
   }
 
@@ -210,7 +210,7 @@ footer a{color:inherit}
     IDS.forEach(function (id) { $(id).classList.toggle('err', m.indexOf(id) > -1); });
     var box = $('msg');
     box.hidden = !m.length;
-    if (m.length) box.textContent = 'Pehle ' + m.map(function (id) { return { state: 'state', level: 'course', cat: 'category' }[id]; }).join(', ') + ' chuniye, tabhi sahi result milega.';
+    if (m.length) box.textContent = 'Please select your ' + m.map(function (id) { return { state: 'state', level: 'course', cat: 'category' }[id]; }).join(', ') + ' to get accurate results.';
     return !m.length;
   }
   $('f').addEventListener('submit', function (e) { e.preventDefault(); if (validate()) search(); });
@@ -221,14 +221,14 @@ footer a{color:inherit}
     });
   });
 
-  var msg = 'Free Scholarship Finder: dekho kaun si scholarship tumhare liye ho sakti hai ' + location.href.split('#')[0];
+  var msg = 'Free Scholarship Finder: see which scholarships you may qualify for ' + location.href.split('#')[0];
   $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
 
   fetch('scholarships.json?v=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (d) { data = Array.isArray(d.schemes) ? d.schemes : []; showHint(); })
     .catch(function () {
-      $('results').appendChild(el('div', 'glass empty', 'List load nahi ho payi. Thodi der baad dobara try karein, ya scholarships.gov.in dekhein.'));
+      $('results').appendChild(el('div', 'glass empty', 'Could not load the list. Please try again in a moment, or visit scholarships.gov.in.'));
     });
 })();
 </script>
