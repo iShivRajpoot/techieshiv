@@ -43,6 +43,15 @@ select{width:100%;padding:13px 12px;border-radius:12px;border:1px solid var(--li
 .ver{font-size:12px;color:var(--muted);margin-top:8px}
 .empty{padding:20px;text-align:center;color:var(--muted)}
 .share{padding:16px;margin-top:22px;text-align:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes shimmer{to{background-position:-200% 0}}
+.spin{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
+.btn[disabled]{opacity:.85;cursor:progress}
+.sk{padding:16px;margin-bottom:12px}
+.sk i{display:block;height:12px;border-radius:8px;margin-bottom:10px;background:linear-gradient(90deg,transparent 25%,rgba(139,92,246,.28) 50%,transparent 75%) 100%/200% 100%,rgba(139,92,246,.12);animation:shimmer 1.2s linear infinite}
+.sk i:nth-child(1){width:70%;height:18px}.sk i:nth-child(2){width:40%}.sk i:nth-child(4){width:55%;height:36px;border-radius:12px;margin-top:14px}
+#count{scroll-margin-top:12px}
+@media(prefers-reduced-motion:reduce){.spin,.sk i{animation:none}}
 footer{margin-top:26px;font-size:12.5px;color:var(--muted);text-align:center}
 footer a{color:inherit}
 </style>
@@ -72,7 +81,7 @@ footer a{color:inherit}
           <option value="minority">Minority</option><option value="disability">Divyang (Disability)</option>
         </select></div>
     </div>
-    <button class="btn btn-p" type="submit">Scholarships dikhao</button>
+    <button class="btn btn-p" type="submit" id="go">Scholarships dikhao</button>
   </form>
 
   <div class="note"><strong>Zaroori:</strong> Ye list sirf guide ke liye hai. Eligibility, income limit aur last date har saal badalti hain. Apply karne se pehle <strong>official site par khud verify karein</strong>. Kisi bhi agent ko paise na dein, sarkari scholarship apply karna free hai.</div>
@@ -160,8 +169,29 @@ footer a{color:inherit}
     list.forEach(function (s) { out.appendChild(card(s)); });
   }
 
-  $('f').addEventListener('submit', function (e) { e.preventDefault(); render(); });
-  ['state', 'level', 'cat'].forEach(function (id) { $(id).addEventListener('change', render); });
+  var timer = null;
+  function search() {
+    var btn = $('go'), out = $('results');
+    clearTimeout(timer);
+    btn.disabled = true;
+    btn.replaceChildren(el('span', 'spin'), document.createTextNode(' Dhundh rahe hain…'));
+    $('count').textContent = 'Aapke liye scholarships dhundh rahe hain…';
+    out.replaceChildren();
+    for (var i = 0; i < 3; i++) {
+      var k = el('div', 'glass sk');
+      k.appendChild(el('i')); k.appendChild(el('i')); k.appendChild(el('i')); k.appendChild(el('i'));
+      out.appendChild(k);
+    }
+    $('count').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    timer = setTimeout(function () {
+      render();
+      btn.disabled = false;
+      btn.textContent = 'Scholarships dikhao';
+    }, 800);
+  }
+
+  $('f').addEventListener('submit', function (e) { e.preventDefault(); search(); });
+  ['state', 'level', 'cat'].forEach(function (id) { $(id).addEventListener('change', search); });
 
   var msg = 'Free Scholarship Finder: dekho kaun si scholarship tumhare liye ho sakti hai ' + location.href.split('#')[0];
   $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
