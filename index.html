@@ -833,6 +833,20 @@ i.fa-location-dot{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 .res p{font-size:14.5px;color:var(--muted);line-height:1.5}
 .res .go{margin-left:auto;color:var(--muted);flex:none;transition:translate .4s var(--ease),color .3s}
 .res:hover .go{translate:4px 0;color:var(--accent)}
+.mode{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 1px 1px var(--edge),inset 0 0 0 1px rgba(255,255,255,.05)}
+:root[data-theme="light"] .mode{background:rgba(109,40,217,.08)}
+.mode-ind{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:linear-gradient(135deg,#FFD21F,#FFB800);box-shadow:0 6px 16px -6px rgba(255,184,0,.6);transition:transform .5s var(--ease)}
+:root[data-mode="tools"] .mode-ind{transform:translateX(100%)}
+.mode a{position:relative;z-index:1;text-align:center;padding:9px 16px;font-weight:700;font-size:13.5px;color:var(--muted);text-decoration:none;white-space:nowrap;transition:color .35s var(--ease)}
+:root:not([data-mode="tools"]) .mode a[data-m="creator"],:root[data-mode="tools"] .mode a[data-m="tools"]{color:#1b1230}
+@media(max-width:560px){.mode a{padding:8px 11px;font-size:12.5px}.logo .lt,.logo .ls{display:none}}
+.tool-tag{display:inline-block;vertical-align:middle;margin-left:8px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;background:linear-gradient(135deg,#FFD21F,#FFB800);color:#1b1230}
+.tool-tag.soon-tag{background:rgba(255,255,255,.14);color:var(--muted)}
+.res.soon{opacity:.62;cursor:default}.res.soon:hover{translate:0 0}
+.res.featured-tool{grid-column:1/-1;border:1px solid rgba(255,210,31,.35)}
+.res.featured-tool .btn{margin-top:12px;display:inline-flex}
+.status.status-new{text-decoration:none;color:var(--text);margin-top:10px}
+.status.status-new b{color:var(--accent)}
 @media(max-width:760px){.res-grid{grid-template-columns:1fr}}
 /* faq */
 .faq{margin:clamp(36px,5vw,64px) 0 0;display:grid;gap:12px;max-width:820px}
@@ -954,6 +968,7 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
         <a href="#/store" data-route="store">Picks</a>
         <a href="#/contact" data-route="contact">Contact</a>
       </div>
+      <div class="mode" role="group" aria-label="Switch between Creator and AI Tools"><span class="mode-ind" aria-hidden="true"></span><a href="#/home" data-m="creator">Creator</a><a href="#/tools" data-m="tools">AI Tools</a></div>
       <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch light and dark theme"><i class="fas fa-circle-half-stroke"></i></button>
       <button class="icon-btn burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><i class="fas fa-bars"></i></button>
     </div>
@@ -965,6 +980,7 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
   <a href="#/about" data-route="about">About</a>
   <a href="#/services" data-route="services">Services</a>
   <a href="#/insights" data-route="insights">Insights</a>
+  <a href="#/tools" data-route="tools">AI Tools</a>
   <a href="#/store" data-route="store">Picks</a>
   <a href="#/contact" data-route="contact">Contact</a>
 </div>
@@ -977,6 +993,7 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <div class="status"><span class="dot"></span>Open to brand collaborations</div>
+        <a class="status status-new" href="#/tools"><span class="dot"></span><span><b>New:</b> Free AI tools for students <i class="fas fa-arrow-right"></i></span></a>
         <h1>I build content that gets attention.</h1>
         <div class="type" aria-live="off"><span id="typewriter"></span></div>
         <div class="hero-actions">
@@ -1207,6 +1224,19 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
 </div>
 
 <!-- ═════════ STORE ═════════ -->
+<!-- ═════════ AI TOOLS ═════════ -->
+<div class="view" id="view-tools" data-desc="Free AI tools by Techie Shiv for students and everyday life in India. Scholarship Finder and more. No signup." data-title="AI Tools" hidden>
+  <section class="page">
+    <div class="wrap">
+      <div class="page-head">
+        <h2>AI tools</h2>
+        <p class="lead">Free, simple tools for students and everyday life in India. No signup, and nothing you enter is saved.</p>
+      </div>
+      <div class="res-grid" id="toolsGrid" aria-live="polite"><p class="lead" id="toolsLoading">Loading tools…</p></div>
+    </div>
+  </section>
+</div>
+
 <div class="view" id="view-store" data-desc="Products, tools and resources recommended by Techie Shiv: affiliate picks, community essentials and brand partners." data-title="Picks" hidden>
   <section class="page">
     <div class="wrap">
@@ -1740,7 +1770,7 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
   });
 
   /* router with a soft veil transition */
-  var names=['home','about','services','insights','store','contact'];
+  var names=['home','about','services','insights','tools','store','contact'];
   var current=null,busy=false,inited={};
   function fromHash(){ var n=(location.hash||'').replace(/^#\/?/,''); return names.indexOf(n)<0?'home':n; }
   function show(name){
@@ -1749,6 +1779,7 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
     var v=$('#view-'+name), md=$('meta[name="description"]'), dsc=v.getAttribute('data-desc');
     if(md&&dsc) md.setAttribute('content',dsc);
     document.title=name==='home'?'TECHIE SHIV — Think Tech. Think Shiv.':v.getAttribute('data-title')+' | Techie Shiv';
+    document.documentElement.setAttribute('data-mode',name==='tools'?'tools':'creator');
     setMenu(false); scrollTop(); current=name; moveInd();
     if(hasG){ gsap.set(nav,{yPercent:0}); navHidden=false; }
     initView(name);
@@ -2037,6 +2068,50 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
     });
     if(grid.children.length){ sec.hidden=false; if(window.__prepare) window.__prepare(sec); if(window.ScrollTrigger) setTimeout(function(){ ScrollTrigger.refresh(); },200); }
   }).catch(function(){});
+})();
+</script>
+<script>
+/* AI Tools: cards come from tools.json, plus a spoken "AI Tools" on switch */
+(function(){
+  'use strict';
+  var ICONS=['graduation-cap','circle-info','eye','microchip','lightbulb','rocket','bullseye','gem','tag','bullhorn','chart-line','video','film'];
+  function safeUrl(u){ try{ var x=new URL(String(u),location.href); return (x.protocol==='https:'||x.protocol==='http:')?x.href:'#'; }catch(e){ return '#'; } }
+  function el(t,c,x){ var n=document.createElement(t); if(c) n.className=c; if(x!=null) n.textContent=x; return n; }
+  function card(t){
+    var live=t.status==='live'&&t.link;
+    var c=el(live?'a':'div','res glass'+(live?'':' soon')+(t.featured?' featured-tool':''));
+    if(live) c.href=safeUrl(t.link); else c.setAttribute('aria-disabled','true');
+    var ic=el('span','r-ico'), i=el('i','fas fa-'+(ICONS.indexOf(t.icon)>-1?t.icon:'microchip')); ic.appendChild(i);
+    var body=el('div'), h=el('h3',null,t.name||'');
+    if(t.tag){ h.appendChild(document.createTextNode(' ')); h.appendChild(el('span','tool-tag'+(live?'':' soon-tag'),t.tag)); }
+    body.appendChild(h); body.appendChild(el('p',null,t.description||''));
+    if(live&&t.featured) body.appendChild(el('span','btn btn-y',(t.cta||'Open')+' '));
+    if(live&&t.featured){ var a=el('i','fas fa-arrow-right'); body.lastChild.appendChild(a); }
+    c.appendChild(ic); c.appendChild(body);
+    if(live&&!t.featured) c.appendChild(el('i','fas fa-arrow-right go'));
+    return c;
+  }
+  var grid=document.getElementById('toolsGrid');
+  if(grid){
+    fetch('tools.json?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      var list=Array.isArray(d.tools)?d.tools:[]; grid.replaceChildren();
+      if(!list.length){ grid.appendChild(el('p','lead','New tools are coming soon.')); return; }
+      list.forEach(function(t){ if(t&&t.name) grid.appendChild(card(t)); });
+    }).catch(function(){ grid.replaceChildren(el('p','lead','Could not load the tools. Please try again in a moment.')); });
+  }
+  /* spoken label when the visitor switches to AI Tools (uses the phone/browser voice, no audio file) */
+  var tb=document.querySelector('.mode a[data-m="tools"]');
+  if(tb&&'speechSynthesis' in window){
+    tb.addEventListener('click',function(){
+      if(document.documentElement.getAttribute('data-mode')==='tools') return;
+      try{
+        speechSynthesis.cancel();
+        var u=new SpeechSynthesisUtterance('AI Tools'); u.lang='en-IN'; u.rate=.95; u.volume=.9;
+        speechSynthesis.speak(u);
+      }catch(e){}
+    });
+  }
 })();
 </script>
 </body>
