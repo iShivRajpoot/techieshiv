@@ -1,0 +1,150 @@
+{
+  "_how_to_add": "Copy one {...} block into the list, add a comma between blocks. levels: school, diploma, ug, pg, phd. categories: all, sc, st, obc, minority, disability, girls. states: ['all'] or state names. Keep 'link' an OFFICIAL government/organisation page. Set 'verified' to the date you last checked it (YYYY-MM-DD). Do not add income limits here: sources disagree, so the page tells students to check the official notice.",
+  "updated": "2026-11-30",
+  "schemes": [
+    {
+      "id": "nsp-portal",
+      "name": "National Scholarship Portal (NSP): all central schemes",
+      "provider": "Government of India",
+      "levels": ["school", "diploma", "ug", "pg", "phd"],
+      "categories": ["all"],
+      "states": ["all"],
+      "about": "Ek hi jagah par 100+ central aur state scholarships. Pehle One Time Registration (OTR) karna hota hai, phir scheme chunni hoti hai.",
+      "when": "2026-27 window 1 June se 31 Oct 2026 tak thi (NSP ke anusaar). Naya session ki dates NSP par dekhein.",
+      "link": "https://scholarships.gov.in/",
+      "verified": "2026-11-30"
+    },
+    {
+      "id": "pm-usp-csss",
+      "name": "PM-USP: Central Sector Scholarship for College & University Students",
+      "provider": "Dept. of Higher Education, Ministry of Education",
+      "levels": ["ug", "pg"],
+      "categories": ["all"],
+      "states": ["all"],
+      "about": "Class 12 mein achhe marks wale college/university students ke liye merit-cum-means scholarship. Eligibility (marks cutoff, income limit) har saal scheme guidelines mein dekhein.",
+      "when": "Aam taur par NSP ke saath hi, June se October ke beech.",
+      "link": "https://www.myscheme.gov.in/schemes/csss-cus",
+      "verified": "2026-11-30"
+    },
+    {
+      "id": "nmmss",
+      "name": "NMMSS: National Means-cum-Merit Scholarship",
+      "provider": "Ministry of Education",
+      "levels": ["school"],
+      "categories": ["all"],
+      "states": ["all"],
+      "about": "Class 9 se 12 ke meritorious students jinke parivar ki income limit se kam ho. Apply NSP ke through hota hai.",
+      "when": "2026-27 mein application 31 Aug 2026 tak thi (Careers360 report). NSP par naya notice dekhein.",
+      "link": "https://scholarships.gov.in/",
+      "verified": "2026-11-30"
+    },
+    {
+      "id": "sc-top-class",
+      "name": "Top Class Education for SC Students",
+      "provider": "Ministry of Social Justice & Empowerment",
+      "levels": ["ug", "pg"],
+      "categories": ["sc"],
+      "states": ["all"],
+      "about": "SC category ke students jo notified top institutes mein padh rahe hain.",
+      "when": "NSP window ke saath.",
+      "link": "https://scholarships.gov.in/",
+      "verified": "2026-11-30"
+    },
+    {
+      "id": "st-national-fellowship",
+      "name": "National Fellowship & Scholarship for Higher Education of ST Students",
+      "provider": "Ministry of Tribal Affairs",
+      "levels": ["pg", "phd"],
+      "categories": ["st"],
+      "states": ["all"],
+      "about": "ST category ke students ke liye higher education aur research fellowship (merit based).",
+      "when": "NSP window ke saath. Renewal verification alag date par hota hai.",
+      "link": "https://scholarships.gov.in/",
+      "verified": "2026-11-30"
+    },
+    {
+      "id": "aicte-saksham",
+      "name": "AICTE Saksham Scholarship (Divyang students)",
+      "provider": "AICTE",
+      "levels": ["diploma", "ug"],
+      "categories": ["disability"],
+      "states": ["all"],
+      "about": "Technical education (AICTE approved) mein padhne wale, 40% ya usse zyada disability wale students ke liye.",
+      "when": "NSP window ke saath.",
+      "link": "https://scholarships.gov.in/",
+      "verified": "2026-11-30"
+    },
+    {
+      "id": "minority-schemes",
+      "name": "Minority scholarships (Pre-matric, Post-matric, Merit-cum-Means)",
+      "provider": "Ministry of Minority Affairs",
+      "levels": ["school", "diploma", "ug", "pg"],
+      "categories": ["minority"],
+      "states": ["all"],
+      "about": "Notified minority communities ke students ke liye alag-alag level ki scholarships. Scheme ke hisaab se eligibility alag hai.",
+      "when": "NSP window ke saath.",
+      "link": "https://scholarships.gov.in/",
+      "verified": "2026-11-30"
+    },
+    {
+      "id": "pm-vidyalaxmi",
+      "name": "PM-Vidyalaxmi (education loan scheme)",
+      "provider": "Government of India",
+      "levels": ["ug", "pg"],
+      "categories": ["all"],
+      "states": ["all"],
+      "about": "Ye scholarship nahi, education loan scheme hai (top-ranked institutes mein admission par). Loan lene se pehle terms zaroor padhein.",
+      "when": "Saal bhar.",
+      "link": "https://pmvidyalaxmi.co.in/",
+      "verified": "2026-11-30"
+    },
+    {
+      "id": "state-up",
+      "name": "UP Scholarship Portal",
+      "provider": "Government of Uttar Pradesh",
+      "levels": ["school", "diploma", "ug", "pg"],
+      "categories": ["all"],
+      "states": ["Uttar Pradesh"],
+      "about": "UP ke students ke liye state scholarship. Apni class/course aur category ke hisaab se scheme chunein.",
+      "when": "Portal par notice dekhein.",
+      "link": "https://scholarship.up.gov.in/",
+      "verified": "2026-11-30"
+    },
+    {
+      "id": "state-odisha",
+      "name": "Odisha State Scholarship Portal",
+      "provider": "Government of Odisha",
+      "levels": ["school", "diploma", "ug", "pg"],
+      "categories": ["all"],
+      "states": ["Odisha"],
+      "about": "Odisha ke students ke liye state scholarship.",
+      "when": "Portal par notice dekhein.",
+      "link": "https://scholarship.odisha.gov.in/",
+      "verified": "2026-11-30"
+    },
+    {
+      "id": "state-punjab",
+      "name": "Punjab Dr. Ambedkar Scholarship Portal",
+      "provider": "Government of Punjab",
+      "levels": ["school", "diploma", "ug", "pg"],
+      "categories": ["sc"],
+      "states": ["Punjab"],
+      "about": "Punjab ke SC students ke liye post-matric scholarship portal.",
+      "when": "Portal par notice dekhein.",
+      "link": "https://scholarships.punjab.gov.in/",
+      "verified": "2026-11-30"
+    },
+    {
+      "id": "state-kerala",
+      "name": "Kerala DCE Scholarship Portal",
+      "provider": "Government of Kerala",
+      "levels": ["ug", "pg"],
+      "categories": ["all"],
+      "states": ["Kerala"],
+      "about": "Kerala ke college students ke liye state scholarships.",
+      "when": "Portal par notice dekhein.",
+      "link": "https://dcescholarship.kerala.gov.in/",
+      "verified": "2026-11-30"
+    }
+  ]
+}
