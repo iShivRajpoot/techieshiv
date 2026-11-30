@@ -2117,19 +2117,25 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
     try{
       if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined') return;
       var ss=window.speechSynthesis; if(ss.speaking||ss.pending) ss.cancel();
-      var u=new SpeechSynthesisUtterance(text); u.rate=.95; u.volume=1;
+      var u=new SpeechSynthesisUtterance(text); u.rate=.88; u.volume=1;
       var v=(ss.getVoices()||[]).filter(function(x){ return /^en/i.test(x.lang); });
       var pick=v.filter(function(x){ return /en[-_]IN/i.test(x.lang); })[0]||v[0];
       if(pick){ u.voice=pick; u.lang=pick.lang; } else { u.lang='en-IN'; }
       ss.resume(); ss.speak(u);
     }catch(e){}
   }
+  /* optional recorded voice: upload a file named ai-tools.mp3 next to index.html and it is used automatically */
+  var voiceFile=null;
+  fetch('ai-tools.mp3',{method:'HEAD',cache:'no-store'}).then(function(r){
+    if(r.ok&&/audio|mpeg|octet/i.test(r.headers.get('content-type')||'audio')){ voiceFile=new Audio('ai-tools.mp3'); voiceFile.preload='auto'; }
+  }).catch(function(){});
   var tb=document.querySelector('.mode a[data-m="tools"]');
   if(tb){
     if('speechSynthesis' in window) try{ speechSynthesis.getVoices(); }catch(e){}
     tb.addEventListener('click',function(){
       if(document.documentElement.getAttribute('data-mode')==='tools') return;
-      chime(); say('Ay Eye Tools');
+      if(voiceFile){ try{ voiceFile.currentTime=0; var pr=voiceFile.play(); if(pr&&pr.catch) pr.catch(function(){ chime(); say('Artificial Intelligence Tools'); }); return; }catch(e){} }
+      chime(); say('Artificial Intelligence Tools');
     });
   }
 })();
