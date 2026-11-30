@@ -2100,16 +2100,36 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
       list.forEach(function(t){ if(t&&t.name) grid.appendChild(card(t)); });
     }).catch(function(){ grid.replaceChildren(el('p','lead','Could not load the tools. Please try again in a moment.')); });
   }
-  /* spoken label when the visitor switches to AI Tools (uses the phone/browser voice, no audio file) */
+  /* sound when the visitor switches to AI Tools: a short chime (works in every browser) + a spoken label where the device supports it */
+  function chime(){
+    try{
+      var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+      var ctx=window.__sndCtx||(window.__sndCtx=new AC()); if(ctx.state==='suspended') ctx.resume();
+      [[659.25,0],[880,.14]].forEach(function(n){
+        var o=ctx.createOscillator(), g=ctx.createGain(), t=ctx.currentTime+n[1];
+        o.type='sine'; o.frequency.value=n[0];
+        g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.22,t+.02); g.gain.exponentialRampToValueAtTime(.001,t+.35);
+        o.connect(g); g.connect(ctx.destination); o.start(t); o.stop(t+.4);
+      });
+    }catch(e){}
+  }
+  function say(text){
+    try{
+      if(!('speechSynthesis' in window)||typeof SpeechSynthesisUtterance==='undefined') return;
+      var ss=window.speechSynthesis; if(ss.speaking||ss.pending) ss.cancel();
+      var u=new SpeechSynthesisUtterance(text); u.rate=.95; u.volume=1;
+      var v=(ss.getVoices()||[]).filter(function(x){ return /^en/i.test(x.lang); });
+      var pick=v.filter(function(x){ return /en[-_]IN/i.test(x.lang); })[0]||v[0];
+      if(pick){ u.voice=pick; u.lang=pick.lang; } else { u.lang='en-IN'; }
+      ss.resume(); ss.speak(u);
+    }catch(e){}
+  }
   var tb=document.querySelector('.mode a[data-m="tools"]');
-  if(tb&&'speechSynthesis' in window){
+  if(tb){
+    if('speechSynthesis' in window) try{ speechSynthesis.getVoices(); }catch(e){}
     tb.addEventListener('click',function(){
       if(document.documentElement.getAttribute('data-mode')==='tools') return;
-      try{
-        speechSynthesis.cancel();
-        var u=new SpeechSynthesisUtterance('Ay Eye Tools'); u.lang='en-IN'; u.rate=.95; u.volume=.9;
-        speechSynthesis.speak(u);
-      }catch(e){}
+      chime(); say('Ay Eye Tools');
     });
   }
 })();
