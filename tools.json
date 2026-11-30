@@ -12,6 +12,14 @@
       "cta": "Try it free"
     },
     {
+      "name": "Resume Match Checker",
+      "description": "Upload your resume, paste a job description, and get a match score, what to change, and an updated resume to download.",
+      "status": "live",
+      "link": "resume-matcher.html",
+      "icon": "bullseye",
+      "tag": "New"
+    },
+    {
       "name": "Letter Explainer",
       "description": "Understand any official letter or notice in simple language.",
       "status": "soon",
