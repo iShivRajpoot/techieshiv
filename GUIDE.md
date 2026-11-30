@@ -13,6 +13,8 @@ Sab kuch GitHub par hi edit ho jata hai. Koi coding ki zaroorat nahi, bas file k
 | `articles.json` + `articles/` folder | Articles ki list + unka text |
 | `videos.json` | Reels / YouTube videos ki list |
 | `store.json` | Books / picks (affiliate store) |
+| `tools.json` | AI Tools page ke cards (Scholarship Finder, etc.) |
+| `scholarships.json` | Scholarship Finder ki scheme list |
 | `stats.json` | Live stats. **Ise haath mat lagana**, GitHub job khud update karti hai |
 
 ## JSON edit karte waqt dhyan rakho
@@ -83,6 +85,31 @@ Last entry ke baad comma lagao aur ye paste karo:
 
 ## 4. Store mein naya product (`store.json`)
 `store.json` mein pehle jaisi entry copy karke naam, price, `image` aur `url` badal do.
+
+## 5. Naya AI tool add karna (`tools.json`)
+Last entry ke baad comma lagao aur copy karke badlo:
+
+```json
+{
+  "name": "Tool ka naam",
+  "description": "Ek line mein tool kya karta hai.",
+  "status": "live",
+  "link": "tool-page.html",
+  "icon": "microchip",
+  "tag": "New"
+}
+```
+- `status`: `live` (khulta hai) ya `soon` (grey, click nahi hota). `soon` mein `link` nahi chahiye.
+- `icon`: graduation-cap, circle-info, eye, microchip, lightbulb, rocket, bullseye, gem, tag, bullhorn, chart-line, video, film.
+- `"featured": true` dalne par card poori chaudai mein dikhta hai.
+- Tool ka asli page (jaise `tool-page.html`) alag file hoti hai. Wo Claude se banwa sakte ho.
+- Card hatana ho to uska `{ ... }` block delete kar do.
+
+## 6. Scholarship add/update karna (`scholarships.json`)
+- Naya scheme: ek block copy karo, aur `link` sirf **official** page ka rakho.
+- Har baar check karne ke baad `verified` ki date badlo.
+- Har Monday GitHub **Check scholarship links** chalata hai. Fail ho to email aata hai, matlab koi link toot gaya.
+- Income limit mat likho (sources alag batate hain). Page student ko official notice dekhne ko kehta hai.
 
 ## Zaroori baatein
 - **Affiliate links:** page par disclosure pehle se likha hai, use rakhna.
