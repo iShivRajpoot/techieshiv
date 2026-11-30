@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scholarship Finder — Techie Shiv</title>
+<meta name="description" content="Free Scholarship Finder: apna state, course aur category chunein aur dekhein kaun si scholarships aap ke liye ho sakti hain. Official links ke saath.">
+<meta name="theme-color" content="#5b2bd9">
+<meta property="og:title" content="Free Scholarship Finder — Techie Shiv">
+<meta property="og:description" content="30 second mein dekho kaun si scholarship tumhare liye ho sakti hai. Free, no signup.">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<style>
+:root{--bg:#f3effe;--card:rgba(255,255,255,.72);--text:#1c1233;--muted:#5d5478;--line:rgba(91,43,217,.16);--p:#5b2bd9;--p2:#8b5cf6;--gold:#ffc83d;--warn:#fff4d6;--warnl:#e6b800}
+@media(prefers-color-scheme:dark){:root{--bg:#120a2b;--card:rgba(255,255,255,.07);--text:#f4f0ff;--muted:#b5aad6;--line:rgba(255,255,255,.12);--warn:#3a2f0b;--warnl:#a98a00}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#8b5cf655,transparent),var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.top a{color:var(--text);text-decoration:none;font-weight:800;letter-spacing:-.02em}
+.top a span{color:var(--p2)}
+h1{font-size:clamp(28px,7vw,42px);line-height:1.1;letter-spacing:-.03em;margin-bottom:10px}
+h1 em{font-style:normal;background:linear-gradient(135deg,#ff4fd8,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);margin-bottom:20px}
+.glass{background:var(--card);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+form{padding:18px;display:grid;gap:14px;margin-bottom:18px}
+label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+select{width:100%;padding:13px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;font-family:inherit}
+.row{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:560px){.row{grid-template-columns:1fr 1fr 1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
+.btn-p{background:linear-gradient(135deg,#6d3df0,#a855f7);color:#fff}
+.btn-g{background:var(--card);border-color:var(--line);color:var(--text)}
+.btn-sm{padding:9px 14px;font-size:13px;border-radius:11px}
+.note{background:var(--warn);border:1px solid var(--warnl);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:18px}
+#count{font-weight:700;margin:6px 2px 12px}
+.card{padding:16px;margin-bottom:12px}
+.card h2{font-size:17px;letter-spacing:-.01em;margin-bottom:4px}
+.prov{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.card p{font-size:14.5px;margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.pill{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(139,92,246,.16);color:var(--p2)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ver{font-size:12px;color:var(--muted);margin-top:8px}
+.empty{padding:20px;text-align:center;color:var(--muted)}
+.share{padding:16px;margin-top:22px;text-align:center}
+footer{margin-top:26px;font-size:12.5px;color:var(--muted);text-align:center}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="index.html">TECHIE <span>SHIV</span></a><a href="https://www.instagram.com/techie.shiv/" rel="noopener">@techie.shiv</a></div>
+
+  <h1>Free <em>Scholarship</em> Finder</h1>
+  <p class="lead">Apni details chunein, aur dekhein kaun si scholarships aapke liye ho sakti hain. Koi signup nahi, koi data save nahi hota.</p>
+
+  <form class="glass" id="f" autocomplete="off">
+    <div class="row">
+      <div><label for="state">Aapka state</label><select id="state"></select></div>
+      <div><label for="level">Kya padh rahe hain?</label>
+        <select id="level">
+          <option value="school">School (Class 9–12)</option>
+          <option value="diploma">Diploma / ITI</option>
+          <option value="ug" selected>Graduation (UG)</option>
+          <option value="pg">Post Graduation (PG)</option>
+          <option value="phd">PhD / Research</option>
+        </select></div>
+      <div><label for="cat">Category</label>
+        <select id="cat">
+          <option value="all">General / Batana nahi chahta</option>
+          <option value="sc">SC</option><option value="st">ST</option><option value="obc">OBC</option>
+          <option value="minority">Minority</option><option value="disability">Divyang (Disability)</option>
+        </select></div>
+    </div>
+    <button class="btn btn-p" type="submit">Scholarships dikhao</button>
+  </form>
+
+  <div class="note"><strong>Zaroori:</strong> Ye list sirf guide ke liye hai. Eligibility, income limit aur last date har saal badalti hain. Apply karne se pehle <strong>official site par khud verify karein</strong>. Kisi bhi agent ko paise na dein, sarkari scholarship apply karna free hai.</div>
+
+  <div id="count" aria-live="polite"></div>
+  <div id="results"></div>
+
+  <div class="glass share">
+    <p style="margin-bottom:10px"><strong>Kisi dost ko bhi kaam aa sakta hai?</strong></p>
+    <a class="btn btn-p btn-sm" id="wa" target="_blank" rel="noopener">WhatsApp par share karein</a>
+  </div>
+
+  <footer>
+    <p>Galat ya purani jaankari mili? <a href="mailto:contact.shivrajpoot@gmail.com?subject=Scholarship%20Finder%20correction">Mujhe batayein</a>.</p>
+    <p style="margin-top:6px">Ye ek independent guide hai, kisi sarkari sanstha se judi nahi hai.</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var STATES = ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu & Kashmir','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Other / Union Territory'];
+  var LEVEL = { school: 'School', diploma: 'Diploma/ITI', ug: 'UG', pg: 'PG', phd: 'PhD' };
+  var CAT = { sc: 'SC', st: 'ST', obc: 'OBC', minority: 'Minority', disability: 'Divyang', girls: 'Girls' };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var data = [];
+
+  function safeUrl(u) {
+    try { var x = new URL(String(u)); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : '#'; }
+    catch (e) { return '#'; }
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  var sel = $('state');
+  STATES.forEach(function (s, i) {
+    var o = document.createElement('option');
+    o.value = s; o.textContent = s;
+    if (s === 'Uttar Pradesh') o.selected = true;
+    sel.appendChild(o);
+  });
+
+  function matches(s, st, lv, ct) {
+    var okLevel = s.levels.indexOf(lv) > -1;
+    var okState = s.states.indexOf('all') > -1 || s.states.indexOf(st) > -1;
+    var okCat = s.categories.indexOf('all') > -1 || s.categories.indexOf(ct) > -1;
+    return okLevel && okState && okCat;
+  }
+
+  function card(s) {
+    var c = el('article', 'glass card');
+    c.appendChild(el('h2', null, s.name));
+    c.appendChild(el('div', 'prov', s.provider));
+    var pills = el('div', 'pills');
+    s.levels.forEach(function (l) { pills.appendChild(el('span', 'pill', LEVEL[l] || l)); });
+    s.categories.forEach(function (k) { if (k !== 'all') pills.appendChild(el('span', 'pill', CAT[k] || k)); });
+    if (s.states.indexOf('all') === -1) s.states.forEach(function (k) { pills.appendChild(el('span', 'pill', k)); });
+    c.appendChild(pills);
+    c.appendChild(el('p', null, s.about));
+    if (s.when) c.appendChild(el('p', null, 'Kab: ' + s.when));
+    var acts = el('div', 'acts');
+    var a = el('a', 'btn btn-p btn-sm', 'Official site par dekhein');
+    a.href = safeUrl(s.link); a.target = '_blank'; a.rel = 'noopener noreferrer';
+    acts.appendChild(a);
+    c.appendChild(acts);
+    if (s.verified) c.appendChild(el('div', 'ver', 'Last checked: ' + s.verified + ' · Apply se pehle official site par dobara verify karein'));
+    return c;
+  }
+
+  function render() {
+    var st = sel.value, lv = $('level').value, ct = $('cat').value;
+    var list = data.filter(function (s) { return matches(s, st, lv, ct); });
+    var out = $('results');
+    out.replaceChildren();
+    $('count').textContent = list.length ? list.length + ' scheme(s) aapke liye mil rahi hain' : '';
+    if (!list.length) {
+      out.appendChild(el('div', 'glass empty', 'Is selection ke liye abhi koi scheme list mein nahi hai. National Scholarship Portal (scholarships.gov.in) par khud check karein.'));
+      return;
+    }
+    list.forEach(function (s) { out.appendChild(card(s)); });
+  }
+
+  $('f').addEventListener('submit', function (e) { e.preventDefault(); render(); });
+  ['state', 'level', 'cat'].forEach(function (id) { $(id).addEventListener('change', render); });
+
+  var msg = 'Free Scholarship Finder: dekho kaun si scholarship tumhare liye ho sakti hai ' + location.href.split('#')[0];
+  $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+
+  fetch('scholarships.json?v=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (d) { data = Array.isArray(d.schemes) ? d.schemes : []; render(); })
+    .catch(function () {
+      $('results').appendChild(el('div', 'glass empty', 'List load nahi ho payi. Thodi der baad dobara try karein, ya scholarships.gov.in dekhein.'));
+    });
+})();
+</script>
+</body>
+</html>
