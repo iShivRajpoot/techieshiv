@@ -4,17 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scholarship Finder — Techie Shiv</title>
-<meta name="description" content="Free Scholarship Finder: choose your state, course and category to see which scholarships you may qualify for, with official links.">
+<meta name="description" content="Free Scholarship Finder: choose your state, course and category to see which scholarships you may qualify for, with eligibility, documents, steps and official links.">
 <meta name="theme-color" content="#5b2bd9">
 <meta property="og:title" content="Free Scholarship Finder — Techie Shiv">
 <meta property="og:description" content="See which scholarships you may qualify for in 30 seconds. Free, no signup.">
 <link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
 <style>
-:root{--bg:#f3effe;--card:rgba(255,255,255,.72);--text:#1c1233;--muted:#5d5478;--line:rgba(91,43,217,.16);--p:#5b2bd9;--p2:#8b5cf6;--gold:#ffc83d;--warn:#fff4d6;--warnl:#e6b800}
-@media(prefers-color-scheme:dark){:root{--bg:#120a2b;--card:rgba(255,255,255,.07);--text:#f4f0ff;--muted:#b5aad6;--line:rgba(255,255,255,.12);--warn:#3a2f0b;--warnl:#a98a00}}
+:root{--bg:#f3effe;--card:rgba(255,255,255,.78);--text:#1c1233;--muted:#5d5478;--line:rgba(91,43,217,.16);--p:#5b2bd9;--p2:#8b5cf6;--gold:#ffc83d;--warn:#fff4d6;--warnl:#e6b800;--ok:#1a8f5a}
+@media(prefers-color-scheme:dark){:root{--bg:#120a2b;--card:rgba(255,255,255,.07);--text:#f4f0ff;--muted:#b5aad6;--line:rgba(255,255,255,.12);--warn:#3a2f0b;--warnl:#a98a00;--ok:#4ade9a}}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:radial-gradient(1200px 600px at 50% -10%,#8b5cf655,transparent),var(--bg);color:var(--text);line-height:1.55;min-height:100vh}
 .wrap{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+[hidden]{display:none!important}
 .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
 .top a{color:var(--text);text-decoration:none;font-weight:800;letter-spacing:-.02em}
 .top a span{color:var(--p2)}
@@ -22,83 +23,117 @@ h1{font-size:clamp(28px,7vw,42px);line-height:1.1;letter-spacing:-.03em;margin-b
 h1 em{font-style:normal;background:linear-gradient(135deg,#ff4fd8,#8b5cf6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{color:var(--muted);margin-bottom:20px}
 .glass{background:var(--card);border:1px solid var(--line);border-radius:20px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-form{padding:18px;display:grid;gap:14px;margin-bottom:18px}
-label{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
+form{padding:18px;display:grid;gap:16px;margin-bottom:18px}
+label,.lbl{font-size:13px;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
 select{width:100%;padding:13px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font-size:16px;font-family:inherit}
-.row{display:grid;grid-template-columns:1fr;gap:14px}
-@media(min-width:560px){.row{grid-template-columns:1fr 1fr 1fr}}
+.row2{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:560px){.row2{grid-template-columns:1fr 1fr}}
+fieldset{border:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{position:relative;margin:0}
+.chip input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.chip span{display:inline-block;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--text);transition:all .2s}
+.chip input:checked+span{background:linear-gradient(135deg,#6d3df0,#a855f7);border-color:transparent;color:#fff}
+.chip input:focus-visible+span{outline:2px solid var(--p2);outline-offset:2px}
+fieldset.err .chip span{border-color:#e5484d}
+select.err{border-color:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.18)}
+.msg{font-size:14px;font-weight:600;color:#c2282d}
+.help{font-size:12.5px;color:var(--muted);margin-top:6px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 20px;border-radius:14px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:inherit}
 .btn-p{background:linear-gradient(135deg,#6d3df0,#a855f7);color:#fff}
 .btn-g{background:var(--card);border-color:var(--line);color:var(--text)}
-.btn-sm{padding:9px 14px;font-size:13px;border-radius:11px}
+.btn[disabled]{opacity:.85;cursor:progress}
+.btn-block{width:100%}
 .note{background:var(--warn);border:1px solid var(--warnl);border-radius:14px;padding:12px 14px;font-size:14px;margin-bottom:18px}
-#count{font-weight:700;margin:6px 2px 12px}
-.card{padding:16px;margin-bottom:12px}
-.card h2{font-size:17px;letter-spacing:-.01em;margin-bottom:4px}
+#count{font-weight:700;margin:6px 2px 12px;scroll-margin-top:12px}
+.hint,.empty{padding:20px;text-align:center;color:var(--muted)}
+.item{display:block;padding:16px;margin-bottom:12px;text-decoration:none;color:inherit;transition:transform .2s,border-color .2s}
+.item:hover{transform:translateY(-2px);border-color:var(--p2)}
+.item:focus-visible{outline:2px solid var(--p2);outline-offset:2px}
+.item h2{font-size:17px;line-height:1.3;letter-spacing:-.01em;margin-bottom:3px}
 .prov{font-size:12.5px;color:var(--muted);margin-bottom:8px}
-.card p{font-size:14.5px;margin-bottom:8px}
-.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.item p{font-size:14.5px;margin-bottom:10px}
+.amt{font-size:13px;font-weight:700;color:var(--ok);margin-bottom:10px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
 .pill{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;background:rgba(139,92,246,.16);color:var(--p2)}
-.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.ver{font-size:12px;color:var(--muted);margin-top:8px}
-.empty{padding:20px;text-align:center;color:var(--muted)}
+.more{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700;font-size:14px;color:var(--p2)}
+.back{display:inline-flex;align-items:center;gap:6px;margin-bottom:14px;font-weight:700;font-size:14px;color:var(--p2);text-decoration:none}
+.dh{padding:20px;margin-bottom:14px}
+.dh h1{font-size:clamp(22px,5.5vw,30px);margin-bottom:6px}
+.glance{display:grid;gap:10px;margin:14px 0 0}
+@media(min-width:560px){.glance{grid-template-columns:1fr 1fr}}
+.g{padding:12px 14px;border-radius:14px;background:rgba(139,92,246,.1)}
+.g b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.g span{font-size:14.5px;font-weight:600}
+.sec{padding:18px;margin-bottom:12px}
+.sec h2{font-size:16px;margin-bottom:10px}
+.sec p{font-size:15px}
+.ticks{list-style:none;display:grid;gap:9px}
+.ticks li{position:relative;padding-left:28px;font-size:15px}
+.ticks li::before{content:'';position:absolute;left:0;top:4px;width:18px;height:18px;border-radius:50%;background:var(--ok);opacity:.9}
+.ticks li::after{content:'';position:absolute;left:6px;top:8px;width:5px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg) scale(.8)}
+.steps{list-style:none;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;position:relative;padding-left:40px;font-size:15px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#6d3df0,#a855f7);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+.cta{padding:18px;margin:16px 0 12px;display:grid;gap:10px}
+@media(min-width:560px){.cta{grid-template-columns:2fr 1fr}}
+.srcs{font-size:13px;color:var(--muted);margin-top:14px}
+.srcs a{color:inherit}
+.srcs li{margin-left:18px;margin-top:3px}
 .share{padding:16px;margin-top:22px;text-align:center}
+footer{margin-top:26px;font-size:12.5px;color:var(--muted);text-align:center}
+footer a{color:inherit}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes shimmer{to{background-position:-200% 0}}
 .spin{width:16px;height:16px;border-radius:50%;border:2.5px solid rgba(255,255,255,.4);border-top-color:#fff;animation:spin .7s linear infinite}
-.btn[disabled]{opacity:.85;cursor:progress}
 .sk{padding:16px;margin-bottom:12px}
 .sk i{display:block;height:12px;border-radius:8px;margin-bottom:10px;background:linear-gradient(90deg,transparent 25%,rgba(139,92,246,.28) 50%,transparent 75%) 100%/200% 100%,rgba(139,92,246,.12);animation:shimmer 1.2s linear infinite}
 .sk i:nth-child(1){width:70%;height:18px}.sk i:nth-child(2){width:40%}.sk i:nth-child(4){width:55%;height:36px;border-radius:12px;margin-top:14px}
-#count{scroll-margin-top:12px}
-select.err{border-color:#e5484d;box-shadow:0 0 0 3px rgba(229,72,77,.18)}
-.msg{font-size:14px;font-weight:600;color:#c2282d;margin-top:-4px}
-.hint{padding:18px;text-align:center;color:var(--muted)}
-@media(prefers-reduced-motion:reduce){.spin,.sk i{animation:none}}
-footer{margin-top:26px;font-size:12.5px;color:var(--muted);text-align:center}
-footer a{color:inherit}
+@media(prefers-reduced-motion:reduce){.spin,.sk i{animation:none}.item{transition:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top"><a href="index.html">TECHIE <span>SHIV</span></a><a href="https://www.instagram.com/techie.shiv/" rel="noopener">@techie.shiv</a></div>
 
-  <h1>Free <em>Scholarship</em> Finder</h1>
-  <p class="lead">Choose your details to see which scholarships you may qualify for. No signup, and nothing you enter is saved.</p>
+  <main id="finder">
+    <h1>Free <em>Scholarship</em> Finder</h1>
+    <p class="lead">Choose your details to see which scholarships you may qualify for. Tap any result for eligibility, documents and how to apply. No signup, and nothing you enter is saved.</p>
 
-  <form class="glass" id="f" autocomplete="off" novalidate>
-    <div class="row">
-      <div><label for="state">Your state</label><select id="state" required></select></div>
-      <div><label for="level">What are you studying?</label>
-        <select id="level" required>
-          <option value="" disabled selected>Select…</option>
-          <option value="school">School (Class 9–12)</option>
-          <option value="diploma">Diploma / ITI</option>
-          <option value="ug">Graduation (UG)</option>
-          <option value="pg">Post Graduation (PG)</option>
-          <option value="phd">PhD / Research</option>
-        </select></div>
-      <div><label for="cat">Category</label>
-        <select id="cat" required>
-          <option value="" disabled selected>Select…</option>
-          <option value="all">General / Prefer not to say</option>
-          <option value="sc">SC</option><option value="st">ST</option><option value="obc">OBC</option>
-          <option value="minority">Minority</option><option value="disability">Disability (Divyang)</option>
-        </select></div>
+    <form class="glass" id="f" autocomplete="off" novalidate>
+      <div class="row2">
+        <div><label for="state">Your state</label><select id="state"></select></div>
+        <div><label for="level">What are you studying?</label>
+          <select id="level">
+            <option value="" disabled selected>Select…</option>
+            <option value="school">School (Class 9–12)</option>
+            <option value="diploma">Diploma / ITI</option>
+            <option value="ug">Graduation (UG)</option>
+            <option value="pg">Post Graduation (PG)</option>
+            <option value="phd">PhD / Research</option>
+          </select></div>
+      </div>
+      <fieldset id="cats">
+        <span class="lbl">Category (select all that apply)</span>
+        <div class="chips" id="chips"></div>
+        <div class="help">Some schemes are only for certain categories. Choose "None / General" if none apply.</div>
+      </fieldset>
+      <div class="msg" id="msg" role="alert" hidden></div>
+      <button class="btn btn-p" type="submit" id="go">Show scholarships</button>
+    </form>
+
+    <div class="note"><strong>Important:</strong> This list is only a guide. Eligibility, income limits and last dates change every year. <strong>Verify everything on the official site</strong> before you apply. Never pay an agent: applying on official government portals is free.</div>
+
+    <div id="count" aria-live="polite"></div>
+    <div id="results"></div>
+
+    <div class="glass share">
+      <p style="margin-bottom:10px"><strong>Know someone who could use this?</strong></p>
+      <a class="btn btn-p" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>
     </div>
-    <div class="msg" id="msg" role="alert" hidden></div>
-    <button class="btn btn-p" type="submit" id="go">Show scholarships</button>
-  </form>
+  </main>
 
-  <div class="note"><strong>Important:</strong> This list is only a guide. Eligibility, income limits and last dates change every year. <strong>Verify everything on the official site</strong> before you apply. Never pay an agent: applying on official government portals is free.</div>
-
-  <div id="count" aria-live="polite"></div>
-  <div id="results"></div>
-
-  <div class="glass share">
-    <p style="margin-bottom:10px"><strong>Know someone who could use this?</strong></p>
-    <a class="btn btn-p btn-sm" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a>
-  </div>
+  <main id="detail" hidden></main>
 
   <footer>
     <p>Found wrong or outdated info? <a href="mailto:contact.shivrajpoot@gmail.com?subject=Scholarship%20Finder%20correction">Let me know</a>.</p>
@@ -111,125 +146,175 @@ footer a{color:inherit}
   'use strict';
   var STATES = ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Delhi','Goa','Gujarat','Haryana','Himachal Pradesh','Jammu & Kashmir','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Other / Union Territory'];
   var LEVEL = { school: 'School', diploma: 'Diploma/ITI', ug: 'UG', pg: 'PG', phd: 'PhD' };
-  var CAT = { sc: 'SC', st: 'ST', obc: 'OBC', minority: 'Minority', disability: 'Divyang', girls: 'Girls' };
+  var LEVEL_LONG = { school: 'School (Class 9–12)', diploma: 'Diploma / ITI', ug: 'Graduation (UG)', pg: 'Post Graduation (PG)', phd: 'PhD / Research' };
+  var CAT = { sc: 'SC', st: 'ST', obc: 'OBC', minority: 'Minority', disability: 'Disability', girls: 'Girl student' };
+  var CHIPS = [['none', 'None / General'], ['sc', 'SC'], ['st', 'ST'], ['obc', 'OBC'], ['minority', 'Minority'], ['disability', 'Disability'], ['girls', 'Girl student']];
 
   var $ = function (id) { return document.getElementById(id); };
-  var data = [];
+  var data = [], shown = false, timer = null, lastY = 0;
 
-  function safeUrl(u) {
-    try { var x = new URL(String(u)); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : '#'; }
-    catch (e) { return '#'; }
-  }
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text != null) n.textContent = text;
-    return n;
-  }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function safeUrl(u) { try { var x = new URL(String(u)); return x.protocol === 'https:' || x.protocol === 'http:' ? x.href : '#'; } catch (e) { return '#'; } }
+  function link(text, href, cls) { var a = el('a', cls, text); a.href = safeUrl(href); a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
 
   var sel = $('state');
-  var ph = document.createElement('option');
-  ph.value = ''; ph.textContent = 'Select…'; ph.disabled = true; ph.selected = true;
-  sel.appendChild(ph);
-  STATES.forEach(function (s) {
-    var o = document.createElement('option');
-    o.value = s; o.textContent = s;
-    sel.appendChild(o);
-  });
+  var ph = document.createElement('option'); ph.value = ''; ph.textContent = 'Select…'; ph.disabled = true; ph.selected = true; sel.appendChild(ph);
+  STATES.forEach(function (s) { var o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
 
-  function matches(s, st, lv, ct) {
+  CHIPS.forEach(function (c) {
+    var l = el('label', 'chip'), i = document.createElement('input');
+    i.type = 'checkbox'; i.value = c[0]; i.name = 'cat';
+    l.appendChild(i); l.appendChild(el('span', null, c[1])); $('chips').appendChild(l);
+    i.addEventListener('change', function () {
+      if (i.checked) $('chips').querySelectorAll('input').forEach(function (b) { if (b !== i && ((c[0] === 'none') || b.value === 'none')) b.checked = false; });
+      $('cats').classList.remove('err'); changed();
+    });
+  });
+  function chosenCats() { return Array.prototype.filter.call($('chips').querySelectorAll('input'), function (b) { return b.checked; }).map(function (b) { return b.value; }); }
+
+  function matches(s, st, lv, cats) {
     var okLevel = s.levels.indexOf(lv) > -1;
     var okState = s.states.indexOf('all') > -1 || s.states.indexOf(st) > -1;
-    var okCat = s.categories.indexOf('all') > -1 || s.categories.indexOf(ct) > -1;
+    var real = cats.filter(function (c) { return c !== 'none'; });
+    var okCat = s.categories.indexOf('all') > -1 || real.some(function (c) { return s.categories.indexOf(c) > -1; });
     return okLevel && okState && okCat;
   }
+  function rank(s) { return (s.id === 'nsp-portal' ? 20 : 0) + (s.detail === 'full' ? 0 : 10); }
 
-  function card(s) {
-    var c = el('article', 'glass card');
-    c.appendChild(el('h2', null, s.name));
-    c.appendChild(el('div', 'prov', s.provider));
-    var pills = el('div', 'pills');
-    s.levels.forEach(function (l) { pills.appendChild(el('span', 'pill', LEVEL[l] || l)); });
-    s.categories.forEach(function (k) { if (k !== 'all') pills.appendChild(el('span', 'pill', CAT[k] || k)); });
-    if (s.states.indexOf('all') === -1) s.states.forEach(function (k) { pills.appendChild(el('span', 'pill', k)); });
-    c.appendChild(pills);
-    c.appendChild(el('p', null, s.about));
-    if (s.when) c.appendChild(el('p', null, 'When: ' + s.when));
-    var acts = el('div', 'acts');
-    var a = el('a', 'btn btn-p btn-sm', 'View on official site');
-    a.href = safeUrl(s.link); a.target = '_blank'; a.rel = 'noopener noreferrer';
-    acts.appendChild(a);
-    c.appendChild(acts);
-    if (s.verified) c.appendChild(el('div', 'ver', 'Last checked: ' + s.verified + ' · Please re-verify on the official site before applying'));
-    return c;
+  function pills(s) {
+    var p = el('div', 'pills');
+    s.levels.forEach(function (l) { p.appendChild(el('span', 'pill', LEVEL[l] || l)); });
+    s.categories.forEach(function (k) { if (k !== 'all') p.appendChild(el('span', 'pill', CAT[k] || k)); });
+    if (s.states.indexOf('all') === -1) s.states.forEach(function (k) { p.appendChild(el('span', 'pill', k)); });
+    return p;
   }
-
-  function showHint() {
+  function item(s) {
+    var a = el('a', 'glass item'); a.href = '#scheme=' + s.id;
+    a.appendChild(el('h2', null, s.name));
+    a.appendChild(el('div', 'prov', s.provider));
+    if (s.short) a.appendChild(el('p', null, s.short));
+    if (s.amount) a.appendChild(el('div', 'amt', s.amount));
+    a.appendChild(pills(s));
+    var m = el('div', 'more'); m.appendChild(el('span', null, 'View details')); m.appendChild(el('span', null, '→')); a.appendChild(m);
+    return a;
+  }
+  function showHint(text) {
     $('count').textContent = '';
-    $('results').replaceChildren(el('div', 'glass hint', 'Select your state, course and category above to see scholarships.'));
+    $('results').replaceChildren(el('div', 'glass hint', text || 'Select your state, course and category above, then click "Show scholarships".'));
   }
-
   function render() {
-    var st = sel.value, lv = $('level').value, ct = $('cat').value;
-    var list = data.filter(function (s) { return matches(s, st, lv, ct); });
-    var out = $('results');
-    out.replaceChildren();
+    var list = data.filter(function (s) { return matches(s, sel.value, $('level').value, chosenCats()); })
+      .sort(function (a, b) { return rank(a) - rank(b); });
+    var out = $('results'); out.replaceChildren();
     $('count').textContent = list.length ? list.length + (list.length === 1 ? ' scheme' : ' schemes') + ' found for you' : '';
-    if (!list.length) {
-      out.appendChild(el('div', 'glass empty', 'No scheme in our list matches this selection yet. Please check the National Scholarship Portal (scholarships.gov.in) yourself.'));
-      return;
-    }
-    list.forEach(function (s) { out.appendChild(card(s)); });
+    if (!list.length) { out.appendChild(el('div', 'glass empty', 'No scheme in our list matches this selection yet. Please check the National Scholarship Portal (scholarships.gov.in) yourself.')); return; }
+    list.forEach(function (s) { out.appendChild(item(s)); });
   }
 
-  var timer = null;
   function search() {
     var btn = $('go'), out = $('results');
     clearTimeout(timer);
-    btn.disabled = true;
-    btn.replaceChildren(el('span', 'spin'), document.createTextNode(' Searching…'));
+    btn.disabled = true; btn.replaceChildren(el('span', 'spin'), document.createTextNode(' Searching…'));
     $('count').textContent = 'Finding scholarships for you…';
     out.replaceChildren();
-    for (var i = 0; i < 3; i++) {
-      var k = el('div', 'glass sk');
-      k.appendChild(el('i')); k.appendChild(el('i')); k.appendChild(el('i')); k.appendChild(el('i'));
-      out.appendChild(k);
-    }
+    for (var i = 0; i < 3; i++) { var k = el('div', 'glass sk'); for (var j = 0; j < 4; j++) k.appendChild(el('i')); out.appendChild(k); }
     $('count').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    timer = setTimeout(function () {
-      render();
-      btn.disabled = false;
-      btn.textContent = 'Show scholarships';
-    }, 800);
+    timer = setTimeout(function () { render(); shown = true; btn.disabled = false; btn.textContent = 'Show scholarships'; }, 800);
   }
-
-  var IDS = ['state', 'level', 'cat'];
-  function missing() { return IDS.filter(function (id) { return !$(id).value; }); }
+  function missing() {
+    var m = [];
+    if (!sel.value) m.push('state');
+    if (!$('level').value) m.push('course');
+    if (!chosenCats().length) m.push('category');
+    return m;
+  }
   function validate() {
     var m = missing();
-    IDS.forEach(function (id) { $(id).classList.toggle('err', m.indexOf(id) > -1); });
-    var box = $('msg');
-    box.hidden = !m.length;
-    if (m.length) box.textContent = 'Please select your ' + m.map(function (id) { return { state: 'state', level: 'course', cat: 'category' }[id]; }).join(', ') + ' to get accurate results.';
+    sel.classList.toggle('err', m.indexOf('state') > -1);
+    $('level').classList.toggle('err', m.indexOf('course') > -1);
+    $('cats').classList.toggle('err', m.indexOf('category') > -1);
+    $('msg').hidden = !m.length;
+    if (m.length) $('msg').textContent = 'Please select your ' + m.join(', ') + ' to get accurate results.';
     return !m.length;
   }
+  function changed() {
+    clearTimeout(timer);
+    var b = $('go'); b.disabled = false; b.textContent = 'Show scholarships';
+    if (!missing().length) $('msg').hidden = true;
+    if (shown) { shown = false; showHint('Your selection changed. Click "Show scholarships" to update the results.'); }
+  }
   $('f').addEventListener('submit', function (e) { e.preventDefault(); if (validate()) search(); });
-  IDS.forEach(function (id) {
-    $(id).addEventListener('change', function () {
-      $(id).classList.remove('err');
-      if (!missing().length) { $('msg').hidden = true; search(); }
-    });
-  });
+  sel.addEventListener('change', function () { sel.classList.remove('err'); changed(); });
+  $('level').addEventListener('change', function () { $('level').classList.remove('err'); changed(); });
 
-  var msg = 'Free Scholarship Finder: see which scholarships you may qualify for ' + location.href.split('#')[0];
-  $('wa').href = 'https://wa.me/?text=' + encodeURIComponent(msg);
+  function section(title, child) { var s = el('section', 'glass sec'); s.appendChild(el('h2', null, title)); s.appendChild(child); return s; }
+  function list(items, cls) { var u = el(cls === 'steps' ? 'ol' : 'ul', cls); items.forEach(function (t) { u.appendChild(el('li', null, t)); }); return u; }
+  function glance(label, value) { var g = el('div', 'g'); g.appendChild(el('b', null, label)); g.appendChild(el('span', null, value)); return g; }
+
+  function shareScheme(s) {
+    var url = location.href.split('#')[0] + '#scheme=' + s.id, text = s.name + ': check eligibility, documents and how to apply';
+    if (navigator.share) { navigator.share({ title: s.name, text: text, url: url }).catch(function () {}); }
+    else { window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + url), '_blank', 'noopener'); }
+  }
+
+  function showDetail(s) {
+    var d = $('detail'); d.replaceChildren();
+    var back = el('a', 'back', '← Back to results'); back.href = '#'; d.appendChild(back);
+
+    var h = el('header', 'glass dh');
+    h.appendChild(el('h1', null, s.name)); h.appendChild(el('div', 'prov', s.provider)); h.appendChild(pills(s));
+    var g = el('div', 'glance');
+    if (s.amount) g.appendChild(glance('Amount', s.amount));
+    g.appendChild(glance('Who it is for', s.levels.map(function (l) { return LEVEL_LONG[l] || l; }).join(', ')));
+    if (s.dates) g.appendChild(glance('When to apply', s.dates));
+    h.appendChild(g); d.appendChild(h);
+
+    d.appendChild(section('About this scheme', el('p', null, s.about)));
+    if (s.detail === 'full') {
+      if (s.eligibility.length) d.appendChild(section('Who can apply', list(s.eligibility, 'ticks')));
+      if (s.benefits.length) d.appendChild(section('What you get', list(s.benefits, 'ticks')));
+      if (s.documents.length) {
+        var wrap = el('div'); wrap.appendChild(list(s.documents, 'ticks'));
+        wrap.appendChild(el('div', 'help', 'Typical list. The exact documents are shown on the application form, so confirm them there.'));
+        d.appendChild(section('Documents you will need', wrap));
+      }
+      if (s.steps.length) d.appendChild(section('How to apply', list(s.steps, 'steps')));
+    } else {
+      d.appendChild(section('Requirements', el('p', null, 'We have not added the full requirements for this scheme yet. Please read the eligibility, documents and dates on the official page.')));
+    }
+
+    var cta = el('div', 'glass cta');
+    cta.appendChild(link('Apply on official site →', s.link, 'btn btn-p btn-block'));
+    var sh = el('button', 'btn btn-g btn-block', 'Share'); sh.type = 'button'; sh.addEventListener('click', function () { shareScheme(s); });
+    cta.appendChild(sh); d.appendChild(cta);
+
+    d.appendChild(el('div', 'note', 'Always confirm the latest eligibility, income limit and last date on the official site before you apply.'));
+
+    if (s.sources && s.sources.length) {
+      var src = el('div', 'srcs'); src.appendChild(el('div', null, 'Sources' + (s.verified ? ' · last checked ' + s.verified : '')));
+      var ul = el('ul'); s.sources.forEach(function (x) { var li = el('li'); li.appendChild(link(x[0], x[1])); ul.appendChild(li); });
+      src.appendChild(ul); d.appendChild(src);
+    }
+    $('finder').hidden = true; d.hidden = false;
+    document.title = s.name + ' — Scholarship Finder';
+    window.scrollTo(0, 0);
+  }
+
+  function route() {
+    var m = /^#scheme=([a-z0-9-]+)$/.exec(location.hash), s = m && data.filter(function (x) { return x.id === m[1]; })[0];
+    if (s) { if (!$('finder').hidden) lastY = window.scrollY; showDetail(s); return; }
+    $('detail').hidden = true; $('finder').hidden = false;
+    document.title = 'Scholarship Finder — Techie Shiv';
+    window.scrollTo(0, lastY);
+  }
+  window.addEventListener('hashchange', route);
+
+  $('wa').href = 'https://wa.me/?text=' + encodeURIComponent('Free Scholarship Finder: see which scholarships you may qualify for ' + location.href.split('#')[0]);
 
   fetch('scholarships.json?v=' + Date.now(), { cache: 'no-store' })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-    .then(function (d) { data = Array.isArray(d.schemes) ? d.schemes : []; showHint(); })
-    .catch(function () {
-      $('results').appendChild(el('div', 'glass empty', 'Could not load the list. Please try again in a moment, or visit scholarships.gov.in.'));
-    });
+    .then(function (d) { data = Array.isArray(d.schemes) ? d.schemes : []; showHint(); route(); })
+    .catch(function () { $('results').appendChild(el('div', 'glass empty', 'Could not load the list. Please try again in a moment, or visit scholarships.gov.in.')); });
 })();
 </script>
 </body>
