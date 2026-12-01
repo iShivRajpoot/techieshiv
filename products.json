@@ -1,5 +1,5 @@
 {
-  "_how_to_add": "Copy one {...} block, paste it after the last one with a comma between blocks, then change the values. Required: name, link. Optional: category (groups products and makes filter buttons), tag (small badge such as Affiliate, Sponsored, Community, Free), cta (button text, default View), price, oldPrice, description, note, image. Without an image a coloured letter is shown.",
+  "_how_to_add": "Copy one {...} block, paste it after the last one with a comma between blocks, then change the values. Newest/featured first is automatic. REQUIRED: name, link (your affiliate or product link, https). HOW IT IS CONNECTED TO YOU (shown as a badge, please always set it): type = \"affiliate\" (you earn commission) or \"sponsored\" (paid partnership) or \"gifted\" (free product). YOUR REVIEW (optional, adds a Reviewed badge): rating (1 to 5, halves allowed like 4.5), verdict (one honest line), pros [list], cons [list], reviewUrl (link to your reel/video/post), reviewLabel (button text). OTHER OPTIONAL: brand, category (makes filter buttons), description, price, oldPrice, cta (button text), image, imageFallback, date (2026-12-31, newest first), featured (true = big Top pick card), hidden (true = keep it in the file but do not show), note. Without an image a coloured letter is shown. Only use images you own or have permission for.",
   "products": [
     {
       "category": "Books",
@@ -10,8 +10,8 @@
       "image": "Zero to One.png",
       "imageFallback": "https://raw.githubusercontent.com/iShivRajpoot/iShivRajpoot.github.io/main/Zero%20to%20One.png",
       "link": "https://bitli.in/JTDobJx",
-      "tag": "Affiliate",
-      "cta": "Buy now"
+      "cta": "Buy now",
+      "type": "affiliate"
     },
     {
       "category": "Books",
@@ -22,8 +22,8 @@
       "image": "The Hard Thing about Hard Thing.png",
       "imageFallback": "https://raw.githubusercontent.com/iShivRajpoot/iShivRajpoot.github.io/main/The%20Hard%20Thing%20about%20Hard%20Thing.png",
       "link": "https://www.amazon.in/Hard-Thing-about-Building-Business/dp/3443952003/",
-      "tag": "Affiliate",
-      "cta": "Buy now"
+      "cta": "Buy now",
+      "type": "affiliate"
     }
   ]
 }
