@@ -83,34 +83,35 @@ Last entry ke baad comma lagao aur ye paste karo:
 - `platform`: `instagram` ya `youtube`
 - `tag`: `tips` (Tips & Tricks), `ai` (AI), `review` (Reviews)
 
-## 4. Shiv Select mein product add karna (`products.json`)
-Ye sponsored, affiliate aur review wale products ke liye hai. Last block ke baad comma lagao aur ye copy karke badlo:
+## 4. Techie Store mein product add karna (`products.json`)
+Pehle product ki photo upload karo: GitHub par `products/` folder kholo > Add file > Upload files.
+- **Photo ka size:** 1000 x 1000 pixel (square, 1:1), JPG ya WebP, 200 KB se kam. Product saaf white ya light background par ho aur charon taraf thodi jagah ho. Naam chhote letters me, bina space ke, jaise `oneplus-nord.jpg`.
+
+Phir `products.json` me `"products": [` ke andar block jodo (do blocks ke beech comma):
 
 ```json
 {
-  "name": "Product ka naam",
-  "brand": "Brand ka naam",
-  "category": "Gadgets",
+  "name": "OnePlus Nord CE4 5G",
+  "category": "Mobile Phones",
   "type": "affiliate",
-  "rating": 4.5,
-  "verdict": "Ek line mein aapki honest raay.",
-  "pros": ["Pehli achhi baat", "Doosri achhi baat"],
-  "cons": ["Ek kami"],
-  "price": 1499,
-  "oldPrice": 2999,
-  "cta": "Buy now",
-  "link": "https://aapka-affiliate-link",
-  "reviewUrl": "https://www.instagram.com/reel/XXXX/",
-  "image": "picks/product.jpg",
-  "date": "2026-12-02",
-  "featured": false
+  "caption": "Smooth AMOLED screen under Rs 25,000",
+  "description": "Fast charging, clean software and a bright display. A solid pick for students.",
+  "price": 24999,
+  "oldPrice": 26999,
+  "cta": "Buy on Amazon",
+  "link": "https://amzn.to/xxxx",
+  "image": "products/oneplus-nord.jpg",
+  "popular": 90
 }
 ```
-- **`type` zaroor likho:** `affiliate` (commission milega), `sponsored` (paid partnership) ya `gifted` (free product mila). Isse card par badge aur disclosure line apne aap aati hai. Sponsored ko chhupana nahi chahiye (India me ASCI ke rules ke hisab se bhi disclosure zaroori hai).
-- Review wala hissa (`rating`, `verdict`, `pros`, `cons`, `reviewUrl`) optional hai. Inme se kuch bhi doge to "Reviewed" badge lag jata hai. Rating tabhi do jab product sach me use kiya ho.
-- `featured: true` se wo bada "Top pick" card ban jata hai. Kisi product ko hatana ho to `"hidden": true` likh do.
-- Newest `date` wala upar aata hai. Filter buttons (Reviewed / Sponsored / Affiliate aur category) khud ban jaate hain.
-- Image sirf wahi lagao jo aapki ho ya jiski permission ho (brand ki official product image sponsored ho to brand se lo).
+- **Categories (sections):** Mobile Phones, Mobile Accessories, Gadgets, Mobile Back Covers, Chargers, Laptops. `category` me inme se ek naam bilkul waise hi likho. Nayi category chahiye to `products.json` ke `"categories"` me naam jodo. Khali category par "Coming soon" dikhta hai.
+- **Caption:** ek chhoti line (60 characters tak). **Description:** 1-2 line (160 characters tak).
+- **`type` zaroor likho:** `affiliate` (commission), `sponsored` (paid) ya `gifted` (free product). Isse badge aur disclosure apne aap lag jaati hai.
+- **Link:** Amazon/Flipkart ka affiliate link (amzn.to, fkrt.it, amazon.in...). Phone me ye link usi platform ke app me khulta hai.
+- **Upar chalne wala "Trending now":** isme saare products ek ke baad ek aate hain, beech wala bada. Kaun pehle aaye, ye `popular` number se tay hota hai (bada number = pehle). Asli click ginti ke liye baad me free analytics (GoatCounter) jod sakte hain.
+- Review hissa optional hai: `rating`, `verdict`, `pros`, `cons`, `reviewUrl`. Rating tabhi do jab product sach me use kiya ho.
+- Kisi ko chhupana ho to `"hidden": true`. Bada "Top pick" card chahiye to `"featured": true`.
+- Photo sirf wahi lagao jo aapki ho ya jiski permission ho.
 
 ## 5. Naya AI tool add karna (`tools.json`)
 Last entry ke baad comma lagao aur copy karke badlo:

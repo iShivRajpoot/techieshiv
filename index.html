@@ -770,7 +770,7 @@ footer{position:relative;z-index:2;padding:clamp(20px,4vw,50px) 0 28px}
 }
 @media(max-width:380px){.logo{font-size:14px}.logo .mark{width:30px;height:30px}}
 @media(prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  *:not(#view-store):not(#view-store *),*:not(#view-store):not(#view-store *)::before,*:not(#view-store):not(#view-store *)::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
   .panel{transition:none!important}
 }
 
@@ -1023,9 +1023,78 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
 @keyframes pkop{from{opacity:0;transform:translateY(-6px)}}
 .pk-moreBtn{display:flex;margin:30px auto 0}
 .pk-skel{height:360px;border-radius:30px;background:linear-gradient(100deg,rgba(255,255,255,.05) 30%,rgba(255,255,255,.12) 50%,rgba(255,255,255,.05) 70%);background-size:300% 100%;animation:updsh 1.4s linear infinite}
-@media(prefers-reduced-motion:reduce){.pk-orb{animation:none}.pk-js .pk-pre{opacity:1;transform:none;filter:none}}
 :root[data-theme="light"] .pk-search{background:rgba(109,40,217,.07);box-shadow:inset 0 0 0 1px rgba(80,40,180,.18)}
 :root[data-theme="light"] .pk-bar{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(80,40,180,.12)}
+
+/* ══════════ TECHIE STORE: extra motion ══════════ */
+.pk-stats{display:flex;flex-wrap:wrap;gap:12px;margin:6px 0 20px}
+.pk-stat{min-width:108px;padding:14px 20px;border-radius:22px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.pk-stat b{display:block;font-size:32px;line-height:1.05;font-weight:800;letter-spacing:-.03em;background:linear-gradient(135deg,#FFE452,#FFC400);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.pk-stat span{font-size:13px;color:var(--muted);font-weight:700}
+.pk-marq{overflow:hidden;margin:0 0 22px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.pk-marq-t{display:flex;width:max-content;animation:pkmq 42s linear infinite}
+.pk-marq-t .g{display:flex;flex:0 0 auto}
+.pk-marq-t span{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.pk-marq-t span::after{content:"\2726";margin:0 30px;color:#FFC400}
+@keyframes pkmq{to{transform:translateX(-50%)}}
+.pk-rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:8px 4px 22px;margin:0 -4px 2px;scrollbar-width:none}
+.pk-rail::-webkit-scrollbar{display:none}
+.pk-tile{flex:0 0 auto;width:176px;min-height:116px;scroll-snap-align:start;text-align:left;border:0;cursor:pointer;font:inherit;color:#fff;padding:16px 18px;border-radius:26px;position:relative;overflow:hidden;background:linear-gradient(145deg,hsl(var(--h) 72% 46%),hsl(calc(var(--h) + 38) 66% 30%));box-shadow:0 20px 34px -20px hsl(var(--h) 80% 40%),inset 0 1px 0 rgba(255,255,255,.3);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
+.pk-tile:hover{transform:translateY(-6px) rotate(-1.2deg);box-shadow:0 30px 40px -20px hsl(var(--h) 85% 45%),inset 0 1px 0 rgba(255,255,255,.35)}
+.pk-tile b{display:block;font-size:17px;font-weight:800;position:relative}
+.pk-tile span{font-size:13px;font-weight:700;opacity:.85;position:relative}
+.pk-tile .big{position:absolute;right:-4px;bottom:-26px;font-size:96px;font-weight:800;font-style:normal;line-height:1;opacity:.13;transition:transform .7s var(--ease)}
+.pk-tile:hover .big{transform:scale(1.15) rotate(-6deg)}
+.pk-tile[aria-pressed="true"]{outline:3px solid #FFC400;outline-offset:3px}
+.pk .thumb img{transform:translate3d(var(--tx,0px),calc(var(--ty,0px) + var(--sy,0px)),0) scale(var(--sc,1.05))}
+.pk-heart{position:absolute;right:12px;top:12px;z-index:3;width:42px;height:42px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:rgba(20,6,60,.55);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:transform .3s var(--ease),background .3s}
+.pk-heart:hover{transform:scale(1.1)}
+.pk-heart svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:fill .25s}
+.pk-heart[aria-pressed="true"]{background:#ec4899}
+.pk-heart[aria-pressed="true"] svg{fill:currentColor}
+.pk-heart.pop{animation:pkpop .55s var(--ease)}
+@keyframes pkpop{40%{transform:scale(1.4) rotate(-8deg)}}
+.pk-top{left:12px;right:auto}
+.pk-b.nw{background:#22d3ee;color:#04252b}
+.pk .buy{position:relative;overflow:hidden}
+.pk-rip{position:absolute;border-radius:50%;background:rgba(255,255,255,.6);transform:scale(0);animation:pkrip .65s ease-out forwards;pointer-events:none}
+@keyframes pkrip{to{transform:scale(1);opacity:0}}
+.pk-js .pk-pre{transform:translateY(34px) scale(.97)}
+@media(prefers-reduced-motion:reduce){#view-store .pk-orb,#view-store .pk-marq-t{animation:none!important}#view-store .pk-marq-t{flex-wrap:wrap;width:auto}#view-store .pk-marq-t .g+.g{display:none}.pk-js .pk-pre{filter:none}}
+:root[data-theme="light"] .pk-stat{background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(80,40,180,.14)}
+
+/* ══════════ TECHIE STORE: trending showcase ══════════ */
+.pk-show{position:relative;margin:4px 0 26px}
+.pk-show-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.pk-show-t{font-size:12.5px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#FFC400}
+.pk-play{width:38px;height:38px;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;color:var(--text);background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.pk-play svg{fill:currentColor}.pk-play .pl{display:none}.pk-play[data-paused="1"] .pl{display:block}.pk-play[data-paused="1"] .ps{display:none}
+.pk-stage{position:relative;height:clamp(390px,70vw,470px);outline:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pk-slide{position:absolute;left:50%;top:18px;width:clamp(190px,40vw,290px);border-radius:28px;overflow:hidden;text-decoration:none;color:var(--text);background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 30px 50px -28px rgba(0,0,0,.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transform:translateX(calc(-50% + var(--o,0)*88%)) scale(var(--sc,1));opacity:var(--op,0);z-index:var(--z,0);transition:transform .9s cubic-bezier(.22,.8,.22,1),opacity .6s ease,filter .6s ease,box-shadow .6s;will-change:transform,opacity}
+.pk-slide[data-p="0"]{--o:0;--sc:1.12;--op:1;--z:3;box-shadow:inset 0 0 0 1px rgba(255,212,60,.7),0 40px 60px -26px rgba(255,196,0,.45)}
+.pk-slide[data-p="1"],.pk-slide[data-p="-1"]{--sc:.8;--op:.78;--z:2;filter:saturate(.8) brightness(.8)}
+.pk-slide[data-p="1"]{--o:1}.pk-slide[data-p="-1"]{--o:-1}
+.pk-slide[data-p="h"]{--o:0;--sc:.55;--op:0;--z:1;pointer-events:none}
+.pk-s-img{aspect-ratio:1/1;margin:8px 8px 0;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 50% 40%,rgba(255,255,255,.95),rgba(222,208,255,.9));display:grid;place-items:center;position:relative}
+.pk-s-img img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain;filter:drop-shadow(0 12px 16px rgba(40,10,90,.3))}
+.pk-s-img b{font-size:60px;color:#fff;background:linear-gradient(145deg,#8B5CF6,#4C1D95);position:absolute;inset:0;display:grid;place-items:center}
+.pk-s-i{padding:12px 16px 16px;display:grid;gap:4px}
+.pk-s-n{font-weight:800;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.6em}
+.pk-s-p{font-weight:800;font-size:16px;color:#FFC400}
+.pk-s-p s{font-weight:500;font-size:12.5px;color:var(--muted);margin-left:6px}
+.pk-s-go{font-size:12.5px;font-weight:700;color:var(--muted)}
+.pk-arr{position:absolute;top:50%;z-index:5;width:44px;height:44px;border-radius:50%;border:0;cursor:pointer;font-size:28px;line-height:1;color:#fff;background:rgba(20,6,60,.6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pk-arr.l{left:0}.pk-arr.r{right:0}
+@media(max-width:600px){.pk-arr{display:none}}
+.pk-dots{display:flex;justify-content:center;gap:7px;margin-top:6px;flex-wrap:wrap}
+.pk-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;cursor:pointer;background:rgba(255,255,255,.3);transition:width .4s var(--ease),background .4s}
+.pk-dots button[aria-current="true"]{width:26px;background:linear-gradient(90deg,#FFE452,#FFC400)}
+a.p-name{color:inherit;text-decoration:none}a.p-name:hover{text-decoration:underline;text-underline-offset:3px}
+.pk-imgl{position:absolute;inset:0;display:block}
+.pk-cap{font-size:13.5px;font-weight:700;color:var(--accent);line-height:1.4}
+.pk-tile.zero{filter:saturate(.7);opacity:.92}
+:root[data-theme="light"] .pk-play{background:rgba(109,40,217,.08);box-shadow:inset 0 0 0 1px rgba(80,40,180,.2)}
+.pk-stats[hidden],.pk-bar[hidden],.pk-show[hidden],.pk-rail[hidden]{display:none!important}
 </style>
 </head>
 
@@ -1053,7 +1122,7 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
         <a href="#/about" data-route="about">About</a>
   <a href="#/services" data-route="services">Services</a>
         <a href="#/insights" data-route="insights">Insights</a>
-        <a href="#/store" data-route="store">Select</a>
+        <a href="#/store" data-route="store">Store</a>
         <a href="#/contact" data-route="contact">Contact</a>
       </div>
       <div class="mode" role="group" aria-label="Switch between Creator and AI Tools"><span class="mode-ind" aria-hidden="true"></span><a href="#/home" data-m="creator">Creator</a><a href="#/tools" data-m="tools">AI Tools</a></div>
@@ -1069,7 +1138,7 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
   <a href="#/services" data-route="services">Services</a>
   <a href="#/insights" data-route="insights">Insights</a>
   <a href="#/tools" data-route="tools">AI Tools</a>
-  <a href="#/store" data-route="store">Select</a>
+  <a href="#/store" data-route="store">Store</a>
   <a href="#/contact" data-route="contact">Contact</a>
 </div>
 
@@ -1162,7 +1231,7 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
         <a class="res glass" href="https://t.me/techie_shiv" target="_blank" rel="noopener"><span class="r-ico"><i class="fab fa-telegram-plane"></i></span><div><h3>Telegram channel</h3><p>Tips, tools and updates in one place. Join for the quickest updates.</p></div><i class="fas fa-arrow-right go"></i></a>
         <a class="res glass" href="https://www.instagram.com/techie.shiv/" target="_blank" rel="noopener"><span class="r-ico"><i class="fab fa-instagram"></i></span><div><h3>Instagram reels</h3><p>Short tech and AI tips in Hinglish. Easy to follow and quick to try.</p></div><i class="fas fa-arrow-right go"></i></a>
         <a class="res glass" href="https://www.youtube.com/@techie.shiv." target="_blank" rel="noopener"><span class="r-ico"><i class="fab fa-youtube"></i></span><div><h3>YouTube</h3><p>Videos for when you want to go a little deeper.</p></div><i class="fas fa-arrow-right go"></i></a>
-        <a class="res glass" href="#/store"><span class="r-ico"><i class="fas fa-tag"></i></span><div><h3>Shiv Select</h3><p>Products I reviewed, tried or recommend.</p></div><i class="fas fa-arrow-right go"></i></a>
+        <a class="res glass" href="#/store"><span class="r-ico"><i class="fas fa-tag"></i></span><div><h3>Techie Store</h3><p>Products I reviewed, tried or recommend.</p></div><i class="fas fa-arrow-right go"></i></a>
       </div>
     </div>
   </section>
@@ -1325,63 +1394,41 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
   </section>
 </div>
 
-<div class="view" id="view-store" data-desc="Shiv Select: gadgets, tools and books reviewed or recommended by Techie Shiv, with honest labels for affiliate and sponsored picks." data-title="Shiv Select" hidden>
+<div class="view" id="view-store" data-desc="Techie Store: phones, laptops, chargers, accessories and gadgets reviewed or recommended by Techie Shiv, with honest labels for affiliate and sponsored picks." data-title="Techie Store" hidden>
   <section class="page">
     <div class="wrap">
       <div class="page-head pk-head">
         <span class="pk-orb o1" aria-hidden="true"></span><span class="pk-orb o2" aria-hidden="true"></span><span class="pk-orb o3" aria-hidden="true"></span>
         <p class="pk-eyebrow">Curated by Techie Shiv</p>
-        <h2 id="pkTitle">Shiv Select</h2>
-        <p class="lead">Gadgets, tools and books I have reviewed, tried or been asked to feature. Every one is labelled, so you always know why it is here.</p>
+        <h2 id="pkTitle">Techie Store</h2>
+        <p class="lead">Phones, laptops, chargers, accessories and gadgets I have reviewed, tried or been asked to feature. Every one is labelled, so you always know why it is here.</p>
         <ul class="pk-legend" aria-label="What the labels mean">
           <li><b class="pk-b rv">Reviewed</b> I have tried it and shared my honest verdict.</li>
           <li><b class="pk-b af">Affiliate link</b> I may earn a small commission if you buy, at no extra cost to you.</li>
           <li><b class="pk-b sp">Sponsored</b> A paid partnership. I was paid or given the product to feature it.</li>
         </ul>
       </div>
+      <section class="pk-show" id="pkShow" hidden aria-roledescription="carousel" aria-label="Trending products">
+        <div class="pk-show-h"><span class="pk-show-t">Trending now</span>
+          <button class="pk-play" id="pkPlay" type="button" aria-label="Pause the moving products"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><g class="ps"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></g><path class="pl" d="M7 4.5v15l12-7.5z"/></svg></button></div>
+        <div class="pk-stage" id="pkStage" tabindex="0" aria-live="off"></div>
+        <button class="pk-arr l" id="pkPrev" type="button" aria-label="Previous product">&#8249;</button><button class="pk-arr r" id="pkNext" type="button" aria-label="Next product">&#8250;</button>
+        <div class="pk-dots" id="pkDots"></div>
+      </section>
+      <div class="pk-stats" id="pkStats" hidden>
+        <div class="pk-stat"><b id="stN">0</b><span>Picks</span></div>
+        <div class="pk-stat"><b id="stC">0</b><span>Categories</span></div>
+        <div class="pk-stat"><b id="stR">0</b><span>Reviewed</span></div>
+      </div>
+      <div class="pk-rail" id="pkRail" role="group" aria-label="Browse by category" hidden></div>
       <div class="pk-bar" id="pkBar" hidden>
         <label class="pk-search"><span class="sr-only">Search products</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="pkSearch" type="search" placeholder="Search products, brands…" autocomplete="off" enterkeyhint="search"></label>
         <div class="filters" id="typeFilters" role="group" aria-label="Filter by type"></div>
         <div class="filters" id="catFilters" role="group" aria-label="Filter by category"></div>
       </div>
       <p class="pk-count" id="pkCount" aria-live="polite"></p>
-      <div id="catalog">
-      <h3 class="sub" style="margin-top:0">Books</h3>
-      <div class="products">
-
-        <article class="product">
-          <div class="thumb">
-            <img src="Zero to One.png" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/iShivRajpoot/iShivRajpoot.github.io/main/Zero%20to%20One.png';" alt="Zero to One book cover">
-          </div>
-          <div class="p-body">
-            <div class="p-tag">Book</div>
-            <div class="p-name">Zero to One: Notes on Start Ups, or How to Build the Future</div>
-            <p class="p-desc">Peter Thiel's startup blueprint. Essential reading for modern creators and digital entrepreneurs.</p>
-            <div class="p-foot">
-              <div class="price">₹283<s>₹499</s></div>
-              <a class="buy" href="https://bitli.in/JTDobJx" target="_blank" rel="noopener sponsored">Buy now <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="product">
-          <div class="thumb">
-            <img src="The Hard Thing about Hard Thing.png" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='https://raw.githubusercontent.com/iShivRajpoot/iShivRajpoot.github.io/main/The%20Hard%20Thing%20about%20Hard%20Thing.png';" alt="The Hard Thing About Hard Things book cover">
-          </div>
-          <div class="p-body">
-            <div class="p-tag">Book</div>
-            <div class="p-name">The Hard Thing About Hard Things by Ben Horowitz</div>
-            <p class="p-desc">Honest management lessons and startup leadership stories from Silicon Valley.</p>
-            <div class="p-foot">
-              <div class="price">₹275<s>₹599</s></div>
-              <a class="buy" href="https://www.amazon.in/Hard-Thing-about-Building-Business/dp/3443952003/" target="_blank" rel="noopener sponsored">Buy now <i class="fas fa-arrow-right"></i></a>
-            </div>
-          </div>
-        </article>
-
-      </div>
-      </div>
-      <p class="note"><i class="fas fa-circle-info"></i><span>These are affiliate links. I earn a commission at no extra cost to you.</span></p>
+      <div id="catalog"><div class="pk-grid"><p class="pk-empty">Loading products...</p></div></div>
+      <p class="note"><i class="fas fa-circle-info"></i><span>Some links are affiliate or sponsored and are always labelled. If you buy through them I may earn a small commission, at no extra cost to you.</span></p>
     </div>
   </section>
 </div>
@@ -1437,7 +1484,7 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
         </div>
         <div class="sf-col" role="navigation" aria-label="Explore">
           <h4>Explore</h4>
-          <a href="#/home">Home</a><a href="#/about">About me</a><a href="#/insights">Insights</a><a href="#/store">Select</a>
+          <a href="#/home">Home</a><a href="#/about">About me</a><a href="#/insights">Insights</a><a href="#/store">Store</a>
         </div>
         <div class="sf-col" role="navigation" aria-label="Work together">
           <h4>Work together</h4>
@@ -1680,6 +1727,15 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
   }
   function rating(p){ var r=parseFloat(p.rating); return r>=1&&r<=5?Math.round(r*2)/2:0; }
   function isReviewed(p){ return !!(rating(p)||p.verdict||(p.pros&&p.pros.length)||(p.cons&&p.cons.length)||p.reviewUrl); }
+  /* saved items live only in this visitor's browser */
+  var savedSet={}; try{ (JSON.parse(localStorage.getItem('storeSaved')||'[]')||[]).forEach(function(k){ savedSet[k]=1; }); }catch(e){}
+  function key(p){ return p.link; }
+  function pid(p){ return String(p.id||p.name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60); }
+  /* if you add GoatCounter (free analytics) later, product clicks are counted automatically */
+  document.addEventListener('click',function(e){ var a=e.target.closest&&e.target.closest('a[data-pid]'); if(a){ try{ if(window.goatcounter&&goatcounter.count) goatcounter.count({path:'click/'+a.getAttribute('data-pid'),title:a.getAttribute('data-pid'),event:true}); }catch(x){} } });
+  function isSaved(p){ return !!savedSet[key(p)]; }
+  function toggleSaved(k){ if(savedSet[k]) delete savedSet[k]; else savedSet[k]=1; try{ localStorage.setItem('storeSaved',JSON.stringify(Object.keys(savedSet))); }catch(e){} return !!savedSet[k]; }
+  function isNew(p){ if(!p.date) return false; var d=new Date(p.date+'T00:00:00'); return !isNaN(d)&&(Date.now()-d.getTime())<14*864e5&&d.getTime()<=Date.now()+864e5; }
   function list(items,cls,title){
     var d=el('div',cls); d.appendChild(el('h4',null,title)); var u=el('ul');
     items.forEach(function(i){ u.appendChild(el('li',null,i)); }); d.appendChild(u); return d;
@@ -1691,18 +1747,23 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
       var img=document.createElement('img'); img.src=p.image; img.alt=p.alt||p.name; img.loading='lazy'; img.decoding='async';
       var fail=function(){ img.remove(); th.className+=' ph'; th.insertBefore(document.createTextNode((p.name||'?').trim().charAt(0).toUpperCase()),th.firstChild); };
       img.onerror=function(){ if(p.imageFallback){ img.onerror=fail; img.src=p.imageFallback; } else fail(); };
-      th.appendChild(img);
+      var il=el('a','pk-imgl'); il.href=p.link; il.target='_blank'; il.rel='noopener noreferrer sponsored nofollow'; il.setAttribute('data-pid',pid(p)); il.setAttribute('aria-label',p.name); il.appendChild(img); th.appendChild(il);
     } else { th.className+=' ph'; th.textContent=(p.name||'?').trim().charAt(0).toUpperCase(); }
     if(feat) th.appendChild(el('span','pk-top','Top pick'));
+    var hb=el('button','pk-heart'); hb.type='button'; var sv=isSaved(p); hb.setAttribute('aria-pressed',sv?'true':'false'); hb.setAttribute('aria-label',sv?'Remove from saved':'Save for later');
+    hb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 2.6 5 6 5c2 0 3.4 1.1 4.2 2.4h3.6C14.6 6.1 16 5 18 5c3.4 0 5.1 3.4 3.6 6.8C19.5 16.4 12 21 12 21z"/></svg>';
+    th.appendChild(hb);
     art.appendChild(th);
     var body=el('div','p-body'), badges=el('div','pk-badges');
+    if(isNew(p)) badges.appendChild(el('span','pk-b nw','New'));
     if(isReviewed(p)) badges.appendChild(el('span','pk-b rv','Reviewed'));
     if(kind) badges.appendChild(el('span','pk-b '+KINDS[kind].cls,KINDS[kind].label));
     else if(p.tag) badges.appendChild(el('span','pk-b af',String(p.tag)));
     badges.appendChild(el('span','pk-cat',p.category||'Product'));
     body.appendChild(badges);
     if(p.brand) body.appendChild(el('div','pk-brand',p.brand));
-    body.appendChild(el('div','p-name',p.name));
+    var nm=el('a','p-name',p.name); nm.href=p.link; nm.target='_blank'; nm.rel='noopener noreferrer sponsored nofollow'; nm.setAttribute('data-pid',pid(p)); body.appendChild(nm);
+    if(p.caption) body.appendChild(el('div','pk-cap',p.caption));
     if(r){
       var rt=el('div','pk-rate'); rt.setAttribute('role','img'); rt.setAttribute('aria-label','My rating: '+r+' out of 5');
       var st=el('span','stars','★★★★★'); st.style.setProperty('--p',(r/5*100)+'%'); st.setAttribute('aria-hidden','true');
@@ -1724,7 +1785,7 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
       foot.appendChild(price);
     }
     var acts=el('div','pk-actions');
-    var buy=el('a','buy'); buy.href=p.link; buy.target='_blank'; buy.rel='noopener noreferrer sponsored nofollow';
+    var buy=el('a','buy'); buy.href=p.link; buy.target='_blank'; buy.rel='noopener noreferrer sponsored nofollow'; buy.setAttribute('data-pid',pid(p));
     buy.appendChild(document.createTextNode((p.cta||'View')+' ')); buy.appendChild(el('i','fas fa-arrow-right'));
     acts.appendChild(buy);
     if(safeUrl(p.reviewUrl)){ var rv=el('a','pk-rev',p.reviewLabel||'Watch my review'); rv.href=p.reviewUrl; rv.target='_blank'; rv.rel='noopener noreferrer'; acts.appendChild(rv); }
@@ -1737,21 +1798,36 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
     .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(data){
       var all=((data&&data.products)||[]).filter(function(p){ return p&&p.name&&safeUrl(p.link)&&!p.hidden; }).map(function(p,i){ p.__i=i; return p; });
-      if(!all.length) return;
       all.sort(function(a,b){
         if(!!b.featured!==!!a.featured) return b.featured?1:-1;
         var da=a.date||'', db=b.date||''; if(da!==db) return da<db?1:-1;
         return a.__i-b.__i;
       });
-      var cats=[]; all.forEach(function(p){ var c=p.category||'Products'; if(cats.indexOf(c)<0) cats.push(c); });
+      var cats=[]; ((data&&data.categories)||[]).forEach(function(c){ var n=typeof c==='string'?c:(c&&c.name); if(n&&cats.indexOf(n)<0) cats.push(n); });
+      all.forEach(function(p){ var c=p.category||'Products'; if(cats.indexOf(c)<0) cats.push(c); });
       var types=[]; if(all.some(isReviewed)) types.push(['reviewed','Reviewed']);
       if(all.some(function(p){ var k=kindOf(p); return k==='sponsored'||k==='gifted'; })) types.push(['sponsored','Sponsored']);
       if(all.some(function(p){ return kindOf(p)==='affiliate'; })) types.push(['affiliate','Affiliate']);
+      types.push(['saved','Saved']);
       var st={type:'all',cat:'All',q:''}, shown=PAGE, io=null;
+      function countUp(node,to){
+        if(!node) return; var t0=performance.now(), dur=1400;
+        (function f(t){ var k=Math.min(1,(t-t0)/dur); node.textContent=Math.round(to*(1-Math.pow(1-k,3))); if(k<1) requestAnimationFrame(f); })(t0);
+      }
+      var stats=document.getElementById('pkStats'); if(stats&&all.length){ stats.hidden=false;
+        countUp(document.getElementById('stN'),all.length); countUp(document.getElementById('stC'),cats.length); countUp(document.getElementById('stR'),all.filter(isReviewed).length); }
+      function savedCount(){ return Object.keys(savedSet).length; }
+      function refreshSaved(){ Array.prototype.forEach.call(tf.children,function(b){ if(b.getAttribute('data-k')==='saved') b.textContent='\u2665 Saved'+(savedCount()?' ('+savedCount()+')':''); }); }
+      function syncUI(){
+        Array.prototype.forEach.call(cf.children,function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-k')===st.cat?'true':'false'); });
+        Array.prototype.forEach.call(tf.children,function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-k')===st.type?'true':'false'); });
+        var rail=document.getElementById('pkRail'); if(rail) Array.prototype.forEach.call(rail.children,function(b){ b.setAttribute('aria-pressed',b.getAttribute('data-k')===st.cat&&st.cat!=='All'?'true':'false'); });
+      }
       function match(p){
         var c=(p.category||'Products'), k=kindOf(p);
         if(st.cat!=='All'&&c!==st.cat) return false;
         if(st.q){ var hay=[p.name,p.brand,p.category,p.description,p.verdict].join(' ').toLowerCase(); if(hay.indexOf(st.q)<0) return false; }
+        if(st.type==='saved') return isSaved(p);
         if(st.type==='reviewed') return isReviewed(p);
         if(st.type==='sponsored') return k==='sponsored'||k==='gifted';
         if(st.type==='affiliate') return k==='affiliate';
@@ -1759,7 +1835,7 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
       }
       /* ---- motion ---- */
       function reveal(cards){
-        if(reduced||!('IntersectionObserver' in window)){ cards.forEach(function(c){ c.classList.remove('pk-pre'); var s=c.querySelector('.stars'); if(s) s.classList.add('go'); }); return; }
+        if(!('IntersectionObserver' in window)){ cards.forEach(function(c){ c.classList.remove('pk-pre'); var s=c.querySelector('.stars'); if(s) s.classList.add('go'); }); return; }
         if(io) io.disconnect();
         io=new IntersectionObserver(function(es){
           es.forEach(function(e){
@@ -1774,14 +1850,39 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
         if(reduced||!fine) return;
         var th=c.querySelector('.thumb img'), buy=c.querySelector('.buy');
         c.addEventListener('pointermove',function(e){
-          if(th){ var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; th.style.transform='translate3d('+(x*-14).toFixed(1)+'px,'+(y*-14).toFixed(1)+'px,0) scale(1.06)'; }
+          if(th){ var r=c.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; th.style.setProperty('--tx',(x*-14).toFixed(1)+'px'); th.style.setProperty('--ty',(y*-14).toFixed(1)+'px'); th.style.setProperty('--sc','1.1'); }
           if(buy){ var b=buy.getBoundingClientRect(), dx=e.clientX-(b.left+b.width/2), dy=e.clientY-(b.top+b.height/2), d=Math.hypot(dx,dy);
             buy.style.transform=d<110?'translate('+(dx*.12).toFixed(1)+'px,'+(dy*.2).toFixed(1)+'px)':''; }
         });
-        c.addEventListener('pointerleave',function(){ if(th) th.style.transform=''; if(buy) buy.style.transform=''; });
+        c.addEventListener('pointerleave',function(){ if(th){ th.style.removeProperty('--tx'); th.style.removeProperty('--ty'); th.style.removeProperty('--sc'); } if(buy) buy.style.transform=''; });
       }
+      /* button ripple + saved hearts work on every device */
+      function extras(c,p){
+        var buy=c.querySelector('.buy');
+        if(buy) buy.addEventListener('pointerdown',function(e){
+          var r=buy.getBoundingClientRect(), d=Math.max(r.width,r.height)*2, sp=el('span','pk-rip');
+          sp.style.width=sp.style.height=d+'px'; sp.style.left=(e.clientX-r.left-d/2)+'px'; sp.style.top=(e.clientY-r.top-d/2)+'px';
+          buy.appendChild(sp); setTimeout(function(){ sp.remove(); },700);
+        });
+        var h=c.querySelector('.pk-heart');
+        if(h) h.addEventListener('click',function(){
+          var on=toggleSaved(key(p)); h.setAttribute('aria-pressed',on?'true':'false'); h.setAttribute('aria-label',on?'Remove from saved':'Save for later');
+          h.classList.remove('pop'); void h.offsetWidth; h.classList.add('pop'); refreshSaved();
+          if(!on&&st.type==='saved'){ setTimeout(function(){ draw(); },350); }
+        });
+      }
+      /* scroll parallax on product photos */
+      var pxOn=!reduced&&'requestAnimationFrame' in window, pxBusy=false;
+      function parallax(){
+        pxBusy=false; var vh=innerHeight;
+        Array.prototype.forEach.call(box.querySelectorAll('.pk .thumb img'),function(im){
+          var r=im.parentNode.getBoundingClientRect(); if(r.bottom<-50||r.top>vh+50) return;
+          var off=((r.top+r.height/2)-vh/2)/vh; im.style.setProperty('--sy',(off*-14).toFixed(1)+'px');
+        });
+      }
+      if(pxOn) addEventListener('scroll',function(){ if(!pxBusy){ pxBusy=true; requestAnimationFrame(parallax); } },{passive:true});
       function tick(n){
-        if(reduced||!count.animate){ count.textContent=n+(n===1?' pick':' picks'); return; }
+        if(!count.animate){ count.textContent=n+(n===1?' pick':' picks'); return; }
         var from=parseInt(count.getAttribute('data-n')||'0',10)||0, t0=performance.now(), dur=600; count.setAttribute('data-n',n);
         (function f(t){ var k=Math.min(1,(t-t0)/dur), v=Math.round(from+(n-from)*(1-Math.pow(1-k,3))); count.textContent=v+(v===1?' pick':' picks'); if(k<1) requestAnimationFrame(f); })(t0);
       }
@@ -1789,8 +1890,11 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
       function draw(keep){
         var list=all.filter(match), slice=list.slice(0,shown); box.textContent='';
         var grid=el('div','pk-grid'); document.documentElement.classList.add('pk-js');
-        if(!list.length) grid.appendChild(el('p','pk-empty','Nothing found. Try a different word or filter.'));
-        var cards=slice.map(function(p){ var c=card(p,!!p.featured&&st.type==='all'&&st.cat==='All'&&!st.q); c.classList.add('pk-pre'); grid.appendChild(c); motion(c); return c; });
+        if(!list.length){
+          var msg=!all.length?'Products are being added. Check back very soon.':st.type==='saved'?'Nothing saved yet. Tap the heart on any product to keep it here.':(st.q?'Nothing found. Try a different word or filter.':(st.cat!=='All'?'Coming soon in '+st.cat+'.':'Nothing here yet.'));
+          grid.appendChild(el('p','pk-empty',msg));
+        }
+        var cards=slice.map(function(p){ var c=card(p,!!p.featured&&st.type==='all'&&st.cat==='All'&&!st.q); c.classList.add('pk-pre'); grid.appendChild(c); motion(c); extras(c,p); return c; });
         box.appendChild(grid);
         if(list.length>shown){
           more=el('button','btn btn-g pk-moreBtn','Show more ('+(list.length-shown)+')'); more.type='button';
@@ -1799,7 +1903,7 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
           if('IntersectionObserver' in window){ var so=new IntersectionObserver(function(e){ if(e[0].isIntersecting){ so.disconnect(); shown+=PAGE; draw(true); } },{rootMargin:'400px'}); so.observe(more); }
         }
         tick(list.length);
-        reveal(cards);
+        reveal(cards); syncUI(); if(pxOn) parallax();
         if(window.__prepare) window.__prepare(box);
         if(window.ScrollTrigger) setTimeout(function(){ ScrollTrigger.refresh(); },250);
       }
@@ -1807,16 +1911,81 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
       function chips(host,items,key){
         host.textContent=''; if(items.length<2){ host.hidden=true; return false; } host.hidden=false;
         items.forEach(function(it,k){
-          var b=el('button',null,it[1]); b.type='button'; b.setAttribute('aria-pressed',k===0?'true':'false');
-          b.addEventListener('click',function(){
-            st[key]=it[0]; shown=PAGE; Array.prototype.forEach.call(host.children,function(x){ x.setAttribute('aria-pressed',x===b?'true':'false'); }); draw();
-          });
+          var b=el('button',null,it[1]); b.type='button'; b.setAttribute('data-k',it[0]); b.setAttribute('aria-pressed',k===0?'true':'false');
+          b.addEventListener('click',function(){ st[key]=it[0]; shown=PAGE; draw(); });
           host.appendChild(b);
         });
         return true;
       }
       var a1=chips(tf,[['all','All']].concat(types),'type'), a2=chips(cf,[['All','All categories']].concat(cats.map(function(c){ return [c,c]; })),'cat');
-      bar.hidden=false;
+      bar.hidden=!all.length;
+      /* category tiles */
+      var rail=document.getElementById('pkRail');
+      if(rail&&cats.length>=1){
+        rail.hidden=false; rail.textContent='';
+        cats.forEach(function(c,i){
+          var n=all.filter(function(p){ return (p.category||'Products')===c; }).length;
+          var t=el('button','pk-tile'); t.type='button'; t.setAttribute('data-k',c); t.setAttribute('aria-pressed','false'); t.style.setProperty('--h',(265+i*47)%360);
+          if(!n) t.className+=' zero'; t.appendChild(el('b',null,c)); t.appendChild(el('span',null,n?n+(n===1?' product':' products'):'Coming soon')); t.appendChild(el('i','big',c.charAt(0).toUpperCase()));
+          t.addEventListener('click',function(){ st.cat=(st.cat===c?'All':c); shown=PAGE; draw(); });
+          rail.appendChild(t);
+        });
+      }
+      /* ---- trending showcase: three at a time, centre one larger, moves on by itself ---- */
+      (function(){
+        var show=document.getElementById('pkShow'), stage=document.getElementById('pkStage'), dots=document.getElementById('pkDots'), playBtn=document.getElementById('pkPlay');
+        if(!show||!stage||!all.length) return;
+        var items=all.slice().sort(function(a,b){
+          var pa=+a.popular||+a.trending||0, pb=+b.popular||+b.trending||0; if(pa!==pb) return pb-pa;
+          if(!!b.featured!==!!a.featured) return b.featured?1:-1;
+          var da=a.date||'', db=b.date||''; if(da!==db) return da<db?1:-1; return a.__i-b.__i;
+        }).slice(0,20);
+        var n=items.length, cur=0, timer=null, playing=true, hold=false, off=false, slides=[];
+        show.hidden=false;
+        items.forEach(function(p,i){
+          var a=el('a','pk-slide'); a.href=p.link; a.target='_blank'; a.rel='noopener noreferrer sponsored nofollow'; a.setAttribute('data-pid',pid(p)); a.setAttribute('aria-label',p.name);
+          var im=el('div','pk-s-img');
+          if(p.image){ var img=document.createElement('img'); img.src=p.image; img.alt=''; img.loading=i<3?'eager':'lazy'; img.decoding='async'; img.draggable=false;
+            img.onerror=function(){ img.remove(); im.appendChild(el('b',null,(p.name||'?').trim().charAt(0).toUpperCase())); }; im.appendChild(img); }
+          else im.appendChild(el('b',null,(p.name||'?').trim().charAt(0).toUpperCase()));
+          a.appendChild(im);
+          var inf=el('div','pk-s-i'); inf.appendChild(el('div','pk-s-n',p.name));
+          if(p.price!==undefined&&p.price!==null&&p.price!==''){ var pr=el('div','pk-s-p',money(p.price)); if(p.oldPrice) pr.appendChild(el('s',null,money(p.oldPrice))); inf.appendChild(pr); }
+          inf.appendChild(el('div','pk-s-go',(p.cta||'View')+' on the store')); a.appendChild(inf);
+          a.addEventListener('click',function(e){ if(dragged){ e.preventDefault(); return; } if(slides[i].getAttribute('data-p')!=='0'){ e.preventDefault(); go(i,true); } });
+          stage.appendChild(a); slides.push(a);
+        });
+        for(var k=0;k<n&&n>1&&n<=14;k++){ (function(k){ var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Show product '+(k+1)); b.addEventListener('click',function(){ go(k,true); }); dots.appendChild(b); })(k); }
+        function render(){
+          slides.forEach(function(a,i){
+            var d=((i-cur)%n+n)%n; if(d>n/2) d-=n; if(n===2&&d===-1) d=1;
+            var pos=d===0?'0':d===1?'1':d===-1?'-1':'h';
+            a.setAttribute('data-p',pos); a.tabIndex=pos==='0'?0:-1; a.setAttribute('aria-hidden',pos==='h'?'true':'false');
+          });
+          Array.prototype.forEach.call(dots.children,function(b,k){ if(k===cur) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
+        }
+        function go(i,user){ cur=((i%n)+n)%n; render(); if(user) restart(5500); }
+        function next(){ go(cur+1); }
+        function restart(delay){ clearInterval(timer); timer=null; if(playing&&n>1) setTimeout(function(){ if(playing&&!timer) start(); },delay||0); }
+        function start(){ clearInterval(timer); timer=setInterval(function(){ if(!hold&&!off&&!document.hidden) next(); },2800); }
+        function setPlaying(v){ playing=v; playBtn.setAttribute('data-paused',v?'0':'1'); playBtn.setAttribute('aria-label',v?'Pause the moving products':'Play the moving products'); stage.setAttribute('aria-live',v?'off':'polite'); if(v) start(); else clearInterval(timer); }
+        playBtn.addEventListener('click',function(){ setPlaying(!playing); });
+        document.getElementById('pkPrev').addEventListener('click',function(){ go(cur-1,true); });
+        document.getElementById('pkNext').addEventListener('click',function(){ go(cur+1,true); });
+        stage.addEventListener('keydown',function(e){ if(e.key==='ArrowRight'){ go(cur+1,true); e.preventDefault(); } if(e.key==='ArrowLeft'){ go(cur-1,true); e.preventDefault(); } });
+        show.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') hold=true; });
+        show.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse') hold=false; });
+        stage.addEventListener('focusin',function(){ hold=true; }); stage.addEventListener('focusout',function(){ hold=false; });
+        var sx=0, dragged=false, down=false;
+        stage.addEventListener('pointerdown',function(e){ down=true; dragged=false; sx=e.clientX; });
+        stage.addEventListener('pointerup',function(e){ if(!down) return; down=false; var dx=e.clientX-sx; if(Math.abs(dx)>40){ dragged=true; go(cur+(dx<0?1:-1),true); setTimeout(function(){ dragged=false; },60); } });
+        stage.addEventListener('pointercancel',function(){ down=false; });
+        render();
+        if(n>1){ setPlaying(true); } else playBtn.style.display='none';
+        /* only run while it is on screen */
+        if('IntersectionObserver' in window) new IntersectionObserver(function(es){ off=!es[0].isIntersecting; },{threshold:.15}).observe(show);
+      })();
+      refreshSaved();
       draw();
     })
     .catch(function(){ /* keep the built-in cards */ });
@@ -1824,12 +1993,16 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
 
 
 
-/* ── Shiv Select: title letters rise in whenever the page opens ── */
+/* ── Techie Store: title letters rise in whenever the page opens (a soft fade if the phone asks for reduced motion) ── */
 (function(){
-  var h=document.getElementById('pkTitle'); if(!h||!h.animate||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var txt=h.textContent; h.setAttribute('aria-label',txt); h.textContent='';
-  var chars=[]; Array.prototype.forEach.call(txt,function(c){ var s=document.createElement('span'); s.className='ch'; s.setAttribute('aria-hidden','true'); s.textContent=c===' '?' ':c; h.appendChild(s); chars.push(s); });
-  function play(){ chars.forEach(function(s,i){ s.animate([{transform:'translateY(60%) rotate(6deg)',opacity:0,filter:'blur(8px)'},{transform:'none',opacity:1,filter:'none'}],{duration:800,delay:i*45,easing:'cubic-bezier(.22,.8,.22,1)',fill:'backwards'}); }); }
+  var h=document.getElementById('pkTitle'); if(!h||!h.animate) return;
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var txt=h.textContent, chars=[];
+  if(!calm){ h.setAttribute('aria-label',txt); h.textContent=''; Array.prototype.forEach.call(txt,function(c){ var s=document.createElement('span'); s.className='ch'; s.setAttribute('aria-hidden','true'); s.textContent=c===' '?' ':c; h.appendChild(s); chars.push(s); }); }
+  function play(){
+    if(calm){ h.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:700,easing:'ease-out',fill:'backwards'}); return; }
+    chars.forEach(function(s,i){ s.animate([{transform:'translateY(60%) rotate(6deg)',opacity:0,filter:'blur(8px)'},{transform:'none',opacity:1,filter:'none'}],{duration:800,delay:i*45,easing:'cubic-bezier(.22,.8,.22,1)',fill:'backwards'}); });
+  }
   if('IntersectionObserver' in window){ var was=false; new IntersectionObserver(function(es){ var v=es[0].isIntersecting; if(v&&!was) play(); was=v; },{threshold:.3}).observe(h); } else play();
 })();
 
