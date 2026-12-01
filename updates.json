@@ -1,0 +1,142 @@
+{
+  "_how_to_add": "Each post is one {...} block inside the list below. Newest first. slug: lowercase letters, numbers and dashes only; it becomes the post address. images: put your 1:1 pictures in updates/<slug>/ and list them in order. body: each line in the list is one paragraph; start a line with '## ' for a heading or '- ' for a bullet. You can use **bold** and [text](https://link). translations: optional, one block per language code (hi, mr, bn, ta, te, gu, kn, ml, pa, or, ur). Only post images you own or have permission to use. See GUIDE.md section 7.",
+  "site": "https://ishivrajpoot.github.io/techieshiv/",
+  "instagram": "https://www.instagram.com/techie.shiv/",
+  "comments": {
+    "provider": "giscus",
+    "repo": "iShivRajpoot/techieshiv",
+    "repoId": "R_kgDOVPfSVA",
+    "category": "Announcements",
+    "categoryId": ""
+  },
+  "updates": [
+    {
+      "slug": "welcome-to-daily-updates",
+      "date": "2026-12-01",
+      "tag": "Announcement",
+      "sample": true,
+      "title": "Welcome to Daily Updates",
+      "summary": "Every post I share on Instagram, with the full story, in your language.",
+      "images": [
+        "updates/welcome-to-daily-updates/1.jpg",
+        "updates/welcome-to-daily-updates/2.jpg",
+        "updates/welcome-to-daily-updates/3.jpg"
+      ],
+      "alt": "Daily Updates welcome post",
+      "credit": "Original artwork by Techie Shiv",
+      "instagram": "",
+      "body": [
+        "This is where I share my daily Instagram posts, with the full explanation that does not fit in a caption.",
+        "## What you will find here",
+        "- Tech and AI tips in simple words",
+        "- Step-by-step guides you can follow",
+        "- Every post in your language",
+        "## Read in your language",
+        "Use the language buttons above the post to switch between English, Hindi, Bengali, Tamil, Telugu and Marathi.",
+        "Have a question? Leave a comment below, or message me on Instagram."
+      ],
+      "translations": {
+        "hi": {
+          "title": "Daily Updates में आपका स्वागत है",
+          "summary": "मेरी हर Instagram पोस्ट, पूरी जानकारी के साथ, आपकी अपनी भाषा में।",
+          "body": [
+            "यहाँ मैं अपनी रोज़ की Instagram पोस्ट शेयर करता हूँ, पूरी जानकारी के साथ जो कैप्शन में नहीं आ पाती।",
+            "## यहाँ आपको क्या मिलेगा",
+            "- आसान शब्दों में टेक और AI टिप्स",
+            "- स्टेप-बाय-स्टेप गाइड",
+            "- हर पोस्ट आपकी भाषा में",
+            "## अपनी भाषा में पढ़ें",
+            "पोस्ट के ऊपर दिए भाषा बटन से अंग्रेज़ी, हिन्दी, बंगाली, तमिल, तेलुगु या मराठी चुनें।",
+            "कोई सवाल है? नीचे कमेंट करें या Instagram पर मैसेज करें।"
+          ]
+        },
+        "mr": {
+          "title": "Daily Updates मध्ये आपले स्वागत आहे",
+          "summary": "माझी प्रत्येक Instagram पोस्ट, संपूर्ण माहितीसह, तुमच्या भाषेत.",
+          "body": [
+            "इथे मी माझ्या रोजच्या Instagram पोस्ट शेअर करतो, कॅप्शनमध्ये न मावणाऱ्या संपूर्ण माहितीसह.",
+            "## इथे तुम्हाला काय मिळेल",
+            "- सोप्या शब्दांत टेक आणि AI टिप्स",
+            "- टप्प्याटप्प्याने मार्गदर्शन",
+            "- प्रत्येक पोस्ट तुमच्या भाषेत",
+            "## तुमच्या भाषेत वाचा",
+            "पोस्टच्या वरच्या भाषा बटणांनी इंग्रजी, हिंदी, बंगाली, तमिळ, तेलुगू किंवा मराठी निवडा.",
+            "प्रश्न आहे? खाली कमेंट करा किंवा Instagram वर मेसेज करा."
+          ]
+        },
+        "bn": {
+          "title": "Daily Updates-এ স্বাগতম",
+          "summary": "আমার প্রতিটি Instagram পোস্ট, পুরো বিবরণসহ, আপনার নিজের ভাষায়।",
+          "body": [
+            "এখানে আমি আমার প্রতিদিনের Instagram পোস্ট শেয়ার করি, ক্যাপশনে যা ধরে না সেই পুরো ব্যাখ্যাসহ।",
+            "## এখানে কী পাবেন",
+            "- সহজ ভাষায় টেক ও AI টিপস",
+            "- ধাপে ধাপে গাইড",
+            "- প্রতিটি পোস্ট আপনার ভাষায়",
+            "## নিজের ভাষায় পড়ুন",
+            "পোস্টের ওপরের ভাষার বোতাম দিয়ে ইংরেজি, হিন্দি, বাংলা, তামিল, তেলুগু বা মারাঠি বেছে নিন।",
+            "কোনো প্রশ্ন আছে? নিচে কমেন্ট করুন বা Instagram-এ মেসেজ করুন।"
+          ]
+        },
+        "ta": {
+          "title": "Daily Updates-க்கு வரவேற்கிறோம்",
+          "summary": "என் ஒவ்வொரு Instagram பதிவும், முழு விளக்கத்துடன், உங்கள் மொழியில்.",
+          "body": [
+            "என் தினசரி Instagram பதிவுகளை இங்கே பகிர்கிறேன். கேப்ஷனில் அடங்காத முழு விளக்கமும் இங்கே உண்டு.",
+            "## இங்கே என்ன கிடைக்கும்",
+            "- எளிய வார்த்தைகளில் டெக் மற்றும் AI டிப்ஸ்",
+            "- படிப்படியான வழிகாட்டிகள்",
+            "- ஒவ்வொரு பதிவும் உங்கள் மொழியில்",
+            "## உங்கள் மொழியில் படியுங்கள்",
+            "பதிவின் மேலே உள்ள மொழி பொத்தான்களால் ஆங்கிலம், இந்தி, வங்காளம், தமிழ், தெலுங்கு அல்லது மராத்தியைத் தேர்ந்தெடுக்கவும்.",
+            "கேள்வி உள்ளதா? கீழே கருத்து தெரிவிக்கவும் அல்லது Instagram-ல் செய்தி அனுப்புங்கள்."
+          ]
+        },
+        "te": {
+          "title": "Daily Updates కి స్వాగతం",
+          "summary": "నా ప్రతి Instagram పోస్ట్, పూర్తి వివరాలతో, మీ భాషలో.",
+          "body": [
+            "నా రోజువారీ Instagram పోస్ట్‌లను ఇక్కడ పంచుకుంటాను, క్యాప్షన్‌లో పట్టని పూర్తి వివరణతో.",
+            "## ఇక్కడ మీకు ఏమి దొరుకుతుంది",
+            "- సులభమైన మాటల్లో టెక్ మరియు AI టిప్స్",
+            "- అడుగడుగునా గైడ్‌లు",
+            "- ప్రతి పోస్ట్ మీ భాషలో",
+            "## మీ భాషలో చదవండి",
+            "పోస్ట్ పైన ఉన్న భాష బటన్లతో ఇంగ్లీష్, హిందీ, బెంగాలీ, తమిళం, తెలుగు లేదా మరాఠీని ఎంచుకోండి.",
+            "ప్రశ్న ఉందా? కింద కామెంట్ చేయండి లేదా Instagram లో మెసేజ్ చేయండి."
+          ]
+        }
+      }
+    },
+    {
+      "slug": "sample-single-image-post",
+      "date": "2026-11-30",
+      "tag": "Sample",
+      "sample": true,
+      "title": "One image, one idea",
+      "summary": "A sample single-image post. Each post picks up its own colour from its picture.",
+      "images": [
+        "updates/sample-single-image-post/1.jpg"
+      ],
+      "alt": "Sample single image post",
+      "credit": "Original artwork by Techie Shiv",
+      "instagram": "",
+      "body": [
+        "This is a sample post with a single image.",
+        "Your pictures are shown in full inside a square frame, with no cropping, so nothing gets cut off.",
+        "Replace or delete this sample from updates.json whenever you like."
+      ],
+      "translations": {
+        "hi": {
+          "title": "एक तस्वीर, एक आइडिया",
+          "summary": "सिंगल इमेज पोस्ट का सैंपल। हर पोस्ट अपनी तस्वीर से अपना रंग लेती है।",
+          "body": [
+            "यह एक इमेज वाली सैंपल पोस्ट है।",
+            "आपकी तस्वीरें चौकोर फ्रेम में पूरी दिखती हैं, कुछ भी कटता नहीं।",
+            "इस सैंपल को जब चाहें updates.json से बदल या हटा सकते हैं।"
+          ]
+        }
+      }
+    }
+  ]
+}

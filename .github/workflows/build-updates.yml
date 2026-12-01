@@ -1,0 +1,38 @@
+name: Build Daily Updates pages
+
+# When updates.json changes, rebuild the per-post pages, sitemap.xml and feed.
+# On pull requests it only checks that updates.json is valid.
+on:
+  push:
+    branches: [main]
+    paths: ['updates.json', 'updates/**', 'scripts/build-updates.mjs', 'updates-lib.js']
+  pull_request:
+    paths: ['updates.json', 'updates/**', 'scripts/build-updates.mjs', 'updates-lib.js']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-updates-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+
+      - name: Build pages (fails with a clear message if updates.json has a mistake)
+        run: node scripts/build-updates.mjs
+
+      - name: Commit generated pages
+        if: github.event_name != 'pull_request'
+        run: |
+          git config user.name "updates-bot"
+          git config user.email "updates-bot@users.noreply.github.com"
+          git add -A updates sitemap.xml robots.txt
+          git diff --staged --quiet || (git commit -m "chore: rebuild Daily Updates pages" && git push)

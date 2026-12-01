@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ishivrajpoot.github.io/techieshiv/sitemap.xml
