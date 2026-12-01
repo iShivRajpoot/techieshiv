@@ -83,7 +83,7 @@ Last entry ke baad comma lagao aur ye paste karo:
 - `platform`: `instagram` ya `youtube`
 - `tag`: `tips` (Tips & Tricks), `ai` (AI), `review` (Reviews)
 
-## 4. Picks mein product add karna (`products.json`)
+## 4. Shiv Select mein product add karna (`products.json`)
 Ye sponsored, affiliate aur review wale products ke liye hai. Last block ke baad comma lagao aur ye copy karke badlo:
 
 ```json
