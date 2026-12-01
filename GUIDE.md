@@ -12,7 +12,7 @@ Sab kuch GitHub par hi edit ho jata hai. Koi coding ki zaroorat nahi, bas file k
 | `reviews.json` | Gadget reviews ki list |
 | `articles.json` + `articles/` folder | Articles ki list + unka text |
 | `videos.json` | Reels / YouTube videos ki list |
-| `store.json` | Books / picks (affiliate store) |
+| `products.json` | Picks: sponsored, affiliate aur review wale products |
 | `tools.json` | AI Tools page ke cards (Scholarship Finder, etc.) |
 | `scholarships.json` | Scholarship Finder ki scheme list |
 | `stats.json` | Live stats. **Ise haath mat lagana**, GitHub job khud update karti hai |
@@ -83,8 +83,34 @@ Last entry ke baad comma lagao aur ye paste karo:
 - `platform`: `instagram` ya `youtube`
 - `tag`: `tips` (Tips & Tricks), `ai` (AI), `review` (Reviews)
 
-## 4. Store mein naya product (`store.json`)
-`store.json` mein pehle jaisi entry copy karke naam, price, `image` aur `url` badal do.
+## 4. Shiv Select mein product add karna (`products.json`)
+Ye sponsored, affiliate aur review wale products ke liye hai. Last block ke baad comma lagao aur ye copy karke badlo:
+
+```json
+{
+  "name": "Product ka naam",
+  "brand": "Brand ka naam",
+  "category": "Gadgets",
+  "type": "affiliate",
+  "rating": 4.5,
+  "verdict": "Ek line mein aapki honest raay.",
+  "pros": ["Pehli achhi baat", "Doosri achhi baat"],
+  "cons": ["Ek kami"],
+  "price": 1499,
+  "oldPrice": 2999,
+  "cta": "Buy now",
+  "link": "https://aapka-affiliate-link",
+  "reviewUrl": "https://www.instagram.com/reel/XXXX/",
+  "image": "picks/product.jpg",
+  "date": "2026-12-02",
+  "featured": false
+}
+```
+- **`type` zaroor likho:** `affiliate` (commission milega), `sponsored` (paid partnership) ya `gifted` (free product mila). Isse card par badge aur disclosure line apne aap aati hai. Sponsored ko chhupana nahi chahiye (India me ASCI ke rules ke hisab se bhi disclosure zaroori hai).
+- Review wala hissa (`rating`, `verdict`, `pros`, `cons`, `reviewUrl`) optional hai. Inme se kuch bhi doge to "Reviewed" badge lag jata hai. Rating tabhi do jab product sach me use kiya ho.
+- `featured: true` se wo bada "Top pick" card ban jata hai. Kisi product ko hatana ho to `"hidden": true` likh do.
+- Newest `date` wala upar aata hai. Filter buttons (Reviewed / Sponsored / Affiliate aur category) khud ban jaate hain.
+- Image sirf wahi lagao jo aapki ho ya jiski permission ho (brand ki official product image sponsored ho to brand se lo).
 
 ## 5. Naya AI tool add karna (`tools.json`)
 Last entry ke baad comma lagao aur copy karke badlo:
