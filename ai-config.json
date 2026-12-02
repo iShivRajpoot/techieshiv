@@ -1,0 +1,5 @@
+{
+  "_note": "endpoint: the address of your Cloudflare Worker (see GUIDE.md section 8). Leave it empty to let each person use their own Anthropic API key in the browser. model: the Claude model used for the report.",
+  "endpoint": "",
+  "model": "claude-sonnet-5-5"
+}
