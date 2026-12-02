@@ -138,6 +138,25 @@ Last entry ke baad comma lagao aur copy karke badlo:
 - Har Monday GitHub **Check scholarship links** chalata hai. Fail ho to email aata hai, matlab koi link toot gaya.
 - Income limit mat likho (sources alag batate hain). Page student ko official notice dekhne ko kehta hai.
 
+## 8. Resume AI report chalu karna (Recruiter AI report)
+Resume Match Checker me ab "3. Recruiter AI report" hai. Ye aapke master prompt ke hisab se chalta hai: ATS scores, headline, "sirf add" wale bullets (page, section, client, insertion point ke saath), gaps, screening questions, eligibility, recommendation, candidate message aur vendor email.
+
+**Do tarike hain:**
+
+**A. Sirf apne use ke liye (sabse aasan, kuch deploy nahi karna):** `ai-config.json` me `endpoint` khali rehne do. Page par apni Anthropic API key paste karo (https://console.anthropic.com > API keys). Key sirf aapke browser me rehti hai. Dusron ko ye mat do.
+
+**B. Sabke liye (public) chalane ke liye:** key ko Cloudflare Worker me chhupana padta hai, warna koi bhi key chura sakta hai.
+1. https://console.anthropic.com par API key banao, credits daalo, aur **monthly spend limit** zaroor lagao.
+2. Cloudflare dashboard > Workers & Pages > Create > Worker. Naam `resume-ai`, Deploy, phir Edit code. Pura code hata kar `worker/resume-ai-worker.js` ki saari file paste karo aur Deploy karo.
+3. Worker > Settings > Variables and Secrets: **Secret** `ANTHROPIC_API_KEY` = aapki key. Optional variables: `PER_IP_DAILY` (ek insaan ke din ke reports, default 3), `GLOBAL_DAILY` (poori site ke din ke reports, default 100), `ALLOWED_ORIGIN` (default `https://ishivrajpoot.github.io`).
+4. Cloudflare > Storage & Databases > KV > Create namespace `resume-ai-limits`. Worker > Bindings > Add > KV namespace, variable name **`LIMITS`**. (Isse limit lagti hai. Iske bina Worker jaan boojh kar band rehta hai, taaki bill na bane.)
+5. Worker ka address (`https://resume-ai.<naam>.workers.dev`) `ai-config.json` ke `endpoint` me daalo aur commit karo.
+
+**Dhyan rakho:**
+- Har report Anthropic ka paid API use karti hai, isliye spend limit aur `GLOBAL_DAILY` zaroor rakho. Kharcha Anthropic ke pricing page par dekh lena.
+- Resume me personal data hota hai. Page par candidate ke liye consent checkbox hai. Public karne se pehle ek chhoti privacy policy page par daal do.
+- Prompt badalna ho to `resume-ai-prompt.js` edit karo, phir `node scripts/build-worker.mjs` chalao (ya mujhse bol do) aur Worker me nayi file paste karo.
+
 ## Zaroori baatein
 - **Affiliate links:** page par disclosure pehle se likha hai, use rakhna.
 - **Genuine reviews:** specs aur price official source se check karke likho.

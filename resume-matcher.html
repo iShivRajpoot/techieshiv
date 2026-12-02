@@ -95,6 +95,30 @@ footer a{color:inherit}
   #printView .b{padding-left:14pt;text-indent:-10pt}
 }
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.ring .fg{transition:none}}
+
+.beta{font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:linear-gradient(135deg,#6d3df0,#a855f7);color:#fff;vertical-align:middle;margin-left:6px}
+#ai{margin-top:14px}
+textarea.small{min-height:70px;margin-top:10px}
+.keyrow{display:grid;gap:6px;margin:12px 0}
+.keyrow input[type=password]{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+.chk{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;color:var(--muted);line-height:1.45}
+.chk input{margin-top:3px;flex:0 0 auto}
+.consent{margin:12px 0}
+.hint{font-size:12.5px;color:var(--muted)}
+.lnk{justify-self:start;background:none;border:0;padding:0;color:var(--accent,#a855f7);font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline}
+.aibtns{display:flex;gap:10px;flex-wrap:wrap}
+.aiout{margin-top:14px;font-size:15px;line-height:1.6}
+.aiout h3{font-size:17px;margin:20px 0 6px;padding-top:14px;border-top:1px solid var(--line)}
+.aiout h3:first-child{border-top:0;padding-top:0;margin-top:0}
+.aiout h4{font-size:14px;margin:14px 0 4px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.aiout ul,.aiout ol{margin:6px 0 6px 20px}.aiout li{margin:3px 0}
+.aiout p{margin:6px 0}
+.aiout code{background:var(--card);padding:1px 6px;border-radius:6px;font-size:13px}
+.aicode{position:relative;margin:8px 0;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.aicode pre{white-space:pre-wrap;word-wrap:break-word;margin:0;padding:12px 70px 12px 14px;font:inherit;font-size:14px;line-height:1.55}
+.aicopy{position:absolute;top:8px;right:8px;border:0;border-radius:8px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#6d3df0,#a855f7);color:#fff}
+.aiact{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media print{#ai{display:none!important}}
 </style>
 </head>
 <body>
@@ -103,7 +127,7 @@ footer a{color:inherit}
 
   <h1>Resume <em>Match</em> Checker</h1>
   <p class="lead">Upload your resume, paste the job description, and see your match score, whether to apply, and exactly what to change.</p>
-  <div class="priv">🔒 Your resume stays on your device. Nothing is uploaded or saved.</div>
+  <div class="priv">🔒 The match check runs on your device. Nothing is uploaded. The optional AI report sends your text to an AI service, only when you ask for it.</div>
 
   <section class="glass card">
     <h2>1. Your resume</h2>
@@ -128,6 +152,29 @@ footer a{color:inherit}
 
   <div id="out" hidden></div>
 
+  <section class="glass card" id="ai">
+    <h2>3. Recruiter AI report <span class="beta">AI</span></h2>
+    <div class="sub">A full recruiter-style review of the resume against the job description: ATS scores, a suggested headline, exactly where to add each new bullet (add only, nothing rewritten), gaps, screening questions, eligibility, a recommendation, and ready-to-send messages.</div>
+    <textarea id="aiNotes" class="small" placeholder="Optional: anything the candidate told you (visa status, location, rate, notice period...)" aria-label="Optional recruiter notes"></textarea>
+    <div class="keyrow" id="aiKeyRow" hidden>
+      <label for="aiKey">Your Anthropic API key</label>
+      <input type="password" id="aiKey" autocomplete="off" placeholder="sk-ant-..." spellcheck="false">
+      <label class="chk"><input type="checkbox" id="aiKeep"> Remember on this device</label>
+      <button class="lnk" id="aiForget" type="button">Remove saved key</button>
+      <div class="hint">The key stays in this browser and is sent only to Anthropic. Use it on your own device only.</div>
+    </div>
+    <label class="chk consent"><input type="checkbox" id="aiConsent"> I am allowed to share this resume and job description. They are sent to an AI service to create the report and are not saved on this site.</label>
+    <div class="msg" id="aiMsg" role="alert" hidden></div>
+    <div class="aibtns"><button class="btn btn-p" id="aiGo" type="button">Run recruiter analysis</button><button class="btn btn-g" id="aiStop" type="button" hidden>Stop</button></div>
+    <div class="status" id="aiStatus" aria-live="polite"></div>
+    <div class="aiout" id="aiOut" hidden></div>
+    <div class="aiact" id="aiActions" hidden>
+      <button class="btn btn-g" id="aiCopyAll" type="button">Copy all</button>
+      <button class="btn btn-g" id="aiDocx" type="button">Download DOCX</button>
+      <button class="btn btn-g" id="aiTxt" type="button">Download TXT</button>
+    </div>
+  </section>
+
   <div class="note">This is a keyword-based estimate to guide you. It is not how any one recruiter will judge you. <strong>Add only skills and experience that are true.</strong></div>
 
   <footer>
@@ -137,6 +184,7 @@ footer a{color:inherit}
 <div id="printView" aria-hidden="true"></div>
 
 <script src="resume-core.js"></script>
+<script src="resume-ai-prompt.js"></script>
 <script>
 (function () {
   'use strict';
@@ -165,9 +213,14 @@ footer a{color:inherit}
       var jobs = []; for (var i = 1; i <= pdf.numPages; i++) jobs.push(pdf.getPage(i).then(function (p) { return p.getTextContent(); }));
       return Promise.all(jobs);
     }).then(function (pages) {
-      return pages.map(function (c) { return c.items.map(function (it) { return it.str + (it.hasEOL ? '\n' : ' '); }).join(''); }).join('\n');
+      var texts = pages.map(function (c) { return c.items.map(function (it) { return it.str + (it.hasEOL ? '\n' : ' '); }).join(''); });
+      lastPages = texts;
+      return texts.join('\n');
     });
   }
+  var lastPages = null;
+  function tidy(t) { return String(t || '').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim(); }
+  function squash(t) { return String(t || '').replace(/\s+/g, ''); }
   function readDocx(buf) {
     return (window.mammoth ? Promise.resolve() : loadScript('vendor/mammoth.browser.min.js')).then(function () { return window.mammoth.extractRawText({ arrayBuffer: buf }); }).then(function (r) { return r.value.replace(/\n\n/g, '\n'); });
   }
@@ -176,7 +229,7 @@ footer a{color:inherit}
     msg.hidden = true;
     if (f.size > 5 * 1024 * 1024) { fstatus.textContent = 'That file is larger than 5 MB. Please use a smaller file or paste the text.'; return; }
     fstatus.textContent = 'Reading ' + f.name + '…';
-    var p;
+    var p; lastPages = null;
     if (/\.txt$/.test(name) || f.type === 'text/plain') p = f.text();
     else if (/\.docx$/.test(name)) p = f.arrayBuffer().then(readDocx);
     else if (/\.pdf$/.test(name) || f.type === 'application/pdf') p = f.arrayBuffer().then(readPdf);
@@ -265,10 +318,20 @@ footer a{color:inherit}
     b3.addEventListener('click', function () { save(new Blob([currentText()], { type: 'text/plain;charset=utf-8' }), 'resume-updated.txt'); });
     b2.addEventListener('click', printPdf);
     up.appendChild(dl);
-    var ai = el('button', 'btn btn-g btn-block', '✨ Improve with AI (coming soon)'); ai.type = 'button'; ai.disabled = true; ai.style.marginTop = '10px'; up.appendChild(ai);
+    var ai = el('button', 'btn btn-g btn-block', '✨ Get the full recruiter AI report'); ai.type = 'button'; ai.style.marginTop = '10px'; ai.addEventListener('click', function () { var a = $('ai'); a.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); up.appendChild(ai);
     out.appendChild(up);
   }
 
+  /* what the AI report reads: for a PDF, the text with page markers so page numbers can be cited */
+  window.RM = {
+    getInputs: function () {
+      var r = $('resume').value, marked = r;
+      if (lastPages && squash(lastPages.join('')) === squash(r)) marked = lastPages.map(function (t, i) { return '=== PAGE ' + (i + 1) + ' ===\n' + tidy(t); }).join('\n\n');
+      return { resume: marked, jd: $('jd').value };
+    },
+    makeDocx: function (t) { return R.makeDocx(t); },
+    save: function (b, n) { save(b, n); }
+  };
   function save(blob, name) { var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000); }
 
   function printPdf() {
@@ -283,5 +346,6 @@ footer a{color:inherit}
   }
 })();
 </script>
+<script src="resume-ai.js"></script>
 </body>
 </html>
