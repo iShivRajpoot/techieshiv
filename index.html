@@ -2526,20 +2526,32 @@ a.p-name{color:inherit;text-decoration:none}a.p-name:hover{text-decoration:under
       ss.resume(); ss.speak(u);
     }catch(e){}
   }
-  /* optional recorded voice: upload a file named ai-tools.mp3 next to index.html and it is used automatically */
-  var voiceFile=null;
-  fetch('ai-tools.mp3',{method:'HEAD',cache:'no-store'}).then(function(r){
-    if(r.ok&&/audio|mpeg|octet/i.test(r.headers.get('content-type')||'audio')){ voiceFile=new Audio('ai-tools.mp3'); voiceFile.preload='auto'; }
-  }).catch(function(){});
-  var tb=document.querySelector('.mode a[data-m="tools"]');
-  if(tb){
-    if('speechSynthesis' in window) try{ speechSynthesis.getVoices(); }catch(e){}
-    tb.addEventListener('click',function(){
-      if(document.documentElement.getAttribute('data-mode')==='tools') return;
-      if(voiceFile){ try{ voiceFile.currentTime=0; var pr=voiceFile.play(); if(pr&&pr.catch) pr.catch(function(){ chime(); say('Artificial Intelligence Tools'); }); return; }catch(e){} }
-      chime(); say('Artificial Intelligence Tools');
-    });
+  /* recorded voice (works on phones, where browser speech is often missing) */
+  var VOICE={creator:{file:'creator.mp3',say:'Creator'},tools:{file:'ai-tools.mp3',say:'Artificial Intelligence Tools'}};
+  Object.keys(VOICE).forEach(function(k){ try{ var a=new Audio(VOICE[k].file); a.preload='auto'; VOICE[k].audio=a; }catch(e){} });
+  var unlocked=false;
+  function unlock(){
+    if(unlocked) return; unlocked=true;
+    try{ var AC=window.AudioContext||window.webkitAudioContext; if(AC){ var c=window.__sndCtx||(window.__sndCtx=new AC()); if(c.state==='suspended') c.resume(); } }catch(e){}
+    Object.keys(VOICE).forEach(function(k){ var a=VOICE[k].audio; if(!a) return;
+      try{ a.muted=true; var p=a.play(); var done=function(){ a.pause(); a.currentTime=0; a.muted=false; }; if(p&&p.then) p.then(done).catch(function(){ a.muted=false; }); else done(); }catch(e){} });
   }
+  ['touchstart','pointerdown','click','keydown'].forEach(function(ev){ document.addEventListener(ev,unlock,{once:true,passive:true}); });
+  function play(k){
+    var v=VOICE[k]; if(!v) return;
+    try{
+      if(v.audio){ v.audio.muted=false; v.audio.currentTime=0; var pr=v.audio.play();
+        if(pr&&pr.catch) pr.catch(function(){ chime(); say(v.say); }); return; }
+    }catch(e){}
+    chime(); say(v.say);
+  }
+  document.querySelectorAll('.mode a[data-m]').forEach(function(el){
+    var k=el.getAttribute('data-m'); if(!VOICE[k]) return;
+    el.addEventListener('click',function(){
+      if(document.documentElement.getAttribute('data-mode')===k) return;
+      unlock(); play(k);
+    });
+  });
 })();
 </script>
 </body>
