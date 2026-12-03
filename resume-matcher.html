@@ -150,22 +150,16 @@ textarea.small{min-height:70px;margin-top:10px}
   <div class="msg" id="msg" role="alert" hidden></div>
   <button class="btn btn-p btn-block" id="go" type="button">Check my match</button>
 
+  <div class="hint" style="margin:8px 2px">If the AI report is switched on for this site, your resume and job description are sent to an AI service to write the recruiter report. Otherwise everything stays on your device.</div>
+
   <div id="out" hidden></div>
 
-  <section class="glass card" id="ai">
-    <h2>3. Recruiter AI report <span class="beta">AI</span></h2>
-    <div class="sub">A full recruiter-style review of the resume against the job description: ATS scores, a suggested headline, exactly where to add each new bullet (add only, nothing rewritten), gaps, screening questions, eligibility, a recommendation, and ready-to-send messages.</div>
-    <textarea id="aiNotes" class="small" placeholder="Optional: anything the candidate told you (visa status, location, rate, notice period...)" aria-label="Optional recruiter notes"></textarea>
-    <div class="keyrow" id="aiKeyRow" hidden>
-      <label for="aiKey">Your Anthropic API key</label>
-      <input type="password" id="aiKey" autocomplete="off" placeholder="sk-ant-..." spellcheck="false">
-      <label class="chk"><input type="checkbox" id="aiKeep"> Remember on this device</label>
-      <button class="lnk" id="aiForget" type="button">Remove saved key</button>
-      <div class="hint">The key stays in this browser and is sent only to Anthropic. Use it on your own device only.</div>
-    </div>
-    <label class="chk consent"><input type="checkbox" id="aiConsent"> I am allowed to share this resume and job description. They are sent to an AI service to create the report and are not saved on this site.</label>
+  <section class="glass card" id="ai" hidden>
+    <h2>Recruiter report</h2>
+    <div class="sub" id="aiSub"></div>
+    <textarea id="aiNotes" class="small" hidden></textarea>
     <div class="msg" id="aiMsg" role="alert" hidden></div>
-    <div class="aibtns"><button class="btn btn-p" id="aiGo" type="button">Run recruiter analysis</button><button class="btn btn-g" id="aiStop" type="button" hidden>Stop</button></div>
+    <div class="aibtns"><button class="btn btn-g" id="aiStop" type="button" hidden>Stop</button></div>
     <div class="status" id="aiStatus" aria-live="polite"></div>
     <div class="aiout" id="aiOut" hidden></div>
     <div class="aiact" id="aiActions" hidden>
@@ -251,7 +245,7 @@ textarea.small{min-height:70px;margin-top:10px}
     var btn = $('go'); btn.disabled = true; btn.replaceChildren(el('span', 'spin'), document.createTextNode(' Checking…'));
     setTimeout(function () {
       original = r; result = R.analyze(r, j); edited = false;
-      render(); btn.disabled = false; btn.textContent = 'Check my match';
+      render(); btn.disabled = false; btn.textContent = 'Check my match'; if (window.RMAI) window.RMAI.start(result);
       $('out').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 700);
   });
@@ -318,12 +312,11 @@ textarea.small{min-height:70px;margin-top:10px}
     b3.addEventListener('click', function () { save(new Blob([currentText()], { type: 'text/plain;charset=utf-8' }), 'resume-updated.txt'); });
     b2.addEventListener('click', printPdf);
     up.appendChild(dl);
-    var ai = el('button', 'btn btn-g btn-block', '✨ Get the full recruiter AI report'); ai.type = 'button'; ai.style.marginTop = '10px'; ai.addEventListener('click', function () { var a = $('ai'); a.scrollIntoView({ behavior: 'smooth', block: 'start' }); }); up.appendChild(ai);
     out.appendChild(up);
   }
 
   /* what the AI report reads: for a PDF, the text with page markers so page numbers can be cited */
-  window.RM = {
+  window.RM = {getResult: function () { return result; }, 
     getInputs: function () {
       var r = $('resume').value, marked = r;
       if (lastPages && squash(lastPages.join('')) === squash(r)) marked = lastPages.map(function (t, i) { return '=== PAGE ' + (i + 1) + ' ===\n' + tidy(t); }).join('\n\n');
