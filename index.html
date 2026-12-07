@@ -890,6 +890,15 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
 .feat-foot a:hover{background:linear-gradient(160deg,rgba(255,255,255,.42),rgba(255,255,255,.16))}
 
 
+
+/* ══════════ student zone ══════════ */
+.stu{padding:22px;border-radius:26px;margin:0 0 30px;position:relative;overflow:hidden;border:1px solid rgba(255,210,31,.28)}
+.stu::before{content:"";position:absolute;inset:-40% -10% auto auto;width:340px;height:340px;background:radial-gradient(circle,rgba(255,210,31,.22),transparent 65%);pointer-events:none}
+.stu-head{display:flex;align-items:center;gap:14px;margin-bottom:16px;position:relative}
+.stu-ico{width:50px;height:50px;border-radius:16px;display:grid;place-items:center;font-size:22px;color:#1b1230;background:linear-gradient(135deg,#FFD21F,#FFB800);box-shadow:0 10px 26px -10px rgba(255,184,0,.7)}
+.stu-head h3{margin:0;font-size:22px}.stu-head p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.stu-sub{margin:6px 2px 14px;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.stu .res-grid{position:relative}
 /* ══════════ switch effect + page transition ══════════ */
 .mode-ind{transition:transform .65s cubic-bezier(.34,1.45,.52,1)!important}
 .mode.sw .mode-ind{animation:indSq .65s cubic-bezier(.34,1.45,.52,1),indGl .75s ease-out}
@@ -897,12 +906,12 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
 @keyframes indSq{0%{scale:1 1}30%{scale:1.28 .8}65%{scale:.94 1.1}100%{scale:1 1}}
 @keyframes indGl{0%{filter:brightness(1)}35%{filter:brightness(1.25) drop-shadow(0 0 14px rgba(255,210,31,.9))}100%{filter:brightness(1)}}
 @keyframes txPop{0%{scale:1}40%{scale:1.12}100%{scale:1}}
-#ptx{position:fixed;inset:0;z-index:299;pointer-events:none;display:none;opacity:0;--b:0px;
- -webkit-backdrop-filter:blur(var(--b)) saturate(1.5) brightness(1.04);backdrop-filter:blur(var(--b)) saturate(1.5) brightness(1.04);
- background:radial-gradient(120% 80% at 50% 0%,rgba(255,255,255,.16),rgba(139,92,246,.10) 55%,rgba(10,6,24,.22))}
-#ptx::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);transform:translateX(-110%)}
-#ptx.run::before{animation:ptSheen .9s cubic-bezier(.4,0,.2,1) forwards}
-@keyframes ptSheen{to{transform:translateX(110%)}}
+#ptx{position:fixed;inset:0;z-index:299;pointer-events:none;display:none;overflow:hidden}
+#ptx i{position:absolute;inset:0;clip-path:circle(0px at var(--x,50%) var(--y,50%))}
+#ptx .a{background:linear-gradient(135deg,#FFD21F,#FF9F1C 45%,#8B5CF6)}
+#ptx .b{background:#0b0716}
+:root[data-theme="light"] #ptx .b{background:#f6f2ff}
+#ptx .m{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border-radius:50%;background:#FFD21F;box-shadow:0 0 0 0 rgba(255,210,31,.6),0 0 40px rgba(255,210,31,.9);opacity:0;clip-path:none}
 /* ══════════ v16: premium loader, motion polish, latest-content section ══════════ */
 #veil .ld{position:absolute!important;left:50%!important;top:50%!important;translate:-50% -50%;width:max-content!important;max-width:92vw;height:auto!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;animation:none!important;rotate:none!important;display:flex!important;flex-direction:column;align-items:center;gap:18px;text-align:center}
 .ld-mark{position:relative;width:118px;height:118px;display:grid;place-items:center;animation:ldPop .9s cubic-bezier(.22,1,.36,1) both}
@@ -1398,6 +1407,12 @@ a.p-name{color:inherit;text-decoration:none}a.p-name:hover{text-decoration:under
         <h2>AI tools</h2>
         <p class="lead">Free, simple tools for students and everyday life in India. No signup, and nothing you enter is saved.</p>
       </div>
+      <section class="stu glass" id="studentZone" aria-labelledby="stuH">
+        <div class="stu-head"><span class="stu-ico"><i class="fas fa-graduation-cap"></i></span>
+          <div><h3 id="stuH">Student Zone</h3><p>Tools made only for students. Free, no signup.</p></div></div>
+        <div class="res-grid" id="studentGrid" aria-live="polite"><p class="lead">Loading…</p></div>
+      </section>
+      <h3 class="stu-sub" id="moreToolsH">More tools</h3>
       <div class="res-grid" id="toolsGrid" aria-live="polite"><p class="lead" id="toolsLoading">Loading tools…</p></div>
     </div>
   </section>
@@ -2209,16 +2224,26 @@ a.p-name{color:inherit;text-decoration:none}a.p-name:hover{text-decoration:under
     if(!anim){ show(name); pushIt(); return; }
     busy=true; setMenu(false);
     var px=$('#ptx');
-    if(!px){ px=document.createElement('div'); px.id='ptx'; px.setAttribute('aria-hidden','true'); document.body.appendChild(px); }
+    if(!px){ px=document.createElement('div'); px.id='ptx'; px.setAttribute('aria-hidden','true'); px.innerHTML='<i class="a"></i><i class="b"></i><i class="m"></i>'; document.body.appendChild(px); }
+    var A=$('.a',px), B=$('.b',px), M=$('.m',px), R='150vmax';
+    px.style.setProperty('--x',lastPt.x+'px'); px.style.setProperty('--y',lastPt.y+'px');
+    gsap.set([A,B],{clipPath:'circle(0px at '+lastPt.x+'px '+lastPt.y+'px)'}); gsap.set(M,{opacity:0,scale:.4});
     var old=$('#view-'+current);
-    px.classList.remove('run'); void px.offsetWidth; px.classList.add('run');
-    gsap.set(px,{display:'block',opacity:0,'--b':'0px'});
-    var tl=gsap.timeline({onComplete:function(){ busy=false; px.style.display='none'; px.classList.remove('run'); gsap.set('.view',{clearProps:'transform,opacity,filter'}); }});
-    tl.to(px,{opacity:1,'--b':'26px',duration:.38,ease:'power2.out'},0);
-    if(old) tl.to(old,{scale:.965,opacity:.35,filter:'blur(3px)',duration:.38,ease:'power2.in'},0);
-    tl.add(function(){ show(name); pushIt(); var nv=$('#view-'+name); if(nv) gsap.fromTo(nv,{scale:1.035,opacity:0,filter:'blur(6px)'},{scale:1,opacity:1,filter:'blur(0px)',duration:.7,ease:'power3.out',clearProps:'transform,opacity,filter'}); });
-    tl.to(px,{opacity:0,'--b':'0px',duration:.6,ease:'power2.inOut'},'>+.04');
+    var tl=gsap.timeline({onComplete:function(){ busy=false; px.style.display='none'; gsap.set('.view',{clearProps:'transform,opacity,filter'}); }});
+    tl.set(px,{display:'block'})
+      .to(A,{clipPath:'circle('+R+' at '+lastPt.x+'px '+lastPt.y+'px)',duration:.62,ease:'power3.in'},0)
+      .to(B,{clipPath:'circle('+R+' at '+lastPt.x+'px '+lastPt.y+'px)',duration:.62,ease:'power3.in'},.14);
+    if(old) tl.to(old,{scale:.97,duration:.5,ease:'power2.in'},0);
+    tl.to(M,{opacity:1,scale:1,duration:.25,ease:'back.out(3)'},.55)
+      .add(function(){ show(name); pushIt();
+        var nv=$('#view-'+name); if(nv){ var kids=nv.querySelectorAll('.page-head,.glass,.res,.home-sec,.wrap > *'); gsap.fromTo(kids.length?kids:nv,{y:28,opacity:0},{y:0,opacity:1,duration:.7,ease:'power3.out',stagger:.045,clearProps:'transform,opacity',delay:.18}); }
+      })
+      .to(M,{scale:6,opacity:0,duration:.45,ease:'power2.out'},'>')
+      .to(px,{opacity:0,duration:.5,ease:'power2.inOut'},'<.05')
+      .set(px,{opacity:1});
   }
+  var lastPt={x:innerWidth/2,y:innerHeight/2};
+  ['pointerdown','touchstart','click'].forEach(function(ev){ addEventListener(ev,function(e){ var p=(e.touches&&e.touches[0])||e; if(p&&p.clientX!=null) lastPt={x:p.clientX,y:p.clientY}; },{capture:true,passive:true}); });
   doc.addEventListener('click',function(e){
     var a=e.target.closest&&e.target.closest('a[href^="#/"]');
     if(a){ e.preventDefault(); go(a.getAttribute('href').slice(2),true); return; }
@@ -2515,9 +2540,18 @@ a.p-name{color:inherit;text-decoration:none}a.p-name:hover{text-decoration:under
     fetch('tools.json?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(d){
       var list=Array.isArray(d.tools)?d.tools:[]; grid.replaceChildren();
-      if(!list.length){ grid.appendChild(el('p','lead','New tools are coming soon.')); return; }
+      if(!list.length){ document.getElementById('moreToolsH').hidden=true; return; }
       list.forEach(function(t){ if(t&&t.name) grid.appendChild(card(t)); });
     }).catch(function(){ grid.replaceChildren(el('p','lead','Could not load the tools. Please try again in a moment.')); });
+  }
+  var sg=document.getElementById('studentGrid');
+  if(sg){
+    fetch('student-tools.json?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
+    .then(function(d){
+      var list=Array.isArray(d.tools)?d.tools:[]; sg.replaceChildren();
+      if(!list.length){ sg.appendChild(el('p','lead','New student tools are coming soon.')); return; }
+      list.forEach(function(t){ if(t&&t.name) sg.appendChild(card(t)); });
+    }).catch(function(){ sg.replaceChildren(el('p','lead','Could not load the student tools. Please try again in a moment.')); });
   }
   /* switch button effect: springy, stretchy indicator + glow */
   var mode=document.querySelector('.mode');

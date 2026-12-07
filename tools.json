@@ -2,24 +2,6 @@
   "_how_to_add": "Copy one {...} block, paste it in the list below with a comma between blocks. status: 'live' (opens the tool) or 'soon' (greyed out, not clickable). 'link' is the page of the tool, e.g. scholarships.html. 'icon' must be one of: graduation-cap, circle-info, eye, microchip, lightbulb, rocket, bullseye, gem, tag, bullhorn, chart-line, video, film. 'featured': true makes the card full width. 'tag' is the small badge text (New, Beta, Soon). Remove a block to remove the tool.",
   "tools": [
     {
-      "name": "Scholarship Finder",
-      "description": "Pick your state, course and category, and see which scholarships you may qualify for, with official links.",
-      "status": "live",
-      "link": "scholarships.html",
-      "icon": "graduation-cap",
-      "tag": "New",
-      "featured": true,
-      "cta": "Try it free"
-    },
-    {
-      "name": "Resume Match Checker",
-      "description": "Upload your resume, paste a job description, and get a match score, what to change, and an updated resume to download.",
-      "status": "live",
-      "link": "resume-matcher.html",
-      "icon": "bullseye",
-      "tag": "New"
-    },
-    {
       "name": "Letter Explainer",
       "description": "Understand any official letter or notice in simple language.",
       "status": "soon",
