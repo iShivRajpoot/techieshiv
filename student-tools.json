@@ -18,6 +18,30 @@
       "link": "resume-matcher.html",
       "icon": "bullseye",
       "tag": "New"
+    },
+    {
+      "name": "CGPA & Percentage Calculator",
+      "description": "Add your semester SGPA and credits to get your CGPA and an approximate percentage.",
+      "status": "live",
+      "link": "cgpa.html",
+      "icon": "chart-line",
+      "tag": "New"
+    },
+    {
+      "name": "Attendance Calculator",
+      "description": "See your attendance percentage, how many classes you can miss, or how many you must attend to reach 75%.",
+      "status": "live",
+      "link": "attendance.html",
+      "icon": "bullseye",
+      "tag": "New"
+    },
+    {
+      "name": "Study Timer",
+      "description": "A simple Pomodoro timer: focus sessions with short and long breaks that keeps running in the background.",
+      "status": "live",
+      "link": "study-timer.html",
+      "icon": "rocket",
+      "tag": "New"
     }
   ]
 }
