@@ -52,36 +52,6 @@
       "blurb": "Social Media Posts, Content Calendar, Hashtags, Analytics, Ad Copy"
     },
     {
-      "name": "Study & Learning",
-      "glyph": "🎓",
-      "blurb": "Notes, doubts, quizzes and exam prep"
-    },
-    {
-      "name": "Writing & Content",
-      "glyph": "✍️",
-      "blurb": "Captions, scripts, emails and rewriting"
-    },
-    {
-      "name": "Career & Resume",
-      "glyph": "💼",
-      "blurb": "Resume, interviews and job applications"
-    },
-    {
-      "name": "Creator Studio",
-      "glyph": "🎬",
-      "blurb": "Reel ideas, hooks and content planning"
-    },
-    {
-      "name": "Image & Design",
-      "glyph": "🎨",
-      "blurb": "Thumbnails, posters and photo tools"
-    },
-    {
-      "name": "Coding & Tech",
-      "glyph": "💻",
-      "blurb": "Code help, debugging and tech explainers"
-    },
-    {
       "name": "AI Tools for Audio & Music",
       "glyph": "🎧",
       "blurb": "Text-to-Speech, Speech-to-Text, Music Generation, Audio Editing"
