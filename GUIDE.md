@@ -13,8 +13,7 @@ Sab kuch GitHub par hi edit ho jata hai. Koi coding ki zaroorat nahi, bas file k
 | `articles.json` + `articles/` folder | Articles ki list + unka text |
 | `videos.json` | Reels / YouTube videos ki list |
 | `products.json` | Picks: sponsored, affiliate aur review wale products |
-| `tools.json` | AI Tools page ke cards (Scholarship Finder, etc.) |
-| `scholarships.json` | Scholarship Finder ki scheme list |
+| `tools.json` | AI Tools page ke cards (abhi khaali) |
 | `stats.json` | Live stats. **Ise haath mat lagana**, GitHub job khud update karti hai |
 
 ## JSON edit karte waqt dhyan rakho
