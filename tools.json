@@ -2,34 +2,54 @@
   "_how_to_add": "Tools are added by Claude on request. Each tool has: name, description, link, category (must match a category name below), glyph, tag, status.",
   "categories": [
     {
-      "name": "Study & Learning",
+      "name": "AI Tools for Students",
       "glyph": "🎓",
-      "blurb": "Notes, doubts, quizzes and exam prep"
+      "blurb": "Study, Notes, Assignments, Exams, Quiz, PDF, Research"
     },
     {
-      "name": "Writing & Content",
-      "glyph": "✍️",
-      "blurb": "Captions, scripts, emails and rewriting"
-    },
-    {
-      "name": "Career & Resume",
-      "glyph": "💼",
-      "blurb": "Resume, interviews and job applications"
-    },
-    {
-      "name": "Creator Studio",
-      "glyph": "🎬",
-      "blurb": "Reel ideas, hooks and content planning"
-    },
-    {
-      "name": "Image & Design",
-      "glyph": "🎨",
-      "blurb": "Thumbnails, posters and photo tools"
-    },
-    {
-      "name": "Coding & Tech",
+      "name": "AI Tools for Developers",
       "glyph": "💻",
-      "blurb": "Code help, debugging and tech explainers"
+      "blurb": "Coding, Debugging, Programming, Web Development, SQL"
+    },
+    {
+      "name": "AI Tools for Content Creators",
+      "glyph": "🎬",
+      "blurb": "Reels, Scripts, Captions, Thumbnails, Video Editing, Voiceovers"
+    },
+    {
+      "name": "AI Tools for Designers",
+      "glyph": "🎨",
+      "blurb": "Graphic Design, Logo Making, Image Generation, Photo Editing"
+    },
+    {
+      "name": "AI Tools for Job Seekers",
+      "glyph": "💼",
+      "blurb": "Resume, ATS Checker, Cover Letters, Interview Preparation, Career Guidance"
+    },
+    {
+      "name": "AI Tools for Researchers",
+      "glyph": "📚",
+      "blurb": "Research Papers, Literature Review, Citations, Data Analysis"
+    },
+    {
+      "name": "AI Tools for Language Learning",
+      "glyph": "🗣️",
+      "blurb": "English Speaking, Grammar, Translation, Vocabulary, Pronunciation"
+    },
+    {
+      "name": "AI Tools for Business Owners",
+      "glyph": "📊",
+      "blurb": "Business Ideas, Marketing, Branding, Business Plans, Customer Support"
+    },
+    {
+      "name": "AI Tools for Writers & Bloggers",
+      "glyph": "✍️",
+      "blurb": "Blog Writing, Article Writing, Storytelling, SEO, Grammar"
+    },
+    {
+      "name": "AI Tools for Social Media Managers",
+      "glyph": "📱",
+      "blurb": "Social Media Posts, Content Calendar, Hashtags, Analytics, Ad Copy"
     },
     {
       "name": "AI Tools for Audio & Music",
