@@ -30,6 +30,41 @@
       "name": "Coding & Tech",
       "glyph": "💻",
       "blurb": "Code help, debugging and tech explainers"
+    },
+    {
+      "name": "AI Tools for Audio & Music",
+      "glyph": "🎧",
+      "blurb": "Text-to-Speech, Speech-to-Text, Music Generation, Audio Editing"
+    },
+    {
+      "name": "AI Tools for Video Editors",
+      "glyph": "🎥",
+      "blurb": "Video Generation, Subtitles, Transcription, Background Removal"
+    },
+    {
+      "name": "AI Tools for Maths & Science",
+      "glyph": "🧮",
+      "blurb": "Maths Solver, Physics, Chemistry, Statistics, Calculations"
+    },
+    {
+      "name": "AI Tools for Productivity",
+      "glyph": "⚡",
+      "blurb": "Task Management, Planning, Meeting Notes, Automation, Summarization"
+    },
+    {
+      "name": "AI Tools for Finance",
+      "glyph": "💰",
+      "blurb": "Budget Planning, Expense Tracking, Financial Calculations, Tax Assistance"
+    },
+    {
+      "name": "AI Tools for Everyone",
+      "glyph": "🌐",
+      "blurb": "AI Chatbots, Translation, Everyday Assistance, General AI Utilities"
+    },
+    {
+      "name": "Free Online Developer Tools",
+      "glyph": "🛠️",
+      "blurb": "JSON Formatter, Code Formatter, QR Generator, Word Counter, Converters"
     }
   ],
   "tools": []
