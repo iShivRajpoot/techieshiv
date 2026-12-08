@@ -938,6 +938,35 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
 .th-go i{transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
 .th-card:hover .th-go i{transform:translateX(5px)}
 .th-empty{grid-column:1/-1;text-align:center;padding:30px 10px;color:var(--muted)}
+
+/* ══════════ tool hub: premium stage ══════════ */
+@property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
+.th-stage{position:relative;overflow:hidden;text-align:center;padding:clamp(40px,8vw,84px) clamp(20px,5vw,60px);border-radius:36px;margin-top:8px;isolation:isolate;
+ background:linear-gradient(145deg,var(--g1),var(--g2) 55%,rgba(255,255,255,.08));-webkit-backdrop-filter:blur(30px) saturate(190%);backdrop-filter:blur(30px) saturate(190%);
+ box-shadow:inset 0 1px 1px var(--edge),0 40px 80px -40px rgba(80,60,255,.55)}
+.th-stage::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ang),transparent 0 55%,var(--yellow) 72%,#a99bff 86%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:thSpin 6s linear infinite;pointer-events:none;z-index:-1}
+@keyframes thSpin{to{--ang:360deg}}
+.th-orb{position:absolute;border-radius:50%;filter:blur(8px);z-index:-1;pointer-events:none;translate:calc(var(--px,0)*var(--k,20px)) calc(var(--py,0)*var(--k,20px));animation:thFloat 9s ease-in-out infinite alternate}
+.th-orb.o1{width:240px;height:240px;left:-60px;top:-50px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.55),rgba(130,110,255,.55) 45%,transparent 70%);--k:30px}
+.th-orb.o2{width:200px;height:200px;right:-40px;bottom:-40px;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.5),rgba(255,200,60,.5) 45%,transparent 70%);--k:-26px;animation-duration:11s;animation-direction:alternate-reverse}
+.th-orb.o3{width:120px;height:120px;right:18%;top:8%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.5),rgba(90,120,255,.5) 50%,transparent 72%);--k:18px;animation-duration:7s}
+@keyframes thFloat{from{transform:translateY(0) scale(1)}to{transform:translateY(-18px) scale(1.08)}}
+.th-ring{width:104px;height:104px;margin:0 auto 22px;border-radius:50%;display:grid;place-items:center;position:relative;background:conic-gradient(from var(--ang),var(--yellow),#a99bff,var(--yellow));animation:thSpin 5s linear infinite;box-shadow:0 0 50px -6px rgba(255,200,60,.55)}
+.th-ring::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--bg)}
+.th-core{position:relative;font-size:40px;line-height:1;color:var(--yellow);text-shadow:0 0 22px rgba(255,210,31,.8);animation:thPulse2 2.6s ease-in-out infinite}
+@keyframes thPulse2{50%{transform:scale(1.18) rotate(18deg)}}
+.th-title{font-size:clamp(26px,6vw,44px);line-height:1.1;letter-spacing:-.035em;margin:0 0 12px;background:linear-gradient(100deg,var(--text) 0%,var(--text) 40%,var(--yellow) 50%,var(--text) 60%,var(--text) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:thShine 5s ease-in-out infinite}
+:root[data-theme="light"] .th-title{background-image:linear-gradient(100deg,var(--text) 0%,var(--text) 40%,#6D5CFF 50%,var(--text) 60%,var(--text) 100%)}
+@keyframes thShine{0%,15%{background-position:120% 0}85%,100%{background-position:-40% 0}}
+.th-sub{max-width:520px;margin:0 auto 22px;color:var(--muted);font-size:clamp(15px,2vw,18px)}
+.th-pills{display:flex;justify-content:center;gap:10px;margin-bottom:26px;flex-wrap:wrap}
+.th-pills span{padding:8px 18px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--text);background:var(--card);border:1px solid var(--card-b);animation:thBob 3.4s ease-in-out infinite}
+.th-pills span:nth-child(2){animation-delay:.4s}.th-pills span:nth-child(3){animation-delay:.8s}
+@keyframes thBob{50%{transform:translateY(-6px)}}
+.th-cta{position:relative;overflow:hidden}
+.th-cta::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:stShine2 3.6s ease-in-out 1s infinite}
+@keyframes stShine2{0%,60%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.th-card.in:hover{transform:perspective(800px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-4px)}
 /* ══════════ switch effect + page transition ══════════ */
 .mode-ind{transition:transform .65s cubic-bezier(.34,1.45,.52,1)!important}
 .mode.sw .mode-ind{animation:indSq .65s cubic-bezier(.34,1.45,.52,1),indGl .75s ease-out}
@@ -1446,13 +1475,23 @@ a.p-name{color:inherit;text-decoration:none}a.p-name:hover{text-decoration:under
     <div class="wrap">
       <div class="page-head">
         <h2>AI tools</h2>
-        <p class="lead">Free, simple tools for students and everyday life in India. No signup, and nothing you enter is saved.</p>
+        <p class="lead">Free tools by Techie Shiv. No signup.</p>
       </div>
-      <div class="th-count" aria-live="polite"><span class="th-live" aria-hidden="true"></span><b id="thNum">0</b><span>free tools, ready to use</span></div>
-      <div class="th-marquee" aria-hidden="true"><div class="th-track" id="thTrack"></div></div>
-      <label class="th-search glass"><span aria-hidden="true">&#128269;</span><input id="thQ" type="search" placeholder="Search: EMI, resume, CGPA, GST..." autocomplete="off" aria-label="Search tools"><em id="thShown"></em></label>
-      <div class="th-chips" id="thChips" role="group" aria-label="Filter tools by category"></div>
-      <div class="th-grid" id="thGrid" aria-live="polite"><p class="lead">Loading tools…</p></div>
+      <div class="th-stage" id="thHero" hidden>
+        <span class="th-orb o1" aria-hidden="true"></span><span class="th-orb o2" aria-hidden="true"></span><span class="th-orb o3" aria-hidden="true"></span>
+        <div class="th-ring" aria-hidden="true"><span class="th-core">&#10022;</span></div>
+        <h3 class="th-title">Something premium is on the way</h3>
+        <p class="th-sub">New tools will appear here as soon as they are ready. Each one is built to be genuinely useful.</p>
+        <div class="th-pills" aria-hidden="true"><span>Fast</span><span>Private</span><span>Free</span></div>
+        <a class="btn btn-y th-cta" href="#/contact">Tell me what to build <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div id="thTools" hidden>
+        <div class="th-count" aria-live="polite"><span class="th-live" aria-hidden="true"></span><b id="thNum">0</b><span>free tools, ready to use</span></div>
+        <div class="th-marquee" aria-hidden="true"><div class="th-track" id="thTrack"></div></div>
+        <label class="th-search glass"><span aria-hidden="true">&#128269;</span><input id="thQ" type="search" placeholder="Search tools..." autocomplete="off" aria-label="Search tools"><em id="thShown"></em></label>
+        <div class="th-chips" id="thChips" role="group" aria-label="Filter tools by category"></div>
+        <div class="th-grid" id="thGrid" aria-live="polite"></div>
+      </div>
     </div>
   </section>
 </div>
@@ -2567,7 +2606,8 @@ a.p-name{color:inherit;text-decoration:none}a.p-name:hover{text-decoration:under
     var top=el('div','th-top'); top.appendChild(el('span','th-glyph',t.glyph||'✨')); top.appendChild(el('span','th-cat',t.category||'')); a.appendChild(top);
     var h=el('h3',null,t.name||''); if(t.tag) h.appendChild(el('span','th-tag',t.tag)); a.appendChild(h); a.appendChild(el('p',null,t.description||''));
     var go=el('span','th-go','Open '); go.appendChild(el('i','fas fa-arrow-right')); a.appendChild(go);
-    a.addEventListener('pointermove',function(e){ var r=a.getBoundingClientRect(); a.style.setProperty('--mx',(e.clientX-r.left)+'px'); a.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+    a.addEventListener('pointermove',function(e){ var r=a.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; a.style.setProperty('--mx',(e.clientX-r.left)+'px'); a.style.setProperty('--my',(e.clientY-r.top)+'px'); a.style.setProperty('--ry',(x*8)+'deg'); a.style.setProperty('--rx',(-y*8)+'deg'); });
+    a.addEventListener('pointerleave',function(){ a.style.setProperty('--rx','0deg'); a.style.setProperty('--ry','0deg'); });
     return a;
   }
   function visible(){ var s=(q.value||'').trim().toLowerCase(); return ALL.filter(function(t){ return (cat==='All'||t.category===cat)&&(!s||((t.name+' '+t.description+' '+t.category).toLowerCase().indexOf(s)>-1)); }); }
@@ -2586,11 +2626,15 @@ a.p-name{color:inherit;text-decoration:none}a.p-name:hover{text-decoration:under
     chipsBox.replaceChildren();
     cs.forEach(function(c){ var n=c==='All'?ALL.length:ALL.filter(function(t){ return t.category===c; }).length; var b=el('button','th-chip',c); b.type='button'; b.setAttribute('aria-pressed',c===cat); b.appendChild(el('small',null,String(n))); b.onclick=function(){ cat=c; chips(); draw(); }; chipsBox.appendChild(b); });
   }
+  var stage=document.getElementById('thHero');
+  if(stage) stage.addEventListener('pointermove',function(e){ var r=stage.getBoundingClientRect(); stage.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*2); stage.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*2); });
   if(grid){
     fetch('tools.json?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
     .then(function(d){
       ALL=(Array.isArray(d.tools)?d.tools:[]).filter(function(t){ return t&&t.name&&t.status!=='hidden'&&t.link; });
       for(var k=0;k<2;k++) ALL.forEach(function(t){ track.appendChild(el('span',null,(t.glyph||'')+' '+t.name)); });
+      var hero=document.getElementById('thHero'), tl=document.getElementById('thTools');
+      if(!ALL.length){ hero.hidden=false; tl.hidden=true; return; } hero.hidden=true; tl.hidden=false;
       chips(); draw(); q.addEventListener('input',draw);
       var tv=document.getElementById('view-tools'), obs=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting&&!counted){ counted=true; countUp(); } else if(!e.isIntersecting) counted=false; }); }); obs.observe(numEl);
     }).catch(function(){ grid.replaceChildren(el('p','lead','Could not load the tools. Please try again in a moment.')); });
