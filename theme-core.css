@@ -1,0 +1,15 @@
+/* One calm, iPhone-style glass theme for the home page and every tool page */
+:root{--font:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif;--display:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Display','Segoe UI',Roboto,system-ui,sans-serif}
+:root[data-theme="dark"]{color-scheme:dark;
+ --bg:#0A0A10;--bg2:#101018;--text:#FFFFFF;--muted:rgba(235,235,250,.74);--accent:#FFD21F;--purple:#8B7BFF;--yellow:#FFD21F;
+ --g1:rgba(255,255,255,.15);--g2:rgba(255,255,255,.05);--edge:rgba(255,255,255,.38);--card:rgba(255,255,255,.07);--card-b:rgba(255,255,255,.16);--pill:rgba(24,24,36,.55);
+ --shadow:0 24px 50px -26px rgba(0,0,0,.85);--glow:rgba(120,100,255,.35);--glow-y:rgba(255,210,31,.25);
+ --b1:rgba(96,80,230,.5);--b2:rgba(64,72,170,.42);--b3:rgba(112,92,230,.28);--b4:rgba(44,64,150,.4);
+ --line:rgba(255,255,255,.15);--p:#8B7BFF;--p2:#B9AFFF;--gold:#FFD21F;--warn:rgba(255,210,31,.09);--warnl:rgba(255,210,31,.38);--ok:#4ade9a;--amber:#fbbf24;--bad:#ff8a8f;--track:rgba(255,255,255,.14);--chart-a:#8B7BFF;--chart-b:#FFD21F}
+:root[data-theme="light"]{color-scheme:light;
+ --bg:#F2F2F7;--bg2:#E9E9F2;--text:#111118;--muted:#4D4D63;--accent:#4F46E5;--purple:#4F46E5;--yellow:#FFD21F;
+ --g1:rgba(255,255,255,.86);--g2:rgba(255,255,255,.58);--edge:rgba(255,255,255,1);--card:rgba(255,255,255,.7);--card-b:rgba(60,60,110,.14);--pill:rgba(255,255,255,.72);
+ --shadow:0 20px 44px -26px rgba(40,40,110,.35);--glow:rgba(79,70,229,.2);--glow-y:rgba(255,190,0,.3);
+ --b1:rgba(160,170,255,.55);--b2:rgba(205,212,255,.75);--b3:rgba(196,200,245,.55);--b4:rgba(176,196,255,.55);
+ --line:rgba(60,60,110,.16);--p:#4F46E5;--p2:#4F46E5;--gold:#4F46E5;--warn:rgba(255,200,40,.18);--warnl:rgba(190,140,0,.5);--ok:#117a4a;--amber:#a76a10;--bad:#b4232a;--track:rgba(60,60,110,.14);--chart-a:#4F46E5;--chart-b:#E5AE00}
+body{font-family:var(--font)}
