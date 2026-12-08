@@ -163,5 +163,5 @@ Resume Match Checker me ab "3. Recruiter AI report" hai. Ye aapke master prompt 
 - Site ko apne computer par file kholkar (double-click) test mat karo, JSON load nahi hota. GitHub Pages par hi dekho.
 - Jab apni website (domain) launch karoge, ye same files usi tarah chalengi. Sirf domain connect karna hoga.
 
-## Student Zone mein tool add karna
-AI Tools page par "Student Zone" hai. Isme sirf students ke tools aate hain. `student-tools.json` kholo, ek `{...}` block copy karke paste karo (beech me comma), aur name, description, link, status (`live` ya `soon`), icon aur tag badlo. Block hatane se tool hat jata hai.
+## AI Tools page: naya tool add karna
+AI Tools page `tools.json` se bharta hai. Is file ko haath se mat badlo, kyunki wo `node scripts/build-tools-json.js` se banti hai. Naya tool chahiye to mujhse bol do. Tools ka code `tools-lib.js` me hai, aur har tool `tool.html?t=<naam>` par khulta hai.

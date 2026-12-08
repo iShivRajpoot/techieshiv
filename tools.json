@@ -1,19 +1,261 @@
 {
-  "_how_to_add": "Copy one {...} block, paste it in the list below with a comma between blocks. status: 'live' (opens the tool) or 'soon' (greyed out, not clickable). 'link' is the page of the tool, e.g. scholarships.html. 'icon' must be one of: graduation-cap, circle-info, eye, microchip, lightbulb, rocket, bullseye, gem, tag, bullhorn, chart-line, video, film. 'featured': true makes the card full width. 'tag' is the small badge text (New, Beta, Soon). Remove a block to remove the tool.",
+  "_how_to_add": "This file is rebuilt by: node scripts/build-tools-json.js. Hand-made pages are listed at the top of that script; every tool in tools-lib.js is added automatically.",
   "tools": [
     {
-      "name": "Letter Explainer",
-      "description": "Understand any official letter or notice in simple language.",
-      "status": "soon",
-      "icon": "circle-info",
-      "tag": "Soon"
+      "status": "live",
+      "name": "Scholarship Finder",
+      "description": "Pick your state, course and category, and see which scholarships you may qualify for, with official links.",
+      "link": "scholarships.html",
+      "category": "Study",
+      "glyph": "🎓",
+      "tag": "Popular",
+      "featured": true
     },
     {
-      "name": "Scam Checker",
-      "description": "Paste a suspicious message or link and check if it looks like a scam.",
-      "status": "soon",
-      "icon": "eye",
-      "tag": "Soon"
+      "status": "live",
+      "name": "Resume Match Checker",
+      "description": "Upload your resume and a job description. Get a match score, the missing keywords and a recruiter-style report.",
+      "link": "resume-matcher.html",
+      "category": "Career",
+      "glyph": "📄",
+      "tag": "Popular",
+      "featured": true
+    },
+    {
+      "status": "live",
+      "name": "CGPA & Percentage Calculator",
+      "description": "Add semester SGPA and credits to get your CGPA and an approximate percentage.",
+      "link": "cgpa.html",
+      "category": "Study",
+      "glyph": "📊"
+    },
+    {
+      "status": "live",
+      "name": "Attendance Calculator",
+      "description": "See how many classes you can miss, or must attend, to reach 75%.",
+      "link": "attendance.html",
+      "category": "Study",
+      "glyph": "✅"
+    },
+    {
+      "status": "live",
+      "name": "Study Timer",
+      "description": "A Pomodoro timer with focus sessions and breaks that keeps running in the background.",
+      "link": "study-timer.html",
+      "category": "Study",
+      "glyph": "⏱️"
+    },
+    {
+      "status": "live",
+      "name": "Study Planner",
+      "description": "Enter your exam date and subjects and get a daily time split with revision days.",
+      "link": "study-planner.html",
+      "category": "Study",
+      "glyph": "🗓️"
+    },
+    {
+      "status": "live",
+      "name": "Student Hacks",
+      "description": "Study methods, free resources and shortcuts that save time and money.",
+      "link": "hacks.html",
+      "category": "Study",
+      "glyph": "💡"
+    },
+    {
+      "status": "live",
+      "name": "Form Photo Resizer",
+      "description": "Make your photo or signature fit an exact KB size for exam and job forms.",
+      "link": "photo-resizer.html",
+      "category": "Exams & Forms",
+      "glyph": "🖼️"
+    },
+    {
+      "status": "live",
+      "name": "Exam Age Calculator",
+      "description": "Your exact age in years, months and days on any exam cut-off date.",
+      "link": "exam-age.html",
+      "category": "Exams & Forms",
+      "glyph": "🎂"
+    },
+    {
+      "status": "live",
+      "name": "EMI Calculator",
+      "description": "Monthly EMI, total interest and total payment for any loan.",
+      "link": "tool.html?t=emi",
+      "category": "Money",
+      "glyph": "🏦",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "SIP Calculator",
+      "description": "Estimate the future value of a monthly SIP.",
+      "link": "tool.html?t=sip",
+      "category": "Money",
+      "glyph": "📈",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "FD & Compound Interest",
+      "description": "Maturity value of an FD with yearly, half-yearly or quarterly compounding.",
+      "link": "tool.html?t=fd",
+      "category": "Money",
+      "glyph": "💰",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "GST Calculator",
+      "description": "Add or remove GST and see the CGST and SGST split.",
+      "link": "tool.html?t=gst",
+      "category": "Money",
+      "glyph": "🧾",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "Percentage Calculator",
+      "description": "X% of a number, what percent, and percentage change.",
+      "link": "tool.html?t=percent",
+      "category": "Study",
+      "glyph": "％",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "Discount Calculator",
+      "description": "Final price after one or two discounts, and your total saving.",
+      "link": "tool.html?t=discount",
+      "category": "Money",
+      "glyph": "🏷️",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "Bill Split & Tip",
+      "description": "Per-person share of a bill with tip.",
+      "link": "tool.html?t=split",
+      "category": "Daily",
+      "glyph": "🍽️",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "Marks & Percentage",
+      "description": "Total marks, percentage and class from a list of subject marks.",
+      "link": "tool.html?t=marks",
+      "category": "Study",
+      "glyph": "📝",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "Days Between Dates",
+      "description": "Days, weeks and working days between any two dates.",
+      "link": "tool.html?t=days",
+      "category": "Daily",
+      "glyph": "📅",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "BMI Calculator",
+      "description": "BMI and the usual adult category.",
+      "link": "tool.html?t=bmi",
+      "category": "Daily",
+      "glyph": "⚖️",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "Number to Words (Indian)",
+      "description": "Amount in words with lakh and crore, ready for cheques.",
+      "link": "tool.html?t=words",
+      "category": "Exams & Forms",
+      "glyph": "🔢",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "Strong Password Maker",
+      "description": "Random strong passwords with a strength estimate.",
+      "link": "tool.html?t=password",
+      "category": "Daily",
+      "glyph": "🔐",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "Text Summarizer",
+      "description": "Pick the most important sentences from long notes or articles.",
+      "link": "tool.html?t=summary",
+      "category": "Study",
+      "glyph": "✂️",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "Word Counter & Reading Time",
+      "description": "Words, characters, reading time and the most used words.",
+      "link": "tool.html?t=textstats",
+      "category": "Text",
+      "glyph": "🔎",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "Text Cleaner & Case Changer",
+      "description": "Remove extra spaces, change case, remove line breaks or duplicate lines.",
+      "link": "tool.html?t=cleaner",
+      "category": "Text",
+      "glyph": "🧹",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "Application Letter Maker",
+      "description": "Leave, bonafide, NOC and internship letters in proper format.",
+      "link": "tool.html?t=letter",
+      "category": "Exams & Forms",
+      "glyph": "✉️",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "Cover Letter Maker",
+      "description": "A professional cover letter from your role, skills and achievement.",
+      "link": "tool.html?t=cover",
+      "category": "Career",
+      "glyph": "💼",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "Random Picker & Team Maker",
+      "description": "Pick one name, shuffle a list or make fair teams.",
+      "link": "tool.html?t=picker",
+      "category": "Daily",
+      "glyph": "🎲",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "Typing Speed Test",
+      "description": "Test your typing speed in words per minute with live accuracy.",
+      "link": "tool.html?t=typing",
+      "category": "Daily",
+      "glyph": "⌨️",
+      "tag": "New"
+    },
+    {
+      "status": "live",
+      "name": "Exam Countdown",
+      "description": "Live ticking countdown in days, hours, minutes and seconds.",
+      "link": "tool.html?t=countdown",
+      "category": "Study",
+      "glyph": "⏳",
+      "tag": "New"
     }
   ]
 }
