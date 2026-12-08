@@ -1108,6 +1108,12 @@ a.p-name{color:inherit;text-decoration:none}a.p-name:hover{text-decoration:under
 .pk-tile.zero{filter:saturate(.7);opacity:.92}
 :root[data-theme="light"] .pk-play{background:rgba(109,40,217,.08);box-shadow:inset 0 0 0 1px rgba(80,40,180,.2)}
 .pk-stats[hidden],.pk-bar[hidden],.pk-show[hidden],.pk-rail[hidden]{display:none!important}
+/* ══════════ Apple-style press feedback (replaces the white ripple) ══════════ */
+.rip,.pk-rip{display:none!important}
+.btn,.mail,.buy,.icon-btn,.pill-w,.mode a,.res,.tile,.chip,.burger{-webkit-tap-highlight-color:transparent;transition:scale .55s cubic-bezier(.34,1.56,.64,1),filter .3s ease,translate .45s cubic-bezier(.28,.11,.32,1),box-shadow .35s ease}
+.btn:active,.mail:active,.buy:active,.icon-btn:active,.pill-w:active,.res:active,.tile:active,.chip:active,.burger:active{scale:.955;filter:brightness(.93);transition:scale .14s cubic-bezier(.3,0,.2,1),filter .14s ease}
+.mode a:active{scale:.93;transition:scale .14s cubic-bezier(.3,0,.2,1)}
+@media(hover:hover){.res:not(.soon):hover{translate:0 -3px;box-shadow:0 18px 40px -18px rgba(0,0,0,.55)}}
 </style>
 </head>
 
