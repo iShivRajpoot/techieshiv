@@ -42,6 +42,38 @@
       "link": "study-timer.html",
       "icon": "rocket",
       "tag": "New"
+    },
+    {
+      "name": "Form Photo Resizer",
+      "description": "Make your photo or signature fit an exact KB size for exam and job forms.",
+      "status": "live",
+      "link": "photo-resizer.html",
+      "icon": "eye",
+      "tag": "New"
+    },
+    {
+      "name": "Exam Age Calculator",
+      "description": "Your exact age in years, months and days on any exam cut-off date.",
+      "status": "live",
+      "link": "exam-age.html",
+      "icon": "circle-info",
+      "tag": "New"
+    },
+    {
+      "name": "Study Planner",
+      "description": "Enter your exam date and subjects and get a daily time split with revision days.",
+      "status": "live",
+      "link": "study-planner.html",
+      "icon": "lightbulb",
+      "tag": "New"
+    },
+    {
+      "name": "Student Hacks",
+      "description": "Study methods, free resources and shortcuts that save time and money.",
+      "status": "live",
+      "link": "hacks.html",
+      "icon": "gem",
+      "tag": "New"
     }
   ]
 }
