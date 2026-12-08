@@ -1,0 +1,106 @@
+{
+  "_how_to_add": "Copy one {...} block, paste it below with a comma between blocks. category groups the filter chips. link is optional and must start with https:// (or be a page of this site). Remove a block to remove a hack.",
+  "hacks": [
+    {
+      "category": "Study",
+      "title": "Active recall",
+      "text": "Close the book and write what you remember. Then check what you missed. It beats re-reading by a big margin."
+    },
+    {
+      "category": "Study",
+      "title": "Spaced revision",
+      "text": "Revise a topic after 1 day, 3 days, 7 days and 21 days. Short, repeated reviews stick longer than one long session."
+    },
+    {
+      "category": "Study",
+      "title": "Teach it to a friend",
+      "text": "If you cannot explain a topic in simple words, you do not know it yet. Explain it out loud, even to a wall."
+    },
+    {
+      "category": "Study",
+      "title": "Past papers first",
+      "text": "Solve 5 years of past papers early. You learn the pattern and see which topics repeat."
+    },
+    {
+      "category": "Free resources",
+      "title": "NPTEL",
+      "text": "Free course videos and notes from the IITs and IISc. Certificates are paid, learning is free.",
+      "link": "https://nptel.ac.in",
+      "linkText": "Open NPTEL"
+    },
+    {
+      "category": "Free resources",
+      "title": "SWAYAM",
+      "text": "Government platform with free online courses for school, college and skills.",
+      "link": "https://swayam.gov.in",
+      "linkText": "Open SWAYAM"
+    },
+    {
+      "category": "Free resources",
+      "title": "DigiLocker",
+      "text": "Keep marksheets, Aadhaar and certificates as verified digital copies. Many forms accept them directly.",
+      "link": "https://www.digilocker.gov.in",
+      "linkText": "Open DigiLocker"
+    },
+    {
+      "category": "Free resources",
+      "title": "GitHub Student Developer Pack",
+      "text": "Free tools and credits for verified students. A good start if you code.",
+      "link": "https://education.github.com/pack",
+      "linkText": "Check eligibility"
+    },
+    {
+      "category": "Free resources",
+      "title": "National Scholarship Portal",
+      "text": "One official place to apply for many central and state scholarships. Also try the Scholarship Finder on this site.",
+      "link": "https://scholarships.gov.in",
+      "linkText": "Open portal"
+    },
+    {
+      "category": "Free resources",
+      "title": "Google Scholar",
+      "text": "Search research papers and see free PDF links. Click Cite to get ready references for assignments.",
+      "link": "https://scholar.google.com",
+      "linkText": "Open Scholar"
+    },
+    {
+      "category": "Computer shortcuts",
+      "title": "Search inside any PDF or page",
+      "text": "Press Ctrl+F (Cmd+F on Mac) to jump to a word. Saves a lot of scrolling in long notes."
+    },
+    {
+      "category": "Computer shortcuts",
+      "title": "Reopen a closed tab",
+      "text": "Ctrl+Shift+T brings back the tab you just closed by mistake."
+    },
+    {
+      "category": "Computer shortcuts",
+      "title": "Windows clipboard history",
+      "text": "Press Win+V to paste from the last things you copied, not only the latest one."
+    },
+    {
+      "category": "Computer shortcuts",
+      "title": "Quick screenshot",
+      "text": "Win+Shift+S lets you select any part of the screen and copy it. Good for saving a formula or a question."
+    },
+    {
+      "category": "Computer shortcuts",
+      "title": "Type with your voice",
+      "text": "In Google Docs, use Tools, then Voice typing, to speak your notes instead of typing."
+    },
+    {
+      "category": "Career",
+      "title": "Internships",
+      "text": "Look for internships and fresher jobs on Internshala. Never pay money to get a job or internship.",
+      "link": "https://internshala.com",
+      "linkText": "Open Internshala"
+    },
+    {
+      "category": "Career",
+      "title": "Match your resume to the job",
+      "text": "Before you apply, paste the job description in the Resume Match Checker on this site and add the missing skills you really have.",
+      "link": "index.html#/tools",
+      "linkText": "Open AI Tools"
+    }
+  ]
+}
