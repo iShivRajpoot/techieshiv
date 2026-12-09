@@ -120,3 +120,7 @@ Phir `products.json` me `"products": [` ke andar block jodo (do blocks ke beech 
 
 ## AI Tools page
 AI Tools page abhi khaali hai aur "Something premium is on the way" dikhata hai. Jab aap mujhe tools batate ho, main unhe add karta hu aur page apne aap card grid me badal jata hai.
+
+
+## AI Tools (update)
+Ab 53 tools live hain (bina AI, browser me chalte hain). Naya tool: `tools-more.js` (calculator type) ya `tools-ui.js` (interactive), phir `tools.json` ke `tools[]` me entry. Jo 29 items "Soon" hain unko asli AI chahiye.
