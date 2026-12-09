@@ -978,6 +978,22 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
 .th-cat-t h3{font-size:16.5px;letter-spacing:-.01em;margin:0 0 2px}
 .th-cat-t p{font-size:13.5px;color:var(--muted);margin:0;line-height:1.45}
 .th-soon{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:999px;color:var(--text);background:var(--card);border:1px solid var(--card-b)}
+.th-cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px;margin-top:22px}
+.th-panel{position:relative;padding:20px;border-radius:28px;overflow:hidden;color:var(--text);opacity:0;transform:translateY(24px) scale(.98);transition:transform .55s cubic-bezier(.22,.8,.22,1),opacity .55s}
+.th-panel.in{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 50ms)}
+.th-panel::after{content:"";position:absolute;inset:0;background:radial-gradient(280px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.18),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.th-panel:hover::after{opacity:1}
+.th-ph{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.th-ph h3{font-size:16.5px;line-height:1.25;letter-spacing:-.01em;margin:0;flex:1}
+.th-n{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;border-radius:999px;color:var(--text);background:var(--card);border:1px solid var(--card-b);white-space:nowrap}
+.th-items{display:flex;flex-direction:column;gap:8px;position:relative;z-index:1}
+.th-item{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:16px;font-size:14.5px;font-weight:700;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--card-b);transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .25s}
+.th-item::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--muted);opacity:.55;flex:0 0 auto}
+.th-item span{margin-left:auto;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+a.th-item::before{background:#4ade9a;opacity:1;box-shadow:0 0 10px #4ade9a}
+a.th-item span{color:var(--text)}
+a.th-item:hover{transform:translateX(4px);background:var(--g1)}
+a.th-item:active{scale:.97}
 /* ══════════ switch effect + page transition ══════════ */
 .mode-ind{transition:transform .65s cubic-bezier(.34,1.45,.52,1)!important}
 .mode.sw .mode-ind{animation:indSq .65s cubic-bezier(.34,1.45,.52,1),indGl .75s ease-out}
@@ -1497,13 +1513,6 @@ a.p-name{color:inherit;text-decoration:none}a.p-name:hover{text-decoration:under
         <a class="btn btn-y th-cta" href="#/contact">Tell me what to build <i class="fas fa-arrow-right"></i></a>
       </div>
       <div class="th-cats" id="thCats" hidden aria-label="Tool categories"></div>
-      <div id="thTools" hidden>
-        <div class="th-count" aria-live="polite"><span class="th-live" aria-hidden="true"></span><b id="thNum">0</b><span>free tools, ready to use</span></div>
-        <div class="th-marquee" aria-hidden="true"><div class="th-track" id="thTrack"></div></div>
-        <label class="th-search glass"><span aria-hidden="true">&#128269;</span><input id="thQ" type="search" placeholder="Search tools..." autocomplete="off" aria-label="Search tools"><em id="thShown"></em></label>
-        <div class="th-chips" id="thChips" role="group" aria-label="Filter tools by category"></div>
-        <div class="th-grid" id="thGrid" aria-live="polite"></div>
-      </div>
     </div>
   </section>
 </div>
@@ -2323,7 +2332,7 @@ a.p-name{color:inherit;text-decoration:none}a.p-name:hover{text-decoration:under
     tl.add(function(){ show(name); pushIt();
       var nv=$('#view-'+name); if(!nv) return;
       gsap.fromTo(nv,{opacity:0,y:22,scale:1.008,filter:'blur(8px)'},{opacity:1,y:0,scale:1,filter:'blur(0px)',duration:.75,ease:'expo.out',clearProps:'transform,opacity,filter'});
-      var kids=nv.querySelectorAll('.page-head,.th-count,.th-search,.th-stage,.res,.home-sec');
+      var kids=nv.querySelectorAll('.page-head,.th-stage,.th-panel,.res,.home-sec');
       if(kids.length) gsap.fromTo(kids,{y:34,opacity:0},{y:0,opacity:1,duration:.9,ease:'expo.out',stagger:.07,delay:.05,clearProps:'transform,opacity'});
     });
     tl.to(bar,{scaleX:1,duration:.3,ease:'power2.out'},'<');
@@ -2607,61 +2616,31 @@ a.p-name{color:inherit;text-decoration:none}a.p-name:hover{text-decoration:under
   'use strict';
   function safeUrl(u){ try{ var x=new URL(String(u),location.href); return (x.protocol==='https:'||x.protocol==='http:')?x.href:'#'; }catch(e){ return '#'; } }
   function el(t,c,x){ var n=document.createElement(t); if(c) n.className=c; if(x!=null) n.textContent=x; return n; }
-  var grid=document.getElementById('thGrid'), chipsBox=document.getElementById('thChips'), q=document.getElementById('thQ'), shown=document.getElementById('thShown'), track=document.getElementById('thTrack'), numEl=document.getElementById('thNum');
-  var ALL=[], CATS=[], cat='All', io=null, counted=false, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function countUp(){
-    if(!numEl||!ALL.length) return; var to=ALL.length; if(reduce){ numEl.textContent=to; return; }
-    var t0=performance.now(), D=1300; (function f(t){ var p=Math.min(1,(t-t0)/D); numEl.textContent=Math.round(to*(1-Math.pow(1-p,4))); if(p<1) requestAnimationFrame(f); })(t0);
-  }
-  function card(t,i){
-    var a=el('a','th-card glass'+(t.featured?' wide':'')); a.href=safeUrl(t.link); a.style.setProperty('--i',i);
-    var top=el('div','th-top'); top.appendChild(el('span','th-glyph',t.glyph||'✨')); top.appendChild(el('span','th-cat',t.category||'')); a.appendChild(top);
-    var h=el('h3',null,t.name||''); if(t.tag) h.appendChild(el('span','th-tag',t.tag)); a.appendChild(h); a.appendChild(el('p',null,t.description||''));
-    var go=el('span','th-go','Open '); go.appendChild(el('i','fas fa-arrow-right')); a.appendChild(go);
-    a.addEventListener('pointermove',function(e){ var r=a.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; a.style.setProperty('--mx',(e.clientX-r.left)+'px'); a.style.setProperty('--my',(e.clientY-r.top)+'px'); a.style.setProperty('--ry',(x*8)+'deg'); a.style.setProperty('--rx',(-y*8)+'deg'); });
-    a.addEventListener('pointerleave',function(){ a.style.setProperty('--rx','0deg'); a.style.setProperty('--ry','0deg'); });
-    return a;
-  }
-  function visible(){ var s=(q.value||'').trim().toLowerCase(); return ALL.filter(function(t){ return (cat==='All'||t.category===cat)&&(!s||((t.name+' '+t.description+' '+t.category).toLowerCase().indexOf(s)>-1)); }); }
-  function draw(){
-    var list=visible(); grid.replaceChildren();
-    if(!list.length){ grid.appendChild(el('p','th-empty','No tool found. Try another word or pick All.')); }
-    list.forEach(function(t,i){ grid.appendChild(card(t,Math.min(i,14))); });
-    shown.textContent=list.length+' of '+ALL.length;
-    var cards=grid.querySelectorAll('.th-card');
-    if(io) io.disconnect();
-    io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -6% 0px'});
-    cards.forEach(function(c){ io.observe(c); });
-  }
-  function drawCats(){
-    var box=document.getElementById('thCats'); box.replaceChildren(); if(!CATS.length) return; box.hidden=false;
-    CATS.forEach(function(c,i){
-      var t=el('div','th-cat-t glass'); t.style.setProperty('--i',i); t.appendChild(el('span','th-glyph',c.glyph||'\u2728'));
-      var b=el('div'); b.appendChild(el('h3',null,c.name)); b.appendChild(el('p',null,c.blurb||'')); t.appendChild(b); t.appendChild(el('span','th-soon','Soon'));
-      t.addEventListener('pointermove',function(e){ var r=t.getBoundingClientRect(); t.style.setProperty('--mx',(e.clientX-r.left)+'px'); t.style.setProperty('--my',(e.clientY-r.top)+'px'); });
-      box.appendChild(t);
-    });
-    var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io2.unobserve(e.target); } }); },{rootMargin:'0px 0px -6% 0px'});
-    box.querySelectorAll('.th-cat-t').forEach(function(c){ io2.observe(c); });
-  }
-  function chips(){
-    var cs=['All']; CATS.forEach(function(c){ if(ALL.some(function(t){ return t.category===c.name; })) cs.push(c.name); }); ALL.forEach(function(t){ if(cs.indexOf(t.category)<0) cs.push(t.category); });
-    chipsBox.replaceChildren();
-    cs.forEach(function(c){ var n=c==='All'?ALL.length:ALL.filter(function(t){ return t.category===c; }).length; var b=el('button','th-chip',c); b.type='button'; b.setAttribute('aria-pressed',c===cat); b.appendChild(el('small',null,String(n))); b.onclick=function(){ cat=c; chips(); draw(); }; chipsBox.appendChild(b); });
-  }
-  var stage=document.getElementById('thHero');
+  var box=document.getElementById('thCats'), stage=document.getElementById('thHero');
   if(stage) stage.addEventListener('pointermove',function(e){ var r=stage.getBoundingClientRect(); stage.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*2); stage.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*2); });
-  if(grid){
+  function draw(cats,tools){
+    box.replaceChildren(); box.hidden=!cats.length;
+    cats.forEach(function(c,i){
+      var p=el('section','th-panel glass'); p.style.setProperty('--i',Math.min(i,10));
+      var h=el('div','th-ph'); h.appendChild(el('span','th-glyph',c.glyph||'✨')); h.appendChild(el('h3',null,c.name)); h.appendChild(el('span','th-n',(c.items||[]).length+' tools')); p.appendChild(h);
+      var list=el('div','th-items');
+      (c.items||[]).forEach(function(name){
+        var live=tools.filter(function(t){ return t&&t.status==='live'&&t.link&&t.category===c.name&&String(t.name).toLowerCase()===name.toLowerCase(); })[0], it;
+        if(live){ it=el('a','th-item',name); it.href=safeUrl(live.link); it.appendChild(el('span',null,'Open')); }
+        else { it=el('div','th-item',name); it.appendChild(el('span',null,'Soon')); }
+        list.appendChild(it);
+      });
+      p.appendChild(list);
+      p.addEventListener('pointermove',function(e){ var r=p.getBoundingClientRect(); p.style.setProperty('--mx',(e.clientX-r.left)+'px'); p.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+      box.appendChild(p);
+    });
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -6% 0px'});
+    box.querySelectorAll('.th-panel').forEach(function(c){ io.observe(c); });
+  }
+  if(box){
     fetch('tools.json?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(d){
-      CATS=Array.isArray(d.categories)?d.categories:[];
-      ALL=(Array.isArray(d.tools)?d.tools:[]).filter(function(t){ return t&&t.name&&t.status!=='hidden'&&t.link; });
-      for(var k=0;k<2;k++) ALL.forEach(function(t){ track.appendChild(el('span',null,(t.glyph||'')+' '+t.name)); });
-      var hero=document.getElementById('thHero'), tl=document.getElementById('thTools');
-      if(!ALL.length){ hero.hidden=false; tl.hidden=true; drawCats(); return; } hero.hidden=true; tl.hidden=false;
-      chips(); draw(); q.addEventListener('input',draw);
-      var tv=document.getElementById('view-tools'), obs=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting&&!counted){ counted=true; countUp(); } else if(!e.isIntersecting) counted=false; }); }); obs.observe(numEl);
-    }).catch(function(){ grid.replaceChildren(el('p','lead','Could not load the tools. Please try again in a moment.')); });
+    .then(function(d){ if(stage) stage.hidden=false; draw(Array.isArray(d.categories)?d.categories:[],Array.isArray(d.tools)?d.tools:[]); })
+    .catch(function(){ box.hidden=false; box.replaceChildren(el('p','lead','Could not load the tools. Please try again in a moment.')); });
   }
   /* switch button effect: springy, stretchy indicator + glow */
   var mode=document.querySelector('.mode');

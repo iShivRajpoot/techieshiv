@@ -1,90 +1,189 @@
 {
-  "_how_to_add": "Tools are added by Claude on request. Each tool has: name, description, link, category (must match a category name below), glyph, tag, status.",
+  "_how_to_add": "Each category lists its tools in 'items'. They show as Soon. To make one live, add an entry in 'tools' with the same category and the same name, plus a 'link'.",
   "categories": [
     {
       "name": "AI Tools for Students",
       "glyph": "🎓",
-      "blurb": "Study, Notes, Assignments, Exams, Quiz, PDF, Research"
+      "items": [
+        "Study",
+        "Notes",
+        "Assignments",
+        "Exams",
+        "Quiz",
+        "PDF",
+        "Research"
+      ]
     },
     {
       "name": "AI Tools for Developers",
       "glyph": "💻",
-      "blurb": "Coding, Debugging, Programming, Web Development, SQL"
+      "items": [
+        "Coding",
+        "Debugging",
+        "Programming",
+        "Web Development",
+        "SQL"
+      ]
     },
     {
       "name": "AI Tools for Content Creators",
       "glyph": "🎬",
-      "blurb": "Reels, Scripts, Captions, Thumbnails, Video Editing, Voiceovers"
+      "items": [
+        "Reels",
+        "Scripts",
+        "Captions",
+        "Thumbnails",
+        "Video Editing",
+        "Voiceovers"
+      ]
     },
     {
       "name": "AI Tools for Designers",
       "glyph": "🎨",
-      "blurb": "Graphic Design, Logo Making, Image Generation, Photo Editing"
+      "items": [
+        "Graphic Design",
+        "Logo Making",
+        "Image Generation",
+        "Photo Editing"
+      ]
     },
     {
       "name": "AI Tools for Job Seekers",
       "glyph": "💼",
-      "blurb": "Resume, ATS Checker, Cover Letters, Interview Preparation, Career Guidance"
+      "items": [
+        "Resume",
+        "ATS Checker",
+        "Cover Letters",
+        "Interview Preparation",
+        "Career Guidance"
+      ]
     },
     {
       "name": "AI Tools for Researchers",
       "glyph": "📚",
-      "blurb": "Research Papers, Literature Review, Citations, Data Analysis"
+      "items": [
+        "Research Papers",
+        "Literature Review",
+        "Citations",
+        "Data Analysis"
+      ]
     },
     {
       "name": "AI Tools for Language Learning",
       "glyph": "🗣️",
-      "blurb": "English Speaking, Grammar, Translation, Vocabulary, Pronunciation"
+      "items": [
+        "English Speaking",
+        "Grammar",
+        "Translation",
+        "Vocabulary",
+        "Pronunciation"
+      ]
     },
     {
       "name": "AI Tools for Business Owners",
       "glyph": "📊",
-      "blurb": "Business Ideas, Marketing, Branding, Business Plans, Customer Support"
+      "items": [
+        "Business Ideas",
+        "Marketing",
+        "Branding",
+        "Business Plans",
+        "Customer Support"
+      ]
     },
     {
       "name": "AI Tools for Writers & Bloggers",
       "glyph": "✍️",
-      "blurb": "Blog Writing, Article Writing, Storytelling, SEO, Grammar"
+      "items": [
+        "Blog Writing",
+        "Article Writing",
+        "Storytelling",
+        "SEO",
+        "Grammar"
+      ]
     },
     {
       "name": "AI Tools for Social Media Managers",
       "glyph": "📱",
-      "blurb": "Social Media Posts, Content Calendar, Hashtags, Analytics, Ad Copy"
+      "items": [
+        "Social Media Posts",
+        "Content Calendar",
+        "Hashtags",
+        "Analytics",
+        "Ad Copy"
+      ]
     },
     {
       "name": "AI Tools for Audio & Music",
       "glyph": "🎧",
-      "blurb": "Text-to-Speech, Speech-to-Text, Music Generation, Audio Editing"
+      "items": [
+        "Text-to-Speech",
+        "Speech-to-Text",
+        "Music Generation",
+        "Audio Editing"
+      ]
     },
     {
       "name": "AI Tools for Video Editors",
       "glyph": "🎥",
-      "blurb": "Video Generation, Subtitles, Transcription, Background Removal"
+      "items": [
+        "Video Generation",
+        "Subtitles",
+        "Transcription",
+        "Background Removal"
+      ]
     },
     {
       "name": "AI Tools for Maths & Science",
       "glyph": "🧮",
-      "blurb": "Maths Solver, Physics, Chemistry, Statistics, Calculations"
+      "items": [
+        "Maths Solver",
+        "Physics",
+        "Chemistry",
+        "Statistics",
+        "Calculations"
+      ]
     },
     {
       "name": "AI Tools for Productivity",
       "glyph": "⚡",
-      "blurb": "Task Management, Planning, Meeting Notes, Automation, Summarization"
+      "items": [
+        "Task Management",
+        "Planning",
+        "Meeting Notes",
+        "Automation",
+        "Summarization"
+      ]
     },
     {
       "name": "AI Tools for Finance",
       "glyph": "💰",
-      "blurb": "Budget Planning, Expense Tracking, Financial Calculations, Tax Assistance"
+      "items": [
+        "Budget Planning",
+        "Expense Tracking",
+        "Financial Calculations",
+        "Tax Assistance"
+      ]
     },
     {
       "name": "AI Tools for Everyone",
       "glyph": "🌐",
-      "blurb": "AI Chatbots, Translation, Everyday Assistance, General AI Utilities"
+      "items": [
+        "AI Chatbots",
+        "Translation",
+        "Everyday Assistance",
+        "General AI Utilities"
+      ]
     },
     {
       "name": "Free Online Developer Tools",
       "glyph": "🛠️",
-      "blurb": "JSON Formatter, Code Formatter, QR Generator, Word Counter, Converters"
+      "items": [
+        "JSON Formatter",
+        "Code Formatter",
+        "QR Generator",
+        "Word Counter",
+        "Converters"
+      ]
     }
   ],
   "tools": []
