@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Study Timer — Techie Shiv</title>
+<meta name="description" content="Free Pomodoro study timer for students: focus sessions with breaks and a soft beep when time is up.">
+<meta name="theme-color" content="#5b2bd9">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="stylesheet" href="tool.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="theme-core.css">
+<link rel="stylesheet" href="site-theme.css">
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="index.html#/tools">TECHIE <span>SHIV</span></a><a href="https://www.instagram.com/techie.shiv/" rel="noopener">@techie.shiv</a></div>
+  <h1>Study <em>Timer</em></h1>
+  <p class="lead">Focus in short sessions with breaks in between. Keeps counting even if you switch tabs.</p>
+  <div class="priv">🔒 Runs on your device. Nothing is uploaded or saved.</div>
+
+  <section class="glass card res">
+    <div id="ph">Focus</div><div class="big" id="tm">25:00</div>
+    <div class="bar"><i id="pb" style="width:0"></i></div>
+    <div class="row"><button class="btn btn-p" id="st" type="button">Start</button><button class="btn btn-g" id="rs" type="button">Reset</button></div>
+    <p id="cnt">Sessions done today: 0</p>
+  </section>
+  <section class="glass card">
+    <h2>Settings (minutes)</h2>
+    <div class="row">
+      <div><label for="f">Focus</label><input id="f" type="number" inputmode="numeric" min="1" max="120" value="25"></div>
+      <div><label for="b">Short break</label><input id="b" type="number" inputmode="numeric" min="1" max="60" value="5"></div>
+    </div>
+    <label for="l">Long break (after 4 sessions)</label><input id="l" type="number" inputmode="numeric" min="1" max="60" value="15">
+  </section>
+  <div class="note">Tip: keep your phone face down while the timer runs. The count is for this visit only and is not saved.</div>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)}, mode='focus', done=0, left=0, total=0, end=0, t=null, run=false;
+  function mins(id,d){ var v=parseInt($(id).value,10); return v>0&&v<=120?v:d; }
+  function len(){ return (mode==='focus'?mins('f',25):mode==='short'?mins('b',5):mins('l',15))*60; }
+  function fmt(s){ s=Math.max(0,Math.round(s)); return ('0'+Math.floor(s/60)).slice(-2)+':'+('0'+(s%60)).slice(-2); }
+  function paint(){ $('tm').textContent=fmt(left); $('pb').style.width=(total?(100-left*100/total):0)+'%'; $('ph').textContent=mode==='focus'?'Focus':(mode==='short'?'Short break':'Long break'); document.title=(run?fmt(left)+' · ':'')+'Study Timer — Techie Shiv'; $('cnt').textContent='Sessions done today: '+done; }
+  function beep(){ try{ var AC=window.AudioContext||window.webkitAudioContext, c=new AC(); [[660,0],[880,.2],[1100,.4]].forEach(function(n){ var o=c.createOscillator(), g=c.createGain(), s=c.currentTime+n[1]; o.frequency.value=n[0]; g.gain.setValueAtTime(0,s); g.gain.linearRampToValueAtTime(.25,s+.02); g.gain.exponentialRampToValueAtTime(.001,s+.35); o.connect(g); g.connect(c.destination); o.start(s); o.stop(s+.4); }); }catch(e){} try{ navigator.vibrate&&navigator.vibrate([200,100,200]); }catch(e){} }
+  function setup(){ total=left=len(); paint(); }
+  function tick(){ left=(end-Date.now())/1000; if(left<=0){ finish(); return; } paint(); }
+  function finish(){ clearInterval(t); run=false; beep(); if(mode==='focus'){ done++; mode=(done%4===0)?'long':'short'; } else mode='focus'; setup(); $('st').textContent='Start'; }
+  $('st').onclick=function(){
+    if(run){ clearInterval(t); run=false; this.textContent='Resume'; paint(); return; }
+    end=Date.now()+left*1000; run=true; this.textContent='Pause'; t=setInterval(tick,250); tick();
+  };
+  $('rs').onclick=function(){ clearInterval(t); run=false; mode='focus'; $('st').textContent='Start'; setup(); };
+  ['f','b','l'].forEach(function(i){ $(i).onchange=function(){ if(!run){ setup(); } }; });
+  setup();
+})();
+</script>
+
+  <footer><a href="index.html#/tools">← Back to AI Tools</a> · Found a problem? <a href="mailto:contact.shivrajpoot@gmail.com?subject=Study Timer">Let me know</a>.</footer>
+</div>
+<script src="site-theme.js"></script>
+</body>
+</html>

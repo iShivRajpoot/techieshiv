@@ -1,190 +1,615 @@
 {
-  "_how_to_add": "Each category lists its tools in 'items'. They show as Soon. To make one live, add an entry in 'tools' with the same category and the same name, plus a 'link'.",
-  "categories": [
-    {
-      "name": "AI Tools for Students",
-      "glyph": "🎓",
-      "items": [
-        "Study",
-        "Notes",
-        "Assignments",
-        "Exams",
-        "Quiz",
-        "PDF",
-        "Research"
-      ]
-    },
-    {
-      "name": "AI Tools for Developers",
-      "glyph": "💻",
-      "items": [
-        "Coding",
-        "Debugging",
-        "Programming",
-        "Web Development",
-        "SQL"
-      ]
-    },
-    {
-      "name": "AI Tools for Content Creators",
-      "glyph": "🎬",
-      "items": [
-        "Reels",
-        "Scripts",
-        "Captions",
-        "Thumbnails",
-        "Video Editing",
-        "Voiceovers"
-      ]
-    },
-    {
-      "name": "AI Tools for Designers",
-      "glyph": "🎨",
-      "items": [
-        "Graphic Design",
-        "Logo Making",
-        "Image Generation",
-        "Photo Editing"
-      ]
-    },
-    {
-      "name": "AI Tools for Job Seekers",
-      "glyph": "💼",
-      "items": [
-        "Resume",
-        "ATS Checker",
-        "Cover Letters",
-        "Interview Preparation",
-        "Career Guidance"
-      ]
-    },
-    {
-      "name": "AI Tools for Researchers",
-      "glyph": "📚",
-      "items": [
-        "Research Papers",
-        "Literature Review",
-        "Citations",
-        "Data Analysis"
-      ]
-    },
-    {
-      "name": "AI Tools for Language Learning",
-      "glyph": "🗣️",
-      "items": [
-        "English Speaking",
-        "Grammar",
-        "Translation",
-        "Vocabulary",
-        "Pronunciation"
-      ]
-    },
-    {
-      "name": "AI Tools for Business Owners",
-      "glyph": "📊",
-      "items": [
-        "Business Ideas",
-        "Marketing",
-        "Branding",
-        "Business Plans",
-        "Customer Support"
-      ]
-    },
-    {
-      "name": "AI Tools for Writers & Bloggers",
-      "glyph": "✍️",
-      "items": [
-        "Blog Writing",
-        "Article Writing",
-        "Storytelling",
-        "SEO",
-        "Grammar"
-      ]
-    },
-    {
-      "name": "AI Tools for Social Media Managers",
-      "glyph": "📱",
-      "items": [
-        "Social Media Posts",
-        "Content Calendar",
-        "Hashtags",
-        "Analytics",
-        "Ad Copy"
-      ]
-    },
-    {
-      "name": "AI Tools for Audio & Music",
-      "glyph": "🎧",
-      "items": [
-        "Text-to-Speech",
-        "Speech-to-Text",
-        "Music Generation",
-        "Audio Editing"
-      ]
-    },
-    {
-      "name": "AI Tools for Video Editors",
-      "glyph": "🎥",
-      "items": [
-        "Video Generation",
-        "Subtitles",
-        "Transcription",
-        "Background Removal"
-      ]
-    },
-    {
-      "name": "AI Tools for Maths & Science",
-      "glyph": "🧮",
-      "items": [
-        "Maths Solver",
-        "Physics",
-        "Chemistry",
-        "Statistics",
-        "Calculations"
-      ]
-    },
-    {
-      "name": "AI Tools for Productivity",
-      "glyph": "⚡",
-      "items": [
-        "Task Management",
-        "Planning",
-        "Meeting Notes",
-        "Automation",
-        "Summarization"
-      ]
-    },
-    {
-      "name": "AI Tools for Finance",
-      "glyph": "💰",
-      "items": [
-        "Budget Planning",
-        "Expense Tracking",
-        "Financial Calculations",
-        "Tax Assistance"
-      ]
-    },
-    {
-      "name": "AI Tools for Everyone",
-      "glyph": "🌐",
-      "items": [
-        "AI Chatbots",
-        "Translation",
-        "Everyday Assistance",
-        "General AI Utilities"
-      ]
-    },
-    {
-      "name": "Free Online Developer Tools",
-      "glyph": "🛠️",
-      "items": [
-        "JSON Formatter",
-        "Code Formatter",
-        "QR Generator",
-        "Word Counter",
-        "Converters"
-      ]
-    }
-  ],
-  "tools": []
+ "_how_to_add": "Each category lists its tools in 'items'. They show as Soon. To make one live, add an entry in 'tools' with the same category and the same name, plus a 'link'.",
+ "categories": [
+  {
+   "name": "AI Tools for Students",
+   "glyph": "🎓",
+   "items": [
+    "Study",
+    "Notes",
+    "Assignments",
+    "Exams",
+    "Quiz",
+    "PDF",
+    "Research"
+   ]
+  },
+  {
+   "name": "AI Tools for Developers",
+   "glyph": "💻",
+   "items": [
+    "Coding",
+    "Debugging",
+    "Programming",
+    "Web Development",
+    "SQL"
+   ]
+  },
+  {
+   "name": "AI Tools for Content Creators",
+   "glyph": "🎬",
+   "items": [
+    "Reels",
+    "Scripts",
+    "Captions",
+    "Thumbnails",
+    "Video Editing",
+    "Voiceovers"
+   ]
+  },
+  {
+   "name": "AI Tools for Designers",
+   "glyph": "🎨",
+   "items": [
+    "Graphic Design",
+    "Logo Making",
+    "Image Generation",
+    "Photo Editing"
+   ]
+  },
+  {
+   "name": "AI Tools for Job Seekers",
+   "glyph": "💼",
+   "items": [
+    "Resume",
+    "ATS Checker",
+    "Cover Letters",
+    "Interview Preparation",
+    "Career Guidance"
+   ]
+  },
+  {
+   "name": "AI Tools for Researchers",
+   "glyph": "📚",
+   "items": [
+    "Research Papers",
+    "Literature Review",
+    "Citations",
+    "Data Analysis"
+   ]
+  },
+  {
+   "name": "AI Tools for Language Learning",
+   "glyph": "🗣️",
+   "items": [
+    "English Speaking",
+    "Grammar",
+    "Translation",
+    "Vocabulary",
+    "Pronunciation"
+   ]
+  },
+  {
+   "name": "AI Tools for Business Owners",
+   "glyph": "📊",
+   "items": [
+    "Business Ideas",
+    "Marketing",
+    "Branding",
+    "Business Plans",
+    "Customer Support"
+   ]
+  },
+  {
+   "name": "AI Tools for Writers & Bloggers",
+   "glyph": "✍️",
+   "items": [
+    "Blog Writing",
+    "Article Writing",
+    "Storytelling",
+    "SEO",
+    "Grammar"
+   ]
+  },
+  {
+   "name": "AI Tools for Social Media Managers",
+   "glyph": "📱",
+   "items": [
+    "Social Media Posts",
+    "Content Calendar",
+    "Hashtags",
+    "Analytics",
+    "Ad Copy"
+   ]
+  },
+  {
+   "name": "AI Tools for Audio & Music",
+   "glyph": "🎧",
+   "items": [
+    "Text-to-Speech",
+    "Speech-to-Text",
+    "Music Generation",
+    "Audio Editing"
+   ]
+  },
+  {
+   "name": "AI Tools for Video Editors",
+   "glyph": "🎥",
+   "items": [
+    "Video Generation",
+    "Subtitles",
+    "Transcription",
+    "Background Removal"
+   ]
+  },
+  {
+   "name": "AI Tools for Maths & Science",
+   "glyph": "🧮",
+   "items": [
+    "Maths Solver",
+    "Physics",
+    "Chemistry",
+    "Statistics",
+    "Calculations"
+   ]
+  },
+  {
+   "name": "AI Tools for Productivity",
+   "glyph": "⚡",
+   "items": [
+    "Task Management",
+    "Planning",
+    "Meeting Notes",
+    "Automation",
+    "Summarization"
+   ]
+  },
+  {
+   "name": "AI Tools for Finance",
+   "glyph": "💰",
+   "items": [
+    "Budget Planning",
+    "Expense Tracking",
+    "Financial Calculations",
+    "Tax Assistance"
+   ]
+  },
+  {
+   "name": "AI Tools for Everyone",
+   "glyph": "🌐",
+   "items": [
+    "AI Chatbots",
+    "Translation",
+    "Everyday Assistance",
+    "General AI Utilities"
+   ]
+  },
+  {
+   "name": "Free Online Developer Tools",
+   "glyph": "🛠️",
+   "items": [
+    "JSON Formatter",
+    "Code Formatter",
+    "QR Generator",
+    "Word Counter",
+    "Converters"
+   ]
+  }
+ ],
+ "tools": [
+  {
+   "name": "Study",
+   "description": "Study tool by Techie Shiv. Free, runs in your browser.",
+   "link": "study-timer.html",
+   "category": "AI Tools for Students",
+   "glyph": "🎓",
+   "status": "live"
+  },
+  {
+   "name": "Notes",
+   "description": "Notes tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=summary",
+   "category": "AI Tools for Students",
+   "glyph": "🎓",
+   "status": "live"
+  },
+  {
+   "name": "Assignments",
+   "description": "Assignments tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=assignment",
+   "category": "AI Tools for Students",
+   "glyph": "🎓",
+   "status": "live"
+  },
+  {
+   "name": "Exams",
+   "description": "Exams tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=countdown",
+   "category": "AI Tools for Students",
+   "glyph": "🎓",
+   "status": "live"
+  },
+  {
+   "name": "Quiz",
+   "description": "Quiz tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=flashcards",
+   "category": "AI Tools for Students",
+   "glyph": "🎓",
+   "status": "live"
+  },
+  {
+   "name": "PDF",
+   "description": "PDF tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=pdf",
+   "category": "AI Tools for Students",
+   "glyph": "🎓",
+   "status": "live"
+  },
+  {
+   "name": "Debugging",
+   "description": "Debugging tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=regex",
+   "category": "AI Tools for Developers",
+   "glyph": "💻",
+   "status": "live"
+  },
+  {
+   "name": "Web Development",
+   "description": "Web Development tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=cssgen",
+   "category": "AI Tools for Developers",
+   "glyph": "💻",
+   "status": "live"
+  },
+  {
+   "name": "SQL",
+   "description": "SQL tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=sql",
+   "category": "AI Tools for Developers",
+   "glyph": "💻",
+   "status": "live"
+  },
+  {
+   "name": "Scripts",
+   "description": "Scripts tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=prompter",
+   "category": "AI Tools for Content Creators",
+   "glyph": "🎬",
+   "status": "live"
+  },
+  {
+   "name": "Thumbnails",
+   "description": "Thumbnails tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=thumb",
+   "category": "AI Tools for Content Creators",
+   "glyph": "🎬",
+   "status": "live"
+  },
+  {
+   "name": "Voiceovers",
+   "description": "Voiceovers tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=tts",
+   "category": "AI Tools for Content Creators",
+   "glyph": "🎬",
+   "status": "live"
+  },
+  {
+   "name": "Graphic Design",
+   "description": "Graphic Design tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=palette",
+   "category": "AI Tools for Designers",
+   "glyph": "🎨",
+   "status": "live"
+  },
+  {
+   "name": "Logo Making",
+   "description": "Logo Making tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=logo",
+   "category": "AI Tools for Designers",
+   "glyph": "🎨",
+   "status": "live"
+  },
+  {
+   "name": "Photo Editing",
+   "description": "Photo Editing tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=photo",
+   "category": "AI Tools for Designers",
+   "glyph": "🎨",
+   "status": "live"
+  },
+  {
+   "name": "Resume",
+   "description": "Resume tool by Techie Shiv. Free, runs in your browser.",
+   "link": "resume-matcher.html",
+   "category": "AI Tools for Job Seekers",
+   "glyph": "💼",
+   "status": "live"
+  },
+  {
+   "name": "ATS Checker",
+   "description": "ATS Checker tool by Techie Shiv. Free, runs in your browser.",
+   "link": "resume-matcher.html",
+   "category": "AI Tools for Job Seekers",
+   "glyph": "💼",
+   "status": "live"
+  },
+  {
+   "name": "Cover Letters",
+   "description": "Cover Letters tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=cover",
+   "category": "AI Tools for Job Seekers",
+   "glyph": "💼",
+   "status": "live"
+  },
+  {
+   "name": "Interview Preparation",
+   "description": "Interview Preparation tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=interview",
+   "category": "AI Tools for Job Seekers",
+   "glyph": "💼",
+   "status": "live"
+  },
+  {
+   "name": "Citations",
+   "description": "Citations tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=citation",
+   "category": "AI Tools for Researchers",
+   "glyph": "📚",
+   "status": "live"
+  },
+  {
+   "name": "Data Analysis",
+   "description": "Data Analysis tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=stats",
+   "category": "AI Tools for Researchers",
+   "glyph": "📚",
+   "status": "live"
+  },
+  {
+   "name": "English Speaking",
+   "description": "English Speaking tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=pronounce",
+   "category": "AI Tools for Language Learning",
+   "glyph": "🗣️",
+   "status": "live"
+  },
+  {
+   "name": "Vocabulary",
+   "description": "Vocabulary tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=vocab",
+   "category": "AI Tools for Language Learning",
+   "glyph": "🗣️",
+   "status": "live"
+  },
+  {
+   "name": "Pronunciation",
+   "description": "Pronunciation tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=pronounce",
+   "category": "AI Tools for Language Learning",
+   "glyph": "🗣️",
+   "status": "live"
+  },
+  {
+   "name": "Customer Support",
+   "description": "Customer Support tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=support",
+   "category": "AI Tools for Business Owners",
+   "glyph": "📊",
+   "status": "live"
+  },
+  {
+   "name": "SEO",
+   "description": "SEO tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=seo",
+   "category": "AI Tools for Writers & Bloggers",
+   "glyph": "✍️",
+   "status": "live"
+  },
+  {
+   "name": "Social Media Posts",
+   "description": "Social Media Posts tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=postlimit",
+   "category": "AI Tools for Social Media Managers",
+   "glyph": "📱",
+   "status": "live"
+  },
+  {
+   "name": "Content Calendar",
+   "description": "Content Calendar tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=calendar",
+   "category": "AI Tools for Social Media Managers",
+   "glyph": "📱",
+   "status": "live"
+  },
+  {
+   "name": "Hashtags",
+   "description": "Hashtags tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=hashtags",
+   "category": "AI Tools for Social Media Managers",
+   "glyph": "📱",
+   "status": "live"
+  },
+  {
+   "name": "Analytics",
+   "description": "Analytics tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=engagement",
+   "category": "AI Tools for Social Media Managers",
+   "glyph": "📱",
+   "status": "live"
+  },
+  {
+   "name": "Text-to-Speech",
+   "description": "Text-to-Speech tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=tts",
+   "category": "AI Tools for Audio & Music",
+   "glyph": "🎧",
+   "status": "live"
+  },
+  {
+   "name": "Speech-to-Text",
+   "description": "Speech-to-Text tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=stt",
+   "category": "AI Tools for Audio & Music",
+   "glyph": "🎧",
+   "status": "live"
+  },
+  {
+   "name": "Audio Editing",
+   "description": "Audio Editing tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=audiotrim",
+   "category": "AI Tools for Audio & Music",
+   "glyph": "🎧",
+   "status": "live"
+  },
+  {
+   "name": "Subtitles",
+   "description": "Subtitles tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=srt",
+   "category": "AI Tools for Video Editors",
+   "glyph": "🎥",
+   "status": "live"
+  },
+  {
+   "name": "Transcription",
+   "description": "Transcription tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=stt",
+   "category": "AI Tools for Video Editors",
+   "glyph": "🎥",
+   "status": "live"
+  },
+  {
+   "name": "Maths Solver",
+   "description": "Maths Solver tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=maths",
+   "category": "AI Tools for Maths & Science",
+   "glyph": "🧮",
+   "status": "live"
+  },
+  {
+   "name": "Physics",
+   "description": "Physics tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=physics",
+   "category": "AI Tools for Maths & Science",
+   "glyph": "🧮",
+   "status": "live"
+  },
+  {
+   "name": "Chemistry",
+   "description": "Chemistry tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=chem",
+   "category": "AI Tools for Maths & Science",
+   "glyph": "🧮",
+   "status": "live"
+  },
+  {
+   "name": "Statistics",
+   "description": "Statistics tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=stats",
+   "category": "AI Tools for Maths & Science",
+   "glyph": "🧮",
+   "status": "live"
+  },
+  {
+   "name": "Calculations",
+   "description": "Calculations tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=units",
+   "category": "AI Tools for Maths & Science",
+   "glyph": "🧮",
+   "status": "live"
+  },
+  {
+   "name": "Task Management",
+   "description": "Task Management tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=todo",
+   "category": "AI Tools for Productivity",
+   "glyph": "⚡",
+   "status": "live"
+  },
+  {
+   "name": "Planning",
+   "description": "Planning tool by Techie Shiv. Free, runs in your browser.",
+   "link": "study-planner.html",
+   "category": "AI Tools for Productivity",
+   "glyph": "⚡",
+   "status": "live"
+  },
+  {
+   "name": "Meeting Notes",
+   "description": "Meeting Notes tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=meeting",
+   "category": "AI Tools for Productivity",
+   "glyph": "⚡",
+   "status": "live"
+  },
+  {
+   "name": "Summarization",
+   "description": "Summarization tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=summary",
+   "category": "AI Tools for Productivity",
+   "glyph": "⚡",
+   "status": "live"
+  },
+  {
+   "name": "Budget Planning",
+   "description": "Budget Planning tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=budget",
+   "category": "AI Tools for Finance",
+   "glyph": "💰",
+   "status": "live"
+  },
+  {
+   "name": "Expense Tracking",
+   "description": "Expense Tracking tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=expense",
+   "category": "AI Tools for Finance",
+   "glyph": "💰",
+   "status": "live"
+  },
+  {
+   "name": "Financial Calculations",
+   "description": "Financial Calculations tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=fincalc",
+   "category": "AI Tools for Finance",
+   "glyph": "💰",
+   "status": "live"
+  },
+  {
+   "name": "Everyday Assistance",
+   "description": "Everyday Assistance tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=units",
+   "category": "AI Tools for Everyone",
+   "glyph": "🌐",
+   "status": "live"
+  },
+  {
+   "name": "JSON Formatter",
+   "description": "JSON Formatter tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=json",
+   "category": "Free Online Developer Tools",
+   "glyph": "🛠️",
+   "status": "live"
+  },
+  {
+   "name": "Code Formatter",
+   "description": "Code Formatter tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=codefmt",
+   "category": "Free Online Developer Tools",
+   "glyph": "🛠️",
+   "status": "live"
+  },
+  {
+   "name": "QR Generator",
+   "description": "QR Generator tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=qr",
+   "category": "Free Online Developer Tools",
+   "glyph": "🛠️",
+   "status": "live"
+  },
+  {
+   "name": "Word Counter",
+   "description": "Word Counter tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=textstats",
+   "category": "Free Online Developer Tools",
+   "glyph": "🛠️",
+   "status": "live"
+  },
+  {
+   "name": "Converters",
+   "description": "Converters tool by Techie Shiv. Free, runs in your browser.",
+   "link": "tool.html?t=converters",
+   "category": "Free Online Developer Tools",
+   "glyph": "🛠️",
+   "status": "live"
+  }
+ ]
 }
