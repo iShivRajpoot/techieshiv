@@ -131,3 +131,8 @@ Tools: tools-docs.js, tools-studio.js, tools-privacy.js. Cards come from tools.j
 
 ## AI Tools (reset)
 Sabhi purane tools hata diye gaye hain. Ab sab items "Soon" hain. Naye tools sirf Shiv ke confirm karne ke baad add honge.
+
+## Resources aur For Brands
+- Upar switch: For Brands (analytics, services, brands, collab) aur Resources (AI tools + free resources). Store icon alag hai.
+- Free resource add karna: `resources.json` me `resources` list me `{title, link, description, type}` jodo.
+- Brands wall: `sponsors.json` me `{name, logo, link, note}` jodo. Jab tak khali hai "Your brand" wale placeholder dikhte hain.
