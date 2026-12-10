@@ -939,6 +939,28 @@ html.scrolled .logo .ava{width:40px!important;margin-right:10px!important;scale:
 .th-card:hover .th-go i{transform:translateX(5px)}
 .th-empty{grid-column:1/-1;text-align:center;padding:30px 10px;color:var(--muted)}
 
+
+/* ══════════ AI Tools page: premium tool cards ══════════ */
+.th-hero{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 0 8px}
+.th-hs{padding:16px 12px;border-radius:22px;text-align:center;background:linear-gradient(145deg,var(--g1),var(--g2) 55%,rgba(255,255,255,.05));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--line);box-shadow:inset 0 1px 1px var(--edge)}
+.th-hs b{display:block;font-size:clamp(22px,5vw,32px);letter-spacing:-.03em;color:var(--accent)}
+.th-hs span{display:block;font-size:12px;line-height:1.35;color:var(--muted);margin-top:2px}
+.tg{margin-top:28px;opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s cubic-bezier(.22,.8,.22,1)}
+.tg.in{opacity:1;transform:none;transition-delay:calc(var(--i,0)*60ms)}
+.tg-h{font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:0 0 12px 4px}
+.tg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
+.tc{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:18px;border-radius:26px;text-decoration:none;color:var(--text);isolation:isolate;background:linear-gradient(145deg,var(--g1),var(--g2) 55%,rgba(255,255,255,.05));-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid var(--line);box-shadow:inset 0 1px 1px var(--edge),0 24px 50px -32px rgba(0,0,0,.7);transition:transform .45s cubic-bezier(.22,.8,.22,1),box-shadow .4s}
+.tc::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.2),transparent 62%);opacity:0;transition:opacity .3s}
+.tc:hover{transform:translateY(-5px);box-shadow:inset 0 1px 1px var(--edge),0 34px 60px -30px rgba(120,90,255,.6)}.tc:hover::after{opacity:1}
+.tc:active{transform:scale(.97)}
+.tc-i{flex:none;width:54px;height:54px;border-radius:18px;display:grid;place-items:center;color:var(--accent);background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.04));border:1px solid var(--line);box-shadow:inset 0 1px 1px var(--edge),0 12px 24px -14px rgba(0,0,0,.7)}
+.tc-i svg{width:26px;height:26px}
+.tc-b{flex:1;min-width:0}.tc-b b{display:block;font-size:16.5px;line-height:1.25;letter-spacing:-.01em}.tc-b em{display:table;font-style:normal;margin:0 0 6px;padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:800;background:var(--yellow);color:#15110A}
+.tc-b small{display:block;margin-top:4px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.tc-go{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--text);background:var(--card);border:1px solid var(--line);transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.tc-go svg{width:16px;height:16px}.tc:hover .tc-go{transform:translateX(4px)}
+@media(max-width:560px){.th-hero{gap:8px}.th-hs{padding:12px 6px;border-radius:18px}.th-hs span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.tg{opacity:1;transform:none;transition:none}}
 /* ══════════ tool hub: premium stage ══════════ */
 @property --ang{syntax:'<angle>';inherits:false;initial-value:0deg}
 .th-stage{position:relative;overflow:hidden;text-align:center;padding:clamp(40px,8vw,84px) clamp(20px,5vw,60px);border-radius:36px;margin-top:8px;isolation:isolate;
@@ -1502,17 +1524,14 @@ a.p-name{color:inherit;text-decoration:none}a.p-name:hover{text-decoration:under
     <div class="wrap">
       <div class="page-head">
         <h2>AI tools</h2>
-        <p class="lead">Free tools by Techie Shiv. No signup.</p>
+        <p class="lead">Premium tools that actually save you time. Private, free, no signup.</p>
       </div>
-      <div class="th-stage" id="thHero" hidden>
-        <span class="th-orb o1" aria-hidden="true"></span><span class="th-orb o2" aria-hidden="true"></span><span class="th-orb o3" aria-hidden="true"></span>
-        <div class="th-ring" aria-hidden="true"><span class="th-core">&#10022;</span></div>
-        <h3 class="th-title">Something premium is on the way</h3>
-        <p class="th-sub">New tools will appear here as soon as they are ready. Each one is built to be genuinely useful.</p>
-        <div class="th-pills" aria-hidden="true"><span>Fast</span><span>Private</span><span>Free</span></div>
-        <a class="btn btn-y th-cta" href="#/contact">Tell me what to build <i class="fas fa-arrow-right"></i></a>
+      <div class="th-hero" id="thHero" hidden>
+        <div class="th-hs"><b id="thN">10</b><span>Premium tools</span></div>
+        <div class="th-hs"><b>0</b><span>Uploads. Files stay on your device</span></div>
+        <div class="th-hs"><b>Free</b><span>No signup, no limits</span></div>
       </div>
-      <div class="th-cats" id="thCats" hidden aria-label="Tool categories"></div>
+      <div id="thGroups" aria-label="Tools"></div>
     </div>
   </section>
 </div>
@@ -2332,7 +2351,7 @@ a.p-name{color:inherit;text-decoration:none}a.p-name:hover{text-decoration:under
     tl.add(function(){ show(name); pushIt();
       var nv=$('#view-'+name); if(!nv) return;
       gsap.fromTo(nv,{opacity:0,y:22,scale:1.008,filter:'blur(8px)'},{opacity:1,y:0,scale:1,filter:'blur(0px)',duration:.75,ease:'expo.out',clearProps:'transform,opacity,filter'});
-      var kids=nv.querySelectorAll('.page-head,.th-stage,.th-panel,.res,.home-sec');
+      var kids=nv.querySelectorAll('.page-head,.th-hero,.tg,.res,.home-sec');
       if(kids.length) gsap.fromTo(kids,{y:34,opacity:0},{y:0,opacity:1,duration:.9,ease:'expo.out',stagger:.07,delay:.05,clearProps:'transform,opacity'});
     });
     tl.to(bar,{scaleX:1,duration:.3,ease:'power2.out'},'<');
@@ -2616,31 +2635,34 @@ a.p-name{color:inherit;text-decoration:none}a.p-name:hover{text-decoration:under
   'use strict';
   function safeUrl(u){ try{ var x=new URL(String(u),location.href); return (x.protocol==='https:'||x.protocol==='http:')?x.href:'#'; }catch(e){ return '#'; } }
   function el(t,c,x){ var n=document.createElement(t); if(c) n.className=c; if(x!=null) n.textContent=x; return n; }
-  var box=document.getElementById('thCats'), stage=document.getElementById('thHero');
-  if(stage) stage.addEventListener('pointermove',function(e){ var r=stage.getBoundingClientRect(); stage.style.setProperty('--px',((e.clientX-r.left)/r.width-.5)*2); stage.style.setProperty('--py',((e.clientY-r.top)/r.height-.5)*2); });
-  function draw(cats,tools){
-    box.replaceChildren(); box.hidden=!cats.length;
-    cats.forEach(function(c,i){
-      var p=el('section','th-panel glass'); p.style.setProperty('--i',Math.min(i,10));
-      var h=el('div','th-ph'); h.appendChild(el('span','th-glyph',c.glyph||'✨')); h.appendChild(el('h3',null,c.name)); h.appendChild(el('span','th-n',(c.items||[]).length+' tools')); p.appendChild(h);
-      var list=el('div','th-items');
-      (c.items||[]).forEach(function(name){
-        var live=tools.filter(function(t){ return t&&t.status==='live'&&t.link&&t.category===c.name&&String(t.name).toLowerCase()===name.toLowerCase(); })[0], it;
-        if(live){ it=el('a','th-item',name); it.href=safeUrl(live.link); it.appendChild(el('span',null,'Open')); }
-        else { it=el('div','th-item',name); it.appendChild(el('span',null,'Soon')); }
-        list.appendChild(it);
+  var box=document.getElementById('thGroups'), hero=document.getElementById('thHero');
+  var IC={photo:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/>',pdf:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',scan:'<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',carousel:'<rect x="6" y="4" width="12" height="16" rx="3"/><path d="M3 8v8M21 8v8"/>',thumb:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/>',watermark:'<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 16l3-4 2 2 3-4 2 6"/>',link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',gift:'<rect x="3" y="9" width="18" height="11" rx="2"/><path d="M12 9v11M3 13h18M12 9c-2-4-6-3-5 0 .5 1.3 3 1 5 0zm0 0c2-4 6-3 5 0-.5 1.3-3 1-5 0z"/>',shield:'<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/>'};
+  function icon(k){ var s=document.createElementNS('http://www.w3.org/2000/svg','svg'); s.setAttribute('viewBox','0 0 24 24'); s.setAttribute('fill','none'); s.setAttribute('stroke','currentColor'); s.setAttribute('stroke-width','1.7'); s.setAttribute('stroke-linecap','round'); s.setAttribute('stroke-linejoin','round'); s.setAttribute('aria-hidden','true'); s.innerHTML=IC[k]||IC.link; return s; }
+  function draw(tools){
+    box.replaceChildren(); var live=tools.filter(function(t){ return t&&t.status==='live'&&t.link; }), groups=[], map={};
+    live.forEach(function(t){ var g=t.group||'Tools'; if(!map[g]){ map[g]=[]; groups.push(g); } map[g].push(t); });
+    var n=document.getElementById('thN'); if(n) n.textContent=live.length;
+    if(!live.length){ box.appendChild(el('p','lead','New tools are on the way.')); return; }
+    groups.forEach(function(g,gi){
+      var sec=el('section','tg'); sec.style.setProperty('--i',Math.min(gi,6)); sec.appendChild(el('h3','tg-h',g));
+      var grid=el('div','tg-grid');
+      map[g].forEach(function(t){
+        var a=el('a','tc'); a.href=safeUrl(t.link);
+        var ic=el('span','tc-i'); ic.appendChild(icon(t.icon)); a.appendChild(ic);
+        var b=el('span','tc-b'); var h=el('b',null,t.name); if(t.tag) h.appendChild(el('em',null,t.tag)); b.appendChild(h); b.appendChild(el('small',null,t.description||'')); a.appendChild(b);
+        var go=el('span','tc-go'); go.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'; a.appendChild(go);
+        a.addEventListener('pointermove',function(e){ var r=a.getBoundingClientRect(); a.style.setProperty('--mx',(e.clientX-r.left)+'px'); a.style.setProperty('--my',(e.clientY-r.top)+'px'); });
+        grid.appendChild(a);
       });
-      p.appendChild(list);
-      p.addEventListener('pointermove',function(e){ var r=p.getBoundingClientRect(); p.style.setProperty('--mx',(e.clientX-r.left)+'px'); p.style.setProperty('--my',(e.clientY-r.top)+'px'); });
-      box.appendChild(p);
+      sec.appendChild(grid); box.appendChild(sec);
     });
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }); },{rootMargin:'0px 0px -6% 0px'});
-    box.querySelectorAll('.th-panel').forEach(function(c){ io.observe(c); });
+    box.querySelectorAll('.tg').forEach(function(c){ io.observe(c); });
   }
   if(box){
     fetch('tools.json?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); })
-    .then(function(d){ if(stage) stage.hidden=false; draw(Array.isArray(d.categories)?d.categories:[],Array.isArray(d.tools)?d.tools:[]); })
-    .catch(function(){ box.hidden=false; box.replaceChildren(el('p','lead','Could not load the tools. Please try again in a moment.')); });
+    .then(function(d){ if(hero) hero.hidden=false; draw(Array.isArray(d.tools)?d.tools:[]); })
+    .catch(function(){ box.replaceChildren(el('p','lead','Could not load the tools. Please try again in a moment.')); });
   }
   /* switch button effect: springy, stretchy indicator + glow */
   var mode=document.querySelector('.mode');
