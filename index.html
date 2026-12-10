@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<script>document.documentElement.className+=' js';</script>
+<script>document.documentElement.className+=' js';try{if(sessionStorage.getItem('ts_seen'))document.documentElement.className+=' seen'}catch(e){}</script>
 
 <link rel="stylesheet" href="theme-core.css">
 <link rel="stylesheet" href="site.css">
@@ -1293,7 +1293,7 @@
     setTimeout(go2,600);
   }
   var shown=false;
-  var T0=(window.performance&&performance.now)?performance.now():0, MIN=1350;
+  var T0=(window.performance&&performance.now)?performance.now():0, MIN=document.documentElement.classList.contains('seen')?0:1350; try{sessionStorage.setItem('ts_seen','1')}catch(e){}
   function go2(){
     if(shown) return;
     var wait=MIN-((window.performance&&performance.now)?performance.now()-T0:MIN);
@@ -1304,7 +1304,7 @@
     moveInd(); if(window.__tabsPlace) window.__tabsPlace();
     if(veil0){
       function done(){ veil0.classList.remove('boot'); veil0.style.display='none'; veil0.innerHTML=''; }
-      if(hasG){
+      if(hasG&&!document.documentElement.classList.contains('seen')){
         var ld=$('.ld',veil0);
         gsap.timeline({onComplete:done})
           .to(ld,{autoAlpha:0,y:-18,scale:.96,duration:.5,ease:'power2.in'},0)
