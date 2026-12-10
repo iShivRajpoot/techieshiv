@@ -65,6 +65,28 @@ async function reachDaily() {
   }
 }
 
+// Follower growth: Instagram gives the daily NET change (follower_count), so we
+// rebuild the running total backwards from today's follower count.
+async function followerDaily(current) {
+  if (!Number.isFinite(current)) return null;
+  try {
+    const d = await get('me/insights', { metric: 'follower_count', period: 'day', since, until });
+    const vals = d.data?.[0]?.values;
+    if (!Array.isArray(vals) || vals.length < 2) return null;
+    const days = vals.map((x) => ({ d: String(x.end_time).slice(0, 10), n: Number(x.value) || 0 }));
+    let run = current;
+    const out = [];
+    for (let i = days.length - 1; i >= 0; i--) {
+      out.unshift({ d: days[i].d, v: run });
+      run -= days[i].n;
+    }
+    return out;
+  } catch (e) {
+    console.warn(`Could not fetch follower growth: ${e.message}`);
+    return null;
+  }
+}
+
 let followers = null;
 try {
   followers = (await get('me', { fields: 'followers_count' })).followers_count ?? null;
@@ -89,12 +111,20 @@ if (followers == null && reach == null && views == null) {
   process.exit(1);
 }
 
+const followersDaily = await followerDaily(followers);
+// Long-term history: one point per day, kept for a year.
+const today = new Date().toISOString().slice(0, 10);
+const hist = Array.isArray(previous.followers_history) ? previous.followers_history.filter((x) => x.d !== today) : [];
+if (followers != null) hist.push({ d: today, v: followers });
+
 const stats = {
   followers: followers ?? previous.followers ?? null,
   reach: reach ?? previous.reach ?? null,
   views: views ?? previous.views ?? null,
   engagement: engagement ?? previous.engagement ?? null,
   daily_reach: dailyReach ?? previous.daily_reach ?? null,
+  followers_daily: followersDaily ?? previous.followers_daily ?? null,
+  followers_history: hist.slice(-365),
   period_days: DAYS,
   updated: new Date().toISOString(),
 };
