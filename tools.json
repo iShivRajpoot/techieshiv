@@ -186,5 +186,96 @@
    ]
   }
  ],
- "tools": []
+ "tools": [
+  {
+   "name": "Exam Photo & Signature Resizer",
+   "description": "Set exact pixel and KB size for exam forms.",
+   "link": "tool.html?t=resizer",
+   "group": "Documents & Forms",
+   "icon": "photo",
+   "tag": "Most useful",
+   "status": "live"
+  },
+  {
+   "name": "PDF Toolkit",
+   "description": "Merge, split, rotate and compress PDFs. Photos to PDF.",
+   "link": "tool.html?t=pdfkit",
+   "group": "Documents & Forms",
+   "icon": "pdf",
+   "tag": "",
+   "status": "live"
+  },
+  {
+   "name": "Document Scanner",
+   "description": "Turn photos into clean scans and save as PDF.",
+   "link": "tool.html?t=scanner",
+   "group": "Documents & Forms",
+   "icon": "scan",
+   "tag": "",
+   "status": "live"
+  },
+  {
+   "name": "Carousel Post Maker",
+   "description": "Premium Instagram and LinkedIn carousel slides.",
+   "link": "tool.html?t=carousel",
+   "group": "Creator Studio",
+   "icon": "carousel",
+   "tag": "",
+   "status": "live"
+  },
+  {
+   "name": "Thumbnail Maker",
+   "description": "1280 x 720 thumbnails with big text and your photo.",
+   "link": "tool.html?t=thumbnail",
+   "group": "Creator Studio",
+   "icon": "thumb",
+   "tag": "",
+   "status": "live"
+  },
+  {
+   "name": "Bulk Watermark",
+   "description": "Put your handle on many photos at once.",
+   "link": "tool.html?t=watermark",
+   "group": "Creator Studio",
+   "icon": "watermark",
+   "tag": "",
+   "status": "live"
+  },
+  {
+   "name": "Link-in-Bio Page Maker",
+   "description": "Make a clean links page and host it free.",
+   "link": "tool.html?t=linkbio",
+   "group": "Creator Studio",
+   "icon": "link",
+   "tag": "",
+   "status": "live"
+  },
+  {
+   "name": "Giveaway Winner Picker",
+   "description": "Fair random winners with proof for your video.",
+   "link": "tool.html?t=giveaway",
+   "group": "Giveaways & Privacy",
+   "icon": "gift",
+   "tag": "For videos",
+   "status": "live"
+  },
+  {
+   "name": "Photo Metadata Remover",
+   "description": "Find and remove location and device info from photos.",
+   "link": "tool.html?t=exif",
+   "group": "Giveaways & Privacy",
+   "icon": "shield",
+   "tag": "",
+   "status": "live"
+  },
+  {
+   "name": "Secure Notes & File Lock",
+   "description": "Lock text or files with AES-256 and a password.",
+   "link": "tool.html?t=encrypt",
+   "group": "Giveaways & Privacy",
+   "icon": "lock",
+   "tag": "",
+   "status": "live"
+  }
+ ]
 }

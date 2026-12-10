@@ -126,5 +126,8 @@ AI Tools page abhi khaali hai aur "Something premium is on the way" dikhata hai.
 Ab 53 tools live hain (bina AI, browser me chalte hain). Naya tool: `tools-more.js` (calculator type) ya `tools-ui.js` (interactive), phir `tools.json` ke `tools[]` me entry. Jo 29 items "Soon" hain unko asli AI chahiye.
 
 
+## AI Tools (10 premium tools)
+Tools: tools-docs.js, tools-studio.js, tools-privacy.js. Cards come from tools.json.
+
 ## AI Tools (reset)
 Sabhi purane tools hata diye gaye hain. Ab sab items "Soon" hain. Naye tools sirf Shiv ke confirm karne ke baad add honge.
