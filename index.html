@@ -226,11 +226,6 @@
 </div>
       <p class="updated">Updated <span class="stats-updated">regularly</span>.</p>
 
-      <div class="grow" id="grow" hidden>
-        <h3 class="sub">Growth</h3>
-        <div class="grow-grid" id="growGrid"></div>
-      </div>
-
       <h3 class="sub">Who watches</h3>
       <div class="rows">
         <div class="row"><span class="r-ico"><i class="fas fa-microchip"></i></span><div><h3>Tech learners</h3><p>People learning AI tools and productivity.</p></div></div>
@@ -1464,51 +1459,6 @@
   function loop(){ x+=(tx-x)*.14; y+=(ty-y)*.14; sp.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0)'; if(Math.abs(tx-x)>.5||Math.abs(ty-y)>.5) raf=requestAnimationFrame(loop); else raf=0; }
   addEventListener('pointermove',function(e){ tx=e.clientX; ty=e.clientY; sp.classList.add('on'); if(!raf) raf=requestAnimationFrame(loop); var c=document.getElementById('pc'); if(c){ var r=c.getBoundingClientRect(); c.style.setProperty('--mx',(e.clientX-r.left)+'px'); c.style.setProperty('--my',(e.clientY-r.top)+'px'); } },{passive:true});
   document.addEventListener('pointerleave',function(){ sp.classList.remove('on'); });
-})();
-</script>
-<script>
-/* Growth graphs: followers and reach, drawn from stats.json (only shown when there is real data) */
-(function(){
-  var NS='http://www.w3.org/2000/svg';
-  function f(n){ n=Math.round(n); return n>=1e6?(n/1e6).toFixed(1).replace(/\.0$/,'')+'M':n>=1e3?(n/1e3).toFixed(n>=1e4?0:1).replace(/\.0$/,'')+'k':String(n); }
-  function dl(d){ var p=d.split('-'); return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('en-GB',{day:'2-digit',month:'short'}); }
-  function nice(min,max){ var span=Math.max(max-min,1), step=Math.pow(10,Math.floor(Math.log10(span/4))); [1,2,2.5,5,10].some(function(m){ if(span/(step*m)<=5){ step*=m; return true; } }); var lo=Math.floor(min/step)*step, hi=Math.ceil(max/step)*step; return {lo:lo,hi:hi,step:step}; }
-  function curve(p){ var d='M'+p[0][0]+','+p[0][1]; for(var i=0;i<p.length-1;i++){ var a=p[i-1]||p[i], b=p[i], c=p[i+1], e=p[i+2]||c; var t=.18; d+=' C'+(b[0]+(c[0]-a[0])*t).toFixed(1)+','+(b[1]+(c[1]-a[1])*t).toFixed(1)+' '+(c[0]-(e[0]-b[0])*t).toFixed(1)+','+(c[1]-(e[1]-b[1])*t).toFixed(1)+' '+c[0]+','+c[1]; } return d; }
-  function mk(tag,attrs){ var e=document.createElementNS(NS,tag); for(var k in attrs) e.setAttribute(k,attrs[k]); return e; }
-  function card(title,sub,color,pts,id){
-    var W=340,H=170,L=42,R=10,T=10,B=26, vs=pts.map(function(x){return x.v;}), mn=Math.min.apply(0,vs), mx=Math.max.apply(0,vs), sc=nice(mn,mx);
-    var x=function(i){ return L+(W-L-R)*i/(pts.length-1); }, y=function(v){ return T+(H-T-B)*(1-(v-sc.lo)/(sc.hi-sc.lo)); };
-    var el=document.createElement('article'); el.className='gc';
-    var h=document.createElement('header'); var t=document.createElement('h4'); t.textContent=title; var s=document.createElement('span'); s.textContent=sub; h.appendChild(t); h.appendChild(s); el.appendChild(h);
-    var svg=mk('svg',{viewBox:'0 0 '+W+' '+H,role:'img','aria-label':title+' over the last '+pts.length+' days'}); svg.setAttribute('class','gsvg');
-    var defs=mk('defs',{}), g=mk('linearGradient',{id:'gg'+id,x1:0,y1:0,x2:0,y2:1}); g.appendChild(mk('stop',{offset:'0','stop-color':color,'stop-opacity':'.45'})); g.appendChild(mk('stop',{offset:'1','stop-color':color,'stop-opacity':'.02'})); defs.appendChild(g); svg.appendChild(defs);
-    for(var v=sc.lo; v<=sc.hi+1e-9; v+=sc.step){ svg.appendChild(mk('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),class:'gl'})); var tx=mk('text',{x:L-8,y:y(v)+4,'text-anchor':'end',class:'gt'}); tx.textContent=f(v); svg.appendChild(tx); }
-    var idx=[0,Math.round((pts.length-1)/3),Math.round((pts.length-1)*2/3),pts.length-1];
-    idx.forEach(function(i,k){ var tx=mk('text',{x:x(i),y:H-6,'text-anchor':k==0?'start':k==3?'end':'middle',class:'gt'}); tx.textContent=dl(pts[i].d); svg.appendChild(tx); });
-    var P=pts.map(function(p,i){ return [+x(i).toFixed(1),+y(p.v).toFixed(1)]; }), line=curve(P);
-    svg.appendChild(mk('path',{d:line+' L'+P[P.length-1][0]+','+(H-B)+' L'+P[0][0]+','+(H-B)+' Z',fill:'url(#gg'+id+')',class:'ga'}));
-    var path=mk('path',{d:line,fill:'none',stroke:color,'stroke-width':3,'stroke-linecap':'round','stroke-linejoin':'round',class:'gp'}); svg.appendChild(path);
-    var dot=mk('circle',{r:5,fill:color,class:'gd',cx:P[P.length-1][0],cy:P[P.length-1][1]}); svg.appendChild(dot);
-    var tip=document.createElement('div'); tip.className='gtip'; tip.hidden=true;
-    el.appendChild(svg); el.appendChild(tip);
-    function move(ev){ var r=svg.getBoundingClientRect(), px=(ev.clientX-r.left)/r.width*W, i=Math.max(0,Math.min(pts.length-1,Math.round((px-L)/(W-L-R)*(pts.length-1)))); dot.setAttribute('cx',P[i][0]); dot.setAttribute('cy',P[i][1]); tip.hidden=false; tip.textContent=dl(pts[i].d)+': '+Math.round(pts[i].v).toLocaleString('en-IN'); tip.style.left=Math.min(Math.max(P[i][0]/W*100,14),86)+'%'; }
-    svg.addEventListener('pointermove',move); svg.addEventListener('pointerdown',move);
-    svg.addEventListener('pointerleave',function(){ tip.hidden=true; dot.setAttribute('cx',P[P.length-1][0]); dot.setAttribute('cy',P[P.length-1][1]); });
-    var len=path.getTotalLength?path.getTotalLength():0;
-    if(len&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)){
-      path.style.strokeDasharray=len; path.style.strokeDashoffset=len; svg.classList.add('pre');
-      var io=new IntersectionObserver(function(es){ if(es[0].isIntersecting){ io.disconnect(); svg.classList.remove('pre'); path.style.transition='stroke-dashoffset 1.6s cubic-bezier(.22,.8,.22,1)'; path.style.strokeDashoffset=0; } },{threshold:.3}); io.observe(svg);
-    }
-    return el;
-  }
-  fetch('stats.json?v='+Date.now(),{cache:'no-store'}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(d){
-    var box=document.getElementById('growGrid'), wrap=document.getElementById('grow'); if(!box||!wrap) return;
-    var fol=(Array.isArray(d.followers_daily)&&d.followers_daily.length>=7)?d.followers_daily:(Array.isArray(d.followers_history)&&d.followers_history.length>=7?d.followers_history:null);
-    if(fol&&fol[fol.length-1].v>fol[0].v){ var gain=fol[fol.length-1].v-fol[0].v; box.appendChild(card('Followers','+'+gain.toLocaleString('en-IN')+' in '+fol.length+' days','#22C55E',fol,'f')); }
-    var dr=Array.isArray(d.daily_reach)?d.daily_reach:null;
-    if(dr&&dr.length>=7){ var run=0, cum=dr.map(function(x){ run+=x.v; return {d:x.d,v:run}; }); box.appendChild(card('Reach','Total '+f(run)+' in '+dr.length+' days','#F59E0B',cum,'r')); }
-    if(box.children.length) wrap.hidden=false;
-  }).catch(function(){});
 })();
 </script>
 <script>
