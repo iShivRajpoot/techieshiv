@@ -58,6 +58,7 @@
   </div>
 </nav>
 
+<div class="tabbar" id="tabbar" role="navigation" aria-label="Main"><span class="tb-ind" aria-hidden="true"></span><a href="#/home" data-route="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z"/></svg><span>Home</span></a><a href="#/brands" data-route="brands"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="3"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Brands</span></a><a href="#/tools" data-route="tools"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg><span>Resources</span></a><a href="#/store" data-route="store"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Store</span></a></div>
 <div class="menu" id="menu">
   <a href="#/home" data-route="home">Home</a>
   <a href="#/about" data-route="about">About</a>
@@ -298,10 +299,10 @@
   <section class="page">
     <div class="wrap">
       <div class="tools-head">
-        <h2>AI Tools</h2>
+        <h2>Resources</h2>
         <label class="th-search" id="thHero" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="thQ" type="search" placeholder="Search tools" aria-label="Search tools" autocomplete="off"></label>
       </div>
-      <p class="lead tools-lead">Premium tools that save you time. Private, free, no signup.</p>
+      <p class="lead tools-lead">Free guides, templates and tools for my audience.</p>
       <div class="th-bar" id="thBar" hidden><div class="th-chips" id="thChips" role="tablist" aria-label="Filter tools"></div><span class="th-count" id="thN"></span></div>
       <div class="tgrid" id="thGroups" aria-label="Tools"></div>
       <section class="res-sec" id="resSec">
@@ -1416,6 +1417,7 @@
   }
   function draw(tools){
     ALL=tools.filter(function(t){ return t&&t.status==='live'&&t.link; });
+    if(!ALL.length){ if(hero) hero.hidden=true; var tb0=document.getElementById('thBar'); if(tb0) tb0.hidden=true; box.replaceChildren(); box.hidden=true; var rs=document.getElementById('resSec'); if(rs) rs.classList.add('solo'); return; }
     var chips=document.getElementById('thChips'), q=document.getElementById('thQ'); chips.replaceChildren();
     var gs=[]; ALL.forEach(function(t){ var g=t.group||'Tools'; if(gs.indexOf(g)<0) gs.push(g); });
     [['all','All']].concat(gs.map(function(g){ return [g,g]; }),[['fav','\u2605 Favourites']]).forEach(function(c){ var b=el('button','th-chip',c[1]); b.type='button'; b.setAttribute('role','tab'); b.setAttribute('aria-selected',c[0]===flt?'true':'false'); b.addEventListener('click',function(){ flt=c[0]; chips.querySelectorAll('.th-chip').forEach(function(x){ x.setAttribute('aria-selected','false'); }); b.setAttribute('aria-selected','true'); render(); }); chips.appendChild(b); });
@@ -1514,6 +1516,13 @@
     if(dr&&dr.length>=7){ var run=0, cum=dr.map(function(x){ run+=x.v; return {d:x.d,v:run}; }); box.appendChild(card('Reach','Total '+f(run)+' in '+dr.length+' days','#F59E0B',cum,'r')); }
     if(box.children.length) wrap.hidden=false;
   }).catch(function(){});
+})();
+</script>
+<script>
+(function(){
+  var tb=document.getElementById('tabbar'); if(!tb) return; var ind=tb.querySelector('.tb-ind'), as=[].slice.call(tb.querySelectorAll('a'));
+  function place(){ var i=-1; as.forEach(function(a,k){ if(a.getAttribute('aria-current')==='page') i=k; }); if(i<0){ ind.style.opacity=0; return; } ind.style.opacity=1; ind.style.transform='translateX('+(i*100)+'%)'; }
+  new MutationObserver(place).observe(tb,{attributes:true,subtree:true,attributeFilter:['aria-current']}); place(); addEventListener('hashchange',function(){ setTimeout(place,60); });
 })();
 </script>
 </body>

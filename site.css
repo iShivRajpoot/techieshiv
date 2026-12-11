@@ -596,3 +596,53 @@ i.fa-location-dot{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2
 .gsvg.pre .gd{opacity:0}.gsvg .gd{transition:opacity .4s ease 1.4s;stroke:var(--bg);stroke-width:2}
 .gtip{position:absolute;top:44px;translate:-50% 0;padding:5px 10px;border-radius:10px;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none;color:var(--text);background:var(--menu-bg);border:1px solid var(--sb);box-shadow:var(--sh)}
 @media(min-width:760px){.grow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* click ripple (element added by script on press) */
+.btn,.mail,.buy,.ico,.icon-btn,.panel .next{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;pointer-events:none;background:currentColor;opacity:.2;transform:scale(0);animation:ripple .7s ease-out forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+
+/* ── tools coming-soon state ── */
+.bn-empty.soon{padding:44px 18px;border-radius:var(--r-lg);background:var(--s);border:1px dashed var(--sb);gap:8px}
+.bn-empty.soon .btn{margin-top:12px}
+
+/* ── store: same glass system, its own gold + violet identity ── */
+#view-store{--accent:#FFC83D;--tint:rgba(255,200,61,.14);--on-accent:#15110A;--glow:rgba(255,200,61,.4)}
+:root[data-theme="light"] #view-store{--accent:#B45309;--tint:rgba(217,119,6,.12);--on-accent:#fff;--glow:rgba(217,119,6,.35)}
+#view-store .pk-orb.o1{background:#7C4DFF}
+#view-store .pk-orb.o2{background:#FFC83D;opacity:.3}
+#view-store .pk-orb.o3{background:#5B2BD6;opacity:.3}
+#view-store .pk-tile{background:linear-gradient(145deg,#7C4DFF,#4527B8);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 16px 26px -16px rgba(91,43,214,.75)}
+#view-store .pk-tile:nth-child(4n+2){background:linear-gradient(145deg,#5B2BD6,#2B1B7A)}
+#view-store .pk-tile:nth-child(4n+3){background:linear-gradient(145deg,#FFD24D,#E08A00);color:#15110A;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 16px 26px -16px rgba(224,138,0,.7)}
+#view-store .pk-tile:nth-child(4n){background:linear-gradient(145deg,#9B6BFF,#6A2BB5)}
+#view-store .pk-heart[aria-pressed="true"]{background:#F59E0B;color:#15110A}
+#view-store .pk-b.nw{background:#A78BFA;color:#1B0E4A}
+#view-store .pk-b.af{color:var(--accent)}
+#view-store .pk-eyebrow,#view-store .pk-show-t{color:var(--accent)}
+#view-store .pk-slide.mid{border-color:#FFC83D}
+
+/* ── phones: bottom tab bar, calm header ── */
+.tabbar{display:none}
+@media(max-width:760px){
+  .mode,.store-btn{display:none!important}
+  .logo{display:inline-flex!important;gap:.4em!important;font-size:15px!important;letter-spacing:.05em!important}
+  .logo .lt,.logo .ls{display:inline!important}
+  .pill{height:56px!important;padding:0 8px 0 18px!important}
+  .nav-r{gap:6px!important}
+  .icon-btn{width:38px!important;height:38px!important}
+  .icon-btn svg{width:18px!important;height:18px!important}
+  .page{padding-top:88px}
+  .hero.hero2{padding-top:100px}
+  .site-foot{padding-bottom:112px}
+  #totop{bottom:92px}
+  .tabbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:110;height:66px;padding:6px;border-radius:28px;
+    background:var(--menu-bg);border:1px solid var(--sb);box-shadow:inset 0 1px 0 var(--hi),0 20px 40px -14px rgba(20,10,60,.55);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%)}
+  .tabbar a{position:relative;z-index:1;display:grid;justify-items:center;align-content:center;gap:3px;border-radius:22px;text-decoration:none;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.01em;transition:color .3s}
+  .tabbar svg{width:22px;height:22px}
+  .tabbar a[aria-current="page"]{color:var(--on-yellow)}
+  .tb-ind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/4);border-radius:22px;background:linear-gradient(180deg,#FFE15A,#FFC21A);box-shadow:0 8px 16px -8px rgba(255,184,0,.8),inset 0 1px 0 rgba(255,255,255,.7);opacity:0;transition:transform .55s cubic-bezier(.34,1.45,.52,1),opacity .3s}
+  .menu{top:74px}
+}
+
+.res-sec.solo{margin-top:8px}

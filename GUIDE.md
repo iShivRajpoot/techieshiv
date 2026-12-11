@@ -136,3 +136,7 @@ Sabhi purane tools hata diye gaye hain. Ab sab items "Soon" hain. Naye tools sir
 - Upar switch: For Brands (analytics, services, brands, collab) aur Resources (AI tools + free resources). Store icon alag hai.
 - Free resource add karna: `resources.json` me `resources` list me `{title, link, description, type}` jodo.
 - Brands wall: `sponsors.json` me `{name, logo, link, note}` jodo. Jab tak khali hai "Your brand" wale placeholder dikhte hain.
+
+
+## Tools hata diye (Dec 2026)
+AI Tools ke saare 10 tools aur unki files delete kar di gayi hain (git history mein safe hain). `tools.json` khali hai aur Resources page par "New tools are coming soon" dikhta hai. Naya tool sirf Shiv ke bolne par add hoga.
